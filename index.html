@@ -29,6 +29,7 @@
     </label>
     <nav class="topnav__links">
       <a href="index.html" aria-current="page" data-i18n="navGlobe">Explorador</a>
+      <a href="juego.html" data-i18n="navGame">Juego</a>
       <a href="observaciones.html" data-i18n="navObs">Observaciones</a>
     </nav>
     <button id="langBtn" class="btn btn--ghost btn--sm topnav__lang" title="Idioma / Language">EN</button>
@@ -98,7 +99,7 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg><span class="sr-only">List</span></button>
         </div>
       </header>
-      <div id="familyChips" class="birds-pane__families" role="toolbar" aria-label="Familias" hidden></div>
+      <div id="familyChips" class="birds-pane__families group-bar" hidden></div>
       <div class="birds-pane__scroll">
         <div id="birdGrid" class="masonry" aria-live="polite"></div>
       </div>
@@ -155,6 +156,7 @@
   <script src="js/decor.js"></script>
   <script src="js/motion.js"></script>
   <script src="js/map.js"></script>
+  <script src="js/groups.js"></script>
   <script src="js/birds.js"></script>
   <script src="js/search.js"></script>
   <script src="js/app.js"></script>

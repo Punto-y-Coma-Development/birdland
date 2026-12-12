@@ -14,6 +14,7 @@ https://punto-y-coma-development.github.io/birdland/ – published by `.github/w
 
 ## Pages
 - `index.html` – the explorer, laid out like a compact tool: top bar (breadcrumbs and the **species and place search**, `/` to focus it; see below), the **interactive map** (a flat Natural Earth projection that fills its panel; every country and every province/state; drag to pan, wheel or pinch to zoom, click to choose) with a place inspector, and a species panel with family filters, name filter, a **grid / list** switch and **pagination** (24 / 48 / 96 per page). Click a bird to open its **species view**, a centered window with photos, songs and a Wikipedia summary; it has its own link (`#especie/<taxonId>`), the browser's Back button closes it and ← / → step through the list. Credits are in the status bar.
+- `juego.html` – the **game**: learn to recognize a country's birds and remember their names (see below).
 - `observaciones.html` – v1 observation map (Leaflet + OpenStreetMap) with clustered sightings, restyled with the new tokens.
 
 ## Design system
@@ -27,6 +28,26 @@ The search box in the top bar finds **species and places** as you type (`js/sear
 - Keyboard: `/` focuses, ↑ ↓ move, Enter opens, Esc closes. A species opens the species view (`#especie/<taxonId>`).
 
 The species view now has a **Where it was seen** table: the places in the saved data that list the species, with their observation counts and a **Show on map** button (selects the place and filters its list to that species), plus a link to iNaturalist's observation map.
+
+## Bird groups and families
+The species panel has a **group bar** under its header (`js/groups.js`): a **Family** select with every family in the place (common name · scientific name · count) and chips for friendly **groups** such as Hummingbirds, Flowerpiercers, Tanagers, Falcons and caracaras, Hawks and eagles, Owls, Parrots, Toucans and barbets… 33 groups in all, biggest first. A group is a set of families or, when a familiar group is only part of a family, of genera (Flowerpiercers = *Diglossa*, Seedeaters = *Sporophila* + *Catamenia*), so a species can be in two groups (a flowerpiercer is also a tanager). One filter at a time; it applies before paging, in grid and list view. The **Practice** button opens the game with the same place and group.
+
+The top-bar search also finds groups and families by Spanish, English or scientific name and by common aliases ("picaflor", "quinde", "rapaces"); choosing one filters the list (switching to Pichincha if the place on screen has no saved data). Groups need the saved dataset, because live iNaturalist lists don't include the family.
+
+## Game (`juego.html`, `js/game.js`, `css/game.css`)
+Pick a **country**, an **area**, a **group or family**, how many of the most common species to play with (25 / 50 / 100 / all), the number of **rounds** and a **difficulty**, then one of four modes:
+- **Photo → name**: a cutout or photo; pick its name from four.
+- **Name → photo**: a name; pick its photo from four.
+- **Song → bird**: a recording from the saved data; pick the bird from four photos.
+- **Type the name**: type it in Spanish, English or scientific; accents and case don't matter and one typo per ~8 letters still counts. Hints (`?`): the group, then the first letters.
+
+Difficulty sets the wrong options: Easy = random, Normal = one from the same family, Hard = same genus, then family, then group (look-alikes). Distractors come from the whole area so small groups still have four options.
+
+**Spaced repetition.** Every species has a review box (0–5) in the browser's `localStorage` (`bl_game_v1`). A right answer moves it up and schedules the next review (10 min, 1, 3, 7, 21 days); a miss sends it back to box 1. A game takes birds due for review first (weakest first), then new birds (most observed first), then the rest. Box 4+ = **mastered**. The side panel shows mastered / learning / due / not seen for the current choice, with a bar per group (click to play that group). The result screen lists every bird with a link to its species page and offers **Review misses**.
+
+**Countries.** Ecuador uses the saved data (all of Ecuador = Pichincha's species + the featured cutouts from elsewhere in Ecuador, or Pichincha only), with groups and songs. Any other country loads its 200 most observed bird species from iNaturalist (CC-licensed default photo only), so groups and the song mode are off there until it has a saved dataset.
+
+Keyboard: `1`–`4` pick, `Enter` next, `Space` / `R` replay the song, `?` hint, `Esc` end the game. The setup is kept in the address (`juego.html?c=ECU&area=pichincha&grp=g:colibries&mode=song&n=50&r=10&lv=hard`), so a setup can be shared. Every photo, cutout and recording shows its author and license.
 
 ## Pichincha (saved dataset)
 Pichincha (Quito's province) is the first fully saved place. `data/places/ecu-pichincha.json` holds all **758 bird species** with research-grade iNaturalist observations in the province (iNaturalist place 10011, the official province boundary, not a rectangle), with:

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BirdLand · Juego: aprende a reconocer aves</title>
+  <meta name="description" content="Aprende a reconocer las aves de un país y a recordar sus nombres: por foto, por nombre, por canto o escribiéndolo, con repaso espaciado." />
+  <meta name="theme-color" content="#0b1a10" />
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/site.css" />
+  <link rel="stylesheet" href="css/game.css" />
+</head>
+<body class="app">
+  <header class="topnav">
+    <a class="brand" href="index.html" aria-label="BirdLand">
+      <img src="img/logo.svg" alt="" width="22" height="22" /> <span>BirdLand</span>
+    </a>
+    <span class="topnav__div" aria-hidden="true"></span>
+    <nav class="crumbs" aria-label="Juego"><span class="crumb-current" data-i18n="gameTitle">Juego · aprende a reconocer aves</span></nav>
+    <nav class="topnav__links" style="margin-left:auto">
+      <a href="index.html" data-i18n="navGlobe">Explorador</a>
+      <a href="juego.html" aria-current="page" data-i18n="navGame">Juego</a>
+      <a href="observaciones.html" data-i18n="navObs">Observaciones</a>
+    </nav>
+    <button id="langBtn" class="btn btn--ghost btn--sm topnav__lang" title="Idioma / Language">EN</button>
+  </header>
+
+  <main class="workspace game">
+    <!-- ============ Left: setup + progress ============ -->
+    <section class="panel game-side" aria-labelledby="setupTitle">
+      <header class="panel__head">
+        <h2 id="setupTitle" class="panel__title" data-i18n="setup">Partida</h2>
+        <span class="panel__spacer"></span>
+        <span id="poolInfo" class="mono subtle game-side__info" role="status"></span>
+      </header>
+      <form id="setup" class="game-setup" autocomplete="off">
+        <div class="game-setup__row">
+          <label class="game-field"><span class="label" data-i18n="country">País</span>
+            <span class="field field--sm"><select id="gCountry"></select></span></label>
+          <label class="game-field" id="areaField"><span class="label" data-i18n="area">Zona</span>
+            <span class="field field--sm"><select id="gArea"></select></span></label>
+        </div>
+        <label class="game-field"><span class="label" data-i18n="group">Grupo o familia</span>
+          <span class="field field--sm"><select id="gGroup"></select></span></label>
+
+        <fieldset class="game-field">
+          <legend class="label" data-i18n="mode">Modo</legend>
+          <div class="mode-list" id="gMode" role="radiogroup"></div>
+        </fieldset>
+
+        <div class="game-setup__row">
+          <fieldset class="game-field"><legend class="label" data-i18n="poolSize">Especies</legend>
+            <div class="seg seg--sm" id="gPool"></div></fieldset>
+          <fieldset class="game-field"><legend class="label" data-i18n="rounds">Rondas</legend>
+            <div class="seg seg--sm" id="gRounds"></div></fieldset>
+        </div>
+        <fieldset class="game-field"><legend class="label" data-i18n="level">Dificultad</legend>
+          <div class="seg seg--sm" id="gLevel"></div>
+          <p class="game-field__hint subtle" id="levelHint"></p></fieldset>
+
+        <button type="submit" class="btn game-setup__go" id="startBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>
+          <span data-i18n="start">Empezar</span> <kbd>↵</kbd></button>
+      </form>
+
+      <section class="game-progress" aria-labelledby="progTitle">
+        <header class="game-progress__head">
+          <h3 id="progTitle" class="label" data-i18n="progress">Tu progreso</h3>
+          <span class="panel__spacer"></span>
+          <button type="button" class="btn btn--ghost btn--sm" id="resetBtn" data-i18n="reset">Borrar progreso</button>
+        </header>
+        <div id="progress"></div>
+      </section>
+    </section>
+
+    <!-- ============ Right: game stage ============ -->
+    <section class="panel game-stage" aria-labelledby="stageTitle">
+      <header class="panel__head game-hud">
+        <h2 id="stageTitle" class="panel__title">—</h2>
+        <span class="panel__spacer"></span>
+        <dl class="hud" id="hud" hidden>
+          <div><dt data-i18n="hudRound">Ronda</dt><dd id="hudRound">0/0</dd></div>
+          <div><dt data-i18n="hudScore">Puntos</dt><dd id="hudScore">0</dd></div>
+          <div><dt data-i18n="hudStreak">Racha</dt><dd id="hudStreak">0</dd></div>
+          <div><dt data-i18n="hudAcc">Aciertos</dt><dd id="hudAcc">—</dd></div>
+        </dl>
+        <button type="button" class="btn btn--ghost btn--sm" id="quitBtn" hidden><span data-i18n="quit">Terminar</span> <kbd>esc</kbd></button>
+      </header>
+      <div class="game-meter" aria-hidden="true"><span id="meter"></span></div>
+      <div id="stage" class="game-stage__body" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer class="statusbar">
+    <span class="statusbar__dot" aria-hidden="true"></span>
+    <span data-i18n="footerShort">Sin fines comerciales · cada foto y sonido muestra su autor y licencia</span>
+    <span class="panel__spacer"></span>
+    <span class="statusbar__src">iNaturalist · Wikipedia</span>
+  </footer>
+
+  <script src="js/groups.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>

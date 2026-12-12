@@ -13,7 +13,8 @@ The design system now lives as a Claude Design System artifact named **BirdLand*
 | File | What it holds |
 |---|---|
 | `css/tokens.css` | All design tokens (CSS custom properties). Change values here only. |
-| `css/components.css` | Base, type helpers, button, segmented control, chip/badge, breadcrumbs, field, panel, key/value table, bird tile (grid + list view), masonry, pager, search popover (species + places), where table, modal (species view), lightbox, tooltip, reveal and ambient motion. |
+| `css/components.css` | Base, type helpers, button, segmented control, chip/badge, breadcrumbs, field, panel, key/value table, group bar (family select + group chips + Practice), bird tile (grid + list view), masonry, pager, search popover (species + places), where table, modal (species view), lightbox, tooltip, reveal and ambient motion. |
+| `css/game.css` | Game page: setup panel (mode cards, small segmented controls), progress (stacked bars, legend dots, per-group rows), HUD + progress meter, question layouts, answer options (name and photo), song player, type box, feedback strip, result screen. |
 | `css/site.css` | App shell: top bar, two-pane workspace, status bar, credits popover, narrow-screen stacking. |
 | `js/decor.js` | Procedural SVG decor (treeline, flock; leaf, branch and tree remain available). |
 | `js/motion.js` | `data-reveal` scroll reveal (also inside scrolling panels). |
@@ -29,3 +30,9 @@ The design system now lives as a Claude Design System artifact named **BirdLand*
 - Prefer **cutouts** (`img/birds/<taxonId>.webp`, transparent WebP, max 900 px), manifest `data/cutouts.json`. Only the bird is kept; background and anything not part of the bird is removed.
 - Only licenses that allow adaptations (CC0, BY, BY-SA, BY-NC, BY-NC-SA). **Never ND.** The cutout keeps the original license and attribution.
 - Without a cutout, the photo fills the tile (`.bird-card--photo`), with its credit.
+
+## Game patterns
+- **Right / wrong** use `--color-primary` / `--color-danger` (soft backgrounds, 1px inset ring) plus a ✓ / ✗ glyph, never color alone.
+- **Progress** is a 6px stacked bar: mastered `--color-primary`, learning `--sun-300`, rest `--color-surface-sunken`; due-for-review dot `--berry-500`.
+- **Keys** are shown as `kbd` on every option and action (`1`–`4`, `↵`, `?`, `esc`).
+- Mystery images use neutral alt text ("Mystery bird") so the answer isn't read out.

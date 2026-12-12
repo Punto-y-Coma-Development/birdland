@@ -11,7 +11,7 @@
   const norm = (s) => (s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[-'’]/g, " ").replace(/\s+/g, " ").trim();
   const cap = (s) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : s);
   const square = (u) => (u || "").replace(/\/(square|small|medium|large|original|thumb)\.(\w+)(\?.*)?$/, "/square.$2");
-  const MAX_SPECIES = 8, MAX_PLACES = 4, MAX_LIVE = 5, LIVE_BELOW = 5;
+  const MAX_SPECIES = 8, MAX_PLACES = 4, MAX_GROUPS = 3, MAX_LIVE = 5, LIVE_BELOW = 5;
 
   // Places in the saved data. "go" uses the same "<A3>:<province>" form as the quick-pick chips.
   const REGION = {
@@ -44,7 +44,22 @@
       s.hay = s.keys.join(" | ");
       return s;
     });
+    // Groups (js/groups.js) and families of the saved species, for "pinchaflores", "falcons", "Trochilidae"…
+    const saved = index.filter((s) => s.fam);
+    groupIndex = BirdGroups.count(saved).map(({ g, n }) => ({ value: "g:" + g.id, es: g.es, en: g.en, n, keys: [g.es, g.en, ...(g.alias || [])].map(norm) }))
+      .concat(BirdGroups.families(saved, "es").filter((f) => !BirdGroups.GROUPS.some((g) => !g.gen && g.fam.length === 1 && g.fam[0] === f.fam)).map((f) => {
+        const any = saved.find((s) => s.fam === f.fam);
+        return { value: "f:" + f.fam, fam: f.fam, es: BirdGroups.famLabel(any, "es"), en: BirdGroups.famLabel(any, "en"), n: f.n, keys: [any.famEs, any.famEn, f.fam].map(norm) };
+      }));
     return index;
+  }
+  let groupIndex = [];
+  // Groups/families whose name has a word starting with the query (or the whole name does).
+  function findGroups(q) {
+    if (q.length < 3) return [];
+    const hit = (k) => k.startsWith(q) || k.split(/[ ,]+/).some((w) => w.length > 2 && w.startsWith(q)) ? (k.startsWith(q) ? 2 : 1) : 0;
+    return groupIndex.map((g) => { const v = Math.max(...g.keys.map(hit)); return [g, v ? v + (g.fam ? 0 : .5) : 0]; }).filter(([, v]) => v > 0)
+      .sort((a, b) => b[1] - a[1] || b[0].n - a[0].n).slice(0, MAX_GROUPS).map(([g]) => g);
   }
   // Where a species is in the saved data: [{ key, label, go, n }]
   function whereFor(id, lang) {
@@ -77,8 +92,8 @@
 
   // ---------- combobox ----------
   class SpeciesSearch {
-    constructor(input, { lang, t, map, onSpecies, onPlace }) {
-      Object.assign(this, { input, lang, t, map, onSpecies, onPlace });
+    constructor(input, { lang, t, map, onSpecies, onPlace, onGroup }) {
+      Object.assign(this, { input, lang, t, map, onSpecies, onPlace, onGroup });
       this.pop = document.createElement("div");
       this.pop.className = "search-pop"; this.pop.id = "searchPop"; this.pop.setAttribute("role", "listbox"); this.pop.hidden = true;
       input.closest(".topnav__search").append(this.pop);
@@ -102,10 +117,11 @@
       const species = index.map((s) => [s, score(s, q, words)]).filter(([, v]) => v > 0)
         .sort((a, b) => b[1] - a[1]).slice(0, MAX_SPECIES).map(([s]) => s);
       const places = this.places(q);
+      const groups = this.onGroup ? findGroups(q) : [];
       // Few saved matches: also ask iNaturalist (debounced; results arrive later).
       if (q.length >= 3 && species.length < LIVE_BELOW) this.fetchLive(q, species);
       else { this.live = []; this.liveQ = ""; this.liveState = null; }
-      this.render(q, species, places);
+      this.render(q, species, places, groups);
     }
     places(q) {
       if (!this.map || !this.map.countries.length) return [];
@@ -136,7 +152,7 @@
     }
     name(s) { return (this.lang === "es" ? s.es || s.en : s.en || s.es) || s.sci; }
     other(s) { return this.lang === "es" ? s.en : s.es; }
-    render(q, species, places) {
+    render(q, species, places, groups = []) {
       const t = this.t, rows = [];
       this.opts = [];
       // Places go first when one is named exactly like the query, or starts with it and no species name does.
@@ -155,6 +171,13 @@
       const thumb = (s) => s.cut ? `<span class="search-opt__thumb is-cut"><img src="${esc(s.cut)}" alt="" loading="lazy"></span>`
         : s.thumb ? `<span class="search-opt__thumb"><img src="${esc(s.thumb)}" alt="" loading="lazy"></span>` : `<span class="search-opt__thumb"></span>`;
       if (placesFirst) placeRows();
+      if (groups.length) {
+        rows.push(`<div class="search-pop__group"><span>${t("srchGroups")}</span><span class="mono">${t("srchSaved")}</span></div>`);
+        groups.forEach((g) => opt({ type: "group", value: g.value }, `<span class="search-opt__thumb search-opt__thumb--place" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16l-6 8v6l-4-2v-4z"/></svg></span>
+          <span class="search-opt__text"><span class="search-opt__name">${mark(g[this.lang], q)} <span class="search-opt__alt">· ${mark(g[this.lang === "es" ? "en" : "es"], q)}</span></span>
+          <span class="search-opt__sub">${g.fam ? `${t("famLabel")} <i>${mark(g.fam, q)}</i>` : t("groupLabel")}</span></span>
+          <span class="search-opt__meta mono" title="${esc(t("srchGroupN"))}"><b>${g.n}</b> spp.</span>`));
+      }
       if (species.length) {
         rows.push(`<div class="search-pop__group"><span>${t("srchSpecies")}</span><span class="mono">${t("srchSaved")}</span></div>`);
         species.forEach((s) => {
@@ -206,6 +229,7 @@
       const o = this.opts[i]; if (!o) return;
       this.close(); this.input.value = ""; this.active = -1;
       if (o.type === "species") this.onSpecies(o.id);
+      else if (o.type === "group") this.onGroup(o.value);
       else this.onPlace(o.f, o.place);
       this.input.blur();
     }

@@ -129,6 +129,9 @@ button.chip--forest:hover { border-color: var(--moss-400); color: var(--moss-300
 .field input, .field select { border: 0; outline: 0; background: transparent; min-width: 0; flex: 1; font-size: var(--text-sm); }
 .field svg { width: 14px; height: 14px; flex: none; color: var(--color-ink-subtle); }
 .field kbd { color: var(--color-ink-subtle); }
+.field--sm { height: var(--control-sm); padding: 0 var(--space-1) 0 var(--space-2); }
+.field--sm select { font-size: var(--text-xs); cursor: pointer; }
+.field .label { flex: none; }
 .field--dark { background: var(--forest-surface); border-color: var(--forest-border); color: var(--forest-ink); }
 .field--dark input::placeholder { color: var(--forest-muted); }
 .field--dark svg { color: var(--forest-muted); }
@@ -433,3 +436,15 @@ button.chip--forest:hover { border-color: var(--moss-400); color: var(--moss-300
   .flock { display: none; }
   [data-reveal] { opacity: 1; transform: none; }
 }
+
+/* ---------- Group bar (bird groups + family filter) ----------
+   One row: family select | scrolling group chips | "Practice" link to the game.
+   Groups are friendly names built from families and genera (js/groups.js). */
+.group-bar { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-1) var(--space-3); border-bottom: 1px solid var(--color-border); flex: none; min-width: 0; }
+.group-bar__fam { flex: none; max-width: 220px; }
+.group-bar__fam select { max-width: 150px; text-overflow: ellipsis; }
+.group-bar__chips { display: flex; gap: var(--space-1); overflow-x: auto; scrollbar-width: thin; min-width: 0; flex: 1; padding-block: 2px; mask-image: linear-gradient(90deg, #000 calc(100% - 24px), transparent); }
+.group-bar__chips .chip { flex: none; white-space: nowrap; }
+.group-bar__play { flex: none; }
+.group-bar__play svg { width: 12px; height: 12px; }
+@media (max-width: 760px) { .group-bar { flex-wrap: wrap; } .group-bar__chips { order: 3; flex-basis: 100%; } }
