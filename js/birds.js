@@ -278,6 +278,7 @@
         <h2 id="detailTitle">${esc(o.name)}</h2>
         <p class="sci">${o.sci}</p>
         <div class="row">${o.chips}</div>
+        ${o.where || ""}
         ${o.about || ""}
         <h3>${o.t("sounds")}</h3><div id="soundList">${o.sounds}</div>
         <h3>${o.t("links")}</h3>
@@ -290,14 +291,46 @@
     <a class="btn btn--sm btn--ghost" href="https://ebird.org/search?q=${encodeURIComponent(sci)}" target="_blank" rel="noopener">eBird</a>`;
   const cutCredit = (cut, t) => `<p class="credit">${t("cutoutCredit")} ${esc(cut.attribution)} · <a href="${licUrl(cut.license)}" target="_blank" rel="noopener">${licLabel(cut.license)}</a> · <a href="${esc(cut.source)}" target="_blank" rel="noopener">iNaturalist</a></p>`;
 
-  function openDetail({ id, lang, t, regionParams }) {
+  // "Where it was seen": places in the saved data that list this species, each with a
+  // button that shows the place on the map; plus iNaturalist's own observation map.
+  async function whereHtml(id, sci, lang, t) {
+    let rows = [];
+    try { await BirdSearch.buildIndex(); rows = BirdSearch.whereFor(id, lang); } catch { /* search not loaded */ }
+    const inatMap = `<a href="https://www.inaturalist.org/observations?taxon_id=${id}&amp;quality_grade=research&amp;view=map" target="_blank" rel="noopener">${t("whereInat")}</a>`;
+    return `<h3>${t("whereTitle")}</h3>${rows.length ? `<table class="where"><tbody>${rows.map((w) => `<tr>
+        <th scope="row">${esc(w.label)}</th><td class="mono">${w.n.toLocaleString()} ${t("obs")}</td>
+        <td><button type="button" class="btn btn--sm btn--ghost" data-where="${esc(w.go)}" data-sci="${esc(sci)}">${t("whereShow")}</button></td></tr>`).join("")}</tbody></table>
+      <p class="credit">${t("whereNote")} · ${inatMap}</p>`
+      : `<p class="muted">${t("whereNone")} ${inatMap}.</p>`}`;
+  }
+  // A saved dataset that has this species (the selected place's first).
+  async function localWith(id) {
+    if (currentLocal && currentLocal.byId.has(id)) return currentLocal;
+    for (const key of Object.keys(LOCAL)) {
+      const [a3, iso] = key.split(":");
+      const d = await localFor({ level: "province", country: { a3 }, province: { iso } });
+      if (d && d.byId.has(id)) return d;
+    }
+    return null;
+  }
+
+  let openToken = null;
+  async function openDetail({ id, lang, t, regionParams }) {
+    const token = (openToken = Symbol());
+    const stale = () => token !== openToken; // a newer species was opened meanwhile
     const body = $("#detailBody");
     body.innerHTML = `<div class="species"><div class="skeleton" style="height:320px"></div><div class="skeleton" style="height:320px"></div></div>`;
     body.scrollTop = 0;
+    await ready;
     const cut = cutouts.get(id);
-    const loc = currentLocal && currentLocal.byId.get(id);
-    if (loc) return Promise.resolve(renderLocal(loc, cut, { body, lang, t }));
-    return inat(`/taxa/${id}`, {}, lang).then(({ results: [tx] }) => {
+    const ds = await localWith(id);
+    if (ds) {
+      const where = await whereHtml(id, ds.byId.get(id).sci, lang, t);
+      return stale() ? null : renderLocal(ds.byId.get(id), cut, { body, lang, t, ds, where });
+    }
+    return inat(`/taxa/${id}`, {}, lang).then(async ({ results: [tx] }) => {
+      const where = await whereHtml(tx.id, tx.name, lang, t);
+      if (stale()) return null;
       const name = tx.preferred_common_name || (cut && cut[lang]) || tx.name;
       const photos = (tx.taxon_photos || []).map((p) => p.photo).filter((p) => p.license_code).slice(0, 9);
       const cs = tx.conservation_status;
@@ -308,6 +341,7 @@
         fam: (tx.ancestors || []).filter((a) => a.rank === "family").map((a) => a.name).join(""),
         sci: esc(tx.name),
         chips: `${cs ? `<span class="chip chip--danger">${t("status")}: ${esc(cs.status_name || cs.status)}</span>` : ""}<span class="chip chip--leaf">${(tx.observations_count || 0).toLocaleString()} ${t("obsWorld")}</span>`,
+        where,
         heroCredit: cut ? cutCredit(cut, t) : photos[0] ? `<p class="credit">${esc(photos[0].attribution)} · ${licLabel(photos[0].license_code)}</p>` : "",
         about: tx.wikipedia_summary ? `<h3>${t("about")}</h3><p>${esc(stripTags(tx.wikipedia_summary))}</p>` : "",
         sounds: `<div class="skeleton" style="height:60px"></div>`,
@@ -316,10 +350,10 @@
       });
       loadSounds(tx, lang, t, regionParams);
       return name;
-    }).catch(() => { body.innerHTML = `<p class="species__error">${t("error")}</p>`; });
+    }).catch(() => { if (!stale()) body.innerHTML = `<p class="species__error">${t("error")}</p>`; });
   }
   // From the saved dataset: no API calls (photos and sounds load from iNaturalist's file servers).
-  function renderLocal(x, cut, { body, lang, t }) {
+  function renderLocal(x, cut, { body, lang, t, ds, where }) {
     const name = (lang === "es" ? cap(x.es) || x.en : x.en || cap(x.es)) || x.sci;
     const about = lang === "es" ? (x.wiki.es || x.wiki.en) : (x.wiki.en || x.wiki.es);
     const aboutLang = lang === "es" && !x.wiki.es && x.wiki.en ? " (en inglés)" : lang === "en" && !x.wiki.en && x.wiki.es ? " (in Spanish)" : "";
@@ -332,9 +366,10 @@
       t, name,
       fam: (lang === "es" ? x.famEs : x.famEn) || x.fam,
       sci: `${esc(x.sci)}${lang === "es" && x.en ? ` · ${esc(x.en)}` : lang === "en" && x.es ? ` · ${esc(cap(x.es))}` : ""}`,
-      chips: `<span class="chip chip--leaf">${x.n.toLocaleString()} ${t("obsHere")} ${esc(currentLocal.place.name)}</span>
+      chips: `<span class="chip chip--leaf">${x.n.toLocaleString()} ${t("obsHere")} ${esc(ds.place.name)}</span>
         ${x.est === "endemic" ? `<span class="chip chip--leaf">${t("endemic")}</span>` : x.est === "introduced" ? `<span class="chip">${t("introduced")}</span>` : ""}
         ${x.iucn && x.iucn !== "LC" ? `<span class="chip chip--danger">${t("status")}: ${esc(IUCN[x.iucn] || x.iucn)}</span>` : ""}`,
+      where,
       hero: cut ? `<img src="${esc(cut.img)}" alt="${esc(name)}">`
         : photos[0] ? `<img class="is-photo" src="${esc(big(photos[0], "large"))}" alt="${esc(name)}">` : "",
       heroCredit: cut ? cutCredit(cut, t)
