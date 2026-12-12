@@ -13,7 +13,7 @@ The design system now lives as a Claude Design System artifact named **BirdLand*
 | File | What it holds |
 |---|---|
 | `css/tokens.css` | All design tokens (CSS custom properties). Change values here only. |
-| `css/components.css` | Base, type helpers, button, segmented control, chip/badge, breadcrumbs, field, panel, key/value table, bird tile (grid + list view), masonry, pager, modal (species view), lightbox, tooltip, reveal and ambient motion. |
+| `css/components.css` | Base, type helpers, button, segmented control, chip/badge, breadcrumbs, field, panel, key/value table, bird tile (grid + list view), masonry, pager, search popover (species + places), where table, modal (species view), lightbox, tooltip, reveal and ambient motion. |
 | `css/site.css` | App shell: top bar, two-pane workspace, status bar, credits popover, narrow-screen stacking. |
 | `js/decor.js` | Procedural SVG decor (treeline, flock; leaf, branch and tree remain available). |
 | `js/motion.js` | `data-reveal` scroll reveal (also inside scrolling panels). |

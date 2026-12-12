@@ -19,7 +19,13 @@
       stat1: "Especies en Pichincha", stat2: "Especies en Ecuador", stat3: "Provincias y estados en el mapa",
       globeEyebrow: "Mapa", globeTitle: "Elige un lugar, descubre sus aves",
       globeHint: "Arrastra para mover · rueda o pellizco para acercar · clic para elegir",
-      placeSearch: "Buscar país o provincia…", seeBirds: "Ver aves de", world: "Mundo",
+      placeSearch: "Buscar especie o lugar…",
+      srchSpecies: "Especies", srchSaved: "datos guardados", srchOnline: "Más especies · en línea", srchPlaces: "Lugares",
+      srchLoading: "Buscando en iNaturalist…", srchOffline: "Sin conexión con iNaturalist.", srchNoMore: "No hay más coincidencias.",
+      srchNone: "Ninguna especie ni lugar coincide.", srchMove: "moverse", srchOpen: "abrir", srchClose: "cerrar",
+      srchSeenIn: "Observaciones en", srchWorld: "mundo",
+      whereTitle: "Dónde se ha visto", whereShow: "Ver en el mapa", whereInat: "mapa de observaciones en iNaturalist",
+      whereNote: "Según los datos guardados de BirdLand", whereNone: "Aún no está en los datos guardados de BirdLand (Pichincha, Ecuador). Mira el", seeBirds: "Ver aves de", world: "Mundo",
       birdsEyebrow: "Aves observadas", birdsOf: "Aves de", birdsWorld: "Aves del mundo", filter: "Filtrar por nombre…",
       speciesLabel: "Especie", prevSpecies: "Especie anterior", nextSpecies: "Especie siguiente", copyLink: "Copiar enlace", copied: "Enlace copiado",
       pgFirst: "Primera página", pgPrev: "Página anterior", pgNext: "Página siguiente", pgLast: "Última página", pgPage: "Página", pgSize: "Por página",
@@ -48,7 +54,13 @@
       stat1: "Species in Pichincha", stat2: "Species in Ecuador", stat3: "Provinces and states on the map",
       globeEyebrow: "Map", globeTitle: "Pick a place, meet its birds",
       globeHint: "Drag to pan · scroll or pinch to zoom · click to choose",
-      placeSearch: "Search a country or province…", seeBirds: "See birds of", world: "World",
+      placeSearch: "Search a species or place…",
+      srchSpecies: "Species", srchSaved: "saved data", srchOnline: "More species · online", srchPlaces: "Places",
+      srchLoading: "Searching iNaturalist…", srchOffline: "Can't reach iNaturalist.", srchNoMore: "No more matches.",
+      srchNone: "No species or place matches.", srchMove: "move", srchOpen: "open", srchClose: "close",
+      srchSeenIn: "Observations in", srchWorld: "world",
+      whereTitle: "Where it was seen", whereShow: "Show on map", whereInat: "iNaturalist observation map",
+      whereNote: "From BirdLand's saved data", whereNone: "Not in BirdLand's saved data yet (Pichincha, Ecuador). See the", seeBirds: "See birds of", world: "World",
       birdsEyebrow: "Observed birds", birdsOf: "Birds of", birdsWorld: "Birds of the world", filter: "Filter by name…",
       speciesLabel: "Species", prevSpecies: "Previous species", nextSpecies: "Next species", copyLink: "Copy link", copied: "Link copied",
       pgFirst: "First page", pgPrev: "Previous page", pgNext: "Next page", pgLast: "Last page", pgPage: "Page", pgSize: "Per page",
@@ -186,22 +198,21 @@
     loadTimer = setTimeout(async () => {
       regionParams = (await BirdData.placeFor(sel, lang)).params;
       await grid.load(sel);
+      if (pendingFilter) { $("#birdFilter").value = pendingFilter; grid.filter(pendingFilter); pendingFilter = null; }
       firstLoad();
     }, 250);
   }
   function fillPlaceList(provs) {
-    const names = globe.countries.map((c) => globe.name(c)).concat(provs.map((p) => globe.name(p)));
-    $("#placeList").innerHTML = [...new Set(names.filter(Boolean))].sort((a, b) => a.localeCompare(b)).map((n) => `<option value="${esc(n)}">`).join("");
     if (globe.selCountry) $("#placeMeta").textContent = selection && selection.level === "province" ? $("#placeMeta").textContent
       : `${t("country")} · ${provs.length ? provs.length + " " + t("provinces") : t("noProvinces")}`;
   }
-  $("#placeSearch").addEventListener("change", (e) => {
-    const q = e.target.value.trim().toLowerCase(); if (!q) return;
-    const p = globe.provinces.find((f) => globe.name(f).toLowerCase() === q);
-    if (p) globe.selectProvince(p);
-    else { const c = globe.countries.find((f) => globe.name(f).toLowerCase() === q || (f.properties.en || "").toLowerCase() === q); if (c) globe.selectCountry(c.properties.a3); }
-    e.target.value = "";
+  // Top-bar search: species (saved data + iNaturalist) and places on the map.
+  new BirdSearch.SpeciesSearch($("#placeSearch"), {
+    lang, t, map: globe,
+    onSpecies: (id) => openSpecies(id),
+    onPlace: (f, type) => (type === "province" ? globe.selectProvince(f) : globe.selectCountry(f.properties.a3))
   });
+  let pendingFilter = null; // species name to filter the grid by once a place loads
   document.addEventListener("click", (e) => {
     const b = e.target.closest("[data-go]"); if (!b) return;
     const [a3, prov] = b.dataset.go.split(":");
@@ -282,6 +293,15 @@
   $("#detailBody").addEventListener("click", (e) => {
     const img = e.target.closest("img[data-full]"); if (!img) return;
     $("#lightboxImg").src = img.dataset.full; $("#lightboxCap").textContent = img.dataset.cap; $("#lightbox").hidden = false;
+  });
+  // "Show on map" in the species view: go to the place and filter its list to this species.
+  $("#detailBody").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-where]"); if (!b) return;
+    pendingFilter = b.dataset.sci;
+    closeSpecies();
+    const [a3, prov] = b.dataset.where.split(":");
+    if (prov) globe.selectProvinceByName(a3, (f) => f.properties.name === prov || f.properties.name_es === prov);
+    else globe.selectCountry(a3);
   });
   $("#lightbox").onclick = () => ($("#lightbox").hidden = true);
   addEventListener("keydown", (e) => {
