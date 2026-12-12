@@ -36,7 +36,7 @@ Rebuild or add another place with `tools/build_place_dataset.js` (run in a brows
 | Source | Use | Key | Notes |
 |---|---|---|---|
 | iNaturalist API v1 | species, places, photos, sounds, Wikipedia summaries | none | ~1 request/second; the app queues requests. Only CC-licensed media, always with author + license. |
-| Bird cutouts (`img/birds`) | transparent-background birds | – | Made with rembg (`isnet-general-use`) from CC iNaturalist photos; each keeps the original license and attribution. ND photos excluded. See `tools/make_cutouts.py`. |
+| Bird cutouts (`img/birds`) | transparent-background birds | – | Bird cut with BiRefNet; the perch, branches and anything else in the bird's plane (or in front of it) are kept using a Depth Anything V2 depth map. From CC iNaturalist photos; each keeps the original license and attribution. ND photos excluded. See `tools/make_cutouts.py`. |
 | Natural Earth | country (1:50m) and province/state (1:10m, simplified) borders | none | Public domain. Rebuild with `tools/build_geo.sh`. |
 | d3 + topojson-client | globe projection | – | ISC license, vendored in `js/vendor/`. |
 | Google Fonts | Fraunces, DM Sans | – | SIL Open Font License. |
