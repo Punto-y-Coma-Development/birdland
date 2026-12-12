@@ -29,25 +29,27 @@
   gap: var(--space-2); padding: var(--space-2); min-height: 0;
 }
 
-/* ---------- Globe pane ---------- */
-.globe-pane { position: relative; overflow: hidden auto; }
-.globe-pane .toolbar { display: flex; gap: 2px; color: var(--forest-ink); }
-.globe-pane .toolbar .btn:hover { background: var(--forest-raised); }
-.globe-stage { position: relative; aspect-ratio: 1; width: calc(100% - 2 * var(--space-3)); max-width: 380px; max-height: 46vh; margin: var(--space-2) auto 0; flex: none; }
-.globe-stage canvas { width: 100%; height: 100%; cursor: grab; touch-action: none; border-radius: 50%; }
-.globe-stage canvas.is-dragging { cursor: grabbing; }
-.globe-stage__flock { inset: 0; overflow: hidden; opacity: .55; }
-.globe-hint { margin: var(--space-1) 0 0; text-align: center; font-size: var(--text-2xs); color: var(--forest-muted); }
+/* ---------- Map pane: the map fills every pixel the inspector leaves ---------- */
+.map-pane { position: relative; overflow: hidden; }
+.map-pane .toolbar { display: flex; gap: 2px; color: var(--forest-ink); }
+.map-pane .toolbar .btn:hover { background: var(--forest-raised); }
+.map-stage { position: relative; flex: 1 1 0; min-height: 220px; overflow: hidden; background: var(--globe-ocean-2); }
+.map-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; touch-action: none; }
+.map-stage canvas.is-dragging { cursor: grabbing; }
+.map-stage__flock { inset: 0; overflow: hidden; opacity: .4; pointer-events: none; }
+.map-hint {
+  position: absolute; left: var(--space-2); bottom: var(--space-2); margin: 0; pointer-events: none;
+  padding: 1px 6px; border-radius: var(--radius-xs); background: rgba(5, 15, 8, .6);
+  font-size: var(--text-2xs); color: var(--forest-muted);
+}
 
-.inspector { display: grid; gap: var(--space-3); padding: var(--space-3); margin-top: var(--space-2); border-top: 1px solid var(--forest-border); position: relative; z-index: 1; }
+.inspector { flex: none; display: grid; gap: var(--space-2); padding: var(--space-2) var(--space-3) var(--space-3); border-top: 1px solid var(--forest-border); position: relative; z-index: 1; max-height: 52%; overflow-y: auto; scrollbar-width: thin; }
 .inspector__head { display: grid; gap: 2px; }
 .place-name { font-size: var(--text-xl); color: var(--moss-300); }
 .place-name.pop { animation: pop var(--dur-slow) var(--ease-out); }
 @keyframes pop { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 #placeMeta { margin: 0; font-size: var(--text-sm); }
 .inspector .quick { margin-top: var(--space-1); }
-.globe-pane__treeline { position: sticky; bottom: 0; margin-top: auto; height: 56px; flex: none; pointer-events: none; opacity: .9; }
-.globe-pane__treeline svg { width: 100%; height: 100%; }
 
 /* ---------- Species pane ---------- */
 .birds-pane__head { flex-wrap: wrap; padding-block: var(--space-1); }
@@ -58,7 +60,7 @@
   border-bottom: 1px solid var(--color-border); overflow-x: auto; scrollbar-width: thin; flex: none;
 }
 .birds-pane__scroll { flex: 1; min-height: 0; overflow-y: auto; padding: var(--space-3); scrollbar-width: thin; }
-.birds-pane__more { display: flex; justify-content: center; margin-top: var(--space-3); }
+.birds-pane__pager { flex: none; border-top: 1px solid var(--color-border); background: var(--color-surface-muted); }
 
 /* ---------- Status bar ---------- */
 .statusbar {
@@ -95,7 +97,9 @@
   .topnav__search { flex: 1; width: auto; }
   .topnav__search kbd { display: none; }
   .workspace { display: flex; flex-direction: column; }
-  .globe-pane { overflow: hidden; }
+  .map-pane { overflow: hidden; }
+  .map-stage { flex: none; height: 56vh; min-height: 300px; }
+  .inspector { max-height: none; }
   .birds-pane { overflow: visible; }
   .birds-pane__scroll { overflow: visible; }
   .birds-pane__filter { width: 100%; order: 5; }

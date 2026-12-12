@@ -1,4 +1,4 @@
-/* BirdLand home page: wires the globe, the bird grid, i18n and counters. */
+/* BirdLand home page: wires the map, the bird grid, i18n and counters. */
 (() => {
   "use strict";
   const $ = (s) => document.querySelector(s);
@@ -16,11 +16,13 @@
       heroCredit: "Colibrí aliazul (<i>Pterophanes cyanopterus</i>) · foto © Giovanni Bermúdez Bohórquez, CC BY, recortada",
       introEyebrow: "Empezamos en casa", introTitle: "Quito, una ciudad entre colibríes",
       introLead: "En el Distrito Metropolitano de Quito se han registrado cientos de especies de aves, desde el gorrión chingolo del parque hasta el colibrí picoespada del bosque nublado.",
-      stat1: "Especies en Pichincha", stat2: "Especies en Ecuador", stat3: "Provincias y estados en el globo",
-      globeEyebrow: "Globo", globeTitle: "Elige un lugar, descubre sus aves",
-      globeHint: "Arrastra para girar · rueda o pellizco para acercar · clic para elegir",
+      stat1: "Especies en Pichincha", stat2: "Especies en Ecuador", stat3: "Provincias y estados en el mapa",
+      globeEyebrow: "Mapa", globeTitle: "Elige un lugar, descubre sus aves",
+      globeHint: "Arrastra para mover · rueda o pellizco para acercar · clic para elegir",
       placeSearch: "Buscar país o provincia…", seeBirds: "Ver aves de", world: "Mundo",
-      birdsEyebrow: "Aves observadas", birdsOf: "Aves de", birdsWorld: "Aves del mundo", filter: "Filtrar por nombre…", more: "Cargar más aves",
+      birdsEyebrow: "Aves observadas", birdsOf: "Aves de", birdsWorld: "Aves del mundo", filter: "Filtrar por nombre…",
+      speciesLabel: "Especie", prevSpecies: "Especie anterior", nextSpecies: "Especie siguiente", copyLink: "Copiar enlace", copied: "Enlace copiado",
+      pgFirst: "Primera página", pgPrev: "Página anterior", pgNext: "Página siguiente", pgLast: "Última página", pgPage: "Página", pgSize: "Por página",
       loading: "Cargando aves…", speciesN: "especies", approx: "(zona aproximada)", offline: "Sin conexión con iNaturalist: mostramos las aves destacadas guardadas.",
       error: "No se pudo cargar. Intenta de nuevo.", noResults: "No hay aves con ese nombre aquí.",
       obs: "obs.", obsWorld: "observaciones en el mundo", photo: "foto", status: "Estado", about: "Sobre esta especie", sounds: "Cantos y llamados",
@@ -43,11 +45,13 @@
       heroCredit: "Great Sapphirewing (<i>Pterophanes cyanopterus</i>) · photo © Giovanni Bermúdez Bohórquez, CC BY, cut out",
       introEyebrow: "Starting at home", introTitle: "Quito, a city among hummingbirds",
       introLead: "Hundreds of bird species have been recorded in Quito's Metropolitan District, from the park's Rufous-collared Sparrow to the cloud forest's Sword-billed Hummingbird.",
-      stat1: "Species in Pichincha", stat2: "Species in Ecuador", stat3: "Provinces and states on the globe",
-      globeEyebrow: "Globe", globeTitle: "Pick a place, meet its birds",
-      globeHint: "Drag to spin · scroll or pinch to zoom · click to choose",
+      stat1: "Species in Pichincha", stat2: "Species in Ecuador", stat3: "Provinces and states on the map",
+      globeEyebrow: "Map", globeTitle: "Pick a place, meet its birds",
+      globeHint: "Drag to pan · scroll or pinch to zoom · click to choose",
       placeSearch: "Search a country or province…", seeBirds: "See birds of", world: "World",
-      birdsEyebrow: "Observed birds", birdsOf: "Birds of", birdsWorld: "Birds of the world", filter: "Filter by name…", more: "Load more birds",
+      birdsEyebrow: "Observed birds", birdsOf: "Birds of", birdsWorld: "Birds of the world", filter: "Filter by name…",
+      speciesLabel: "Species", prevSpecies: "Previous species", nextSpecies: "Next species", copyLink: "Copy link", copied: "Link copied",
+      pgFirst: "First page", pgPrev: "Previous page", pgNext: "Next page", pgLast: "Last page", pgPage: "Page", pgSize: "Per page",
       loading: "Loading birds…", speciesN: "species", approx: "(approximate area)", offline: "Can't reach iNaturalist: showing the saved featured birds.",
       error: "Could not load. Please try again.", noResults: "No birds with that name here.",
       obs: "obs.", obsWorld: "observations worldwide", photo: "photo", status: "Status", about: "About this species", sounds: "Songs and calls",
@@ -68,6 +72,7 @@
     document.querySelectorAll("[data-i18n]").forEach((el) => { if (!el.dataset.splitDone) el.textContent = t(el.dataset.i18n); });
     document.querySelectorAll("[data-i18n-html]").forEach((el) => { if (!el.dataset.splitDone) el.innerHTML = t(el.dataset.i18nHtml); });
     document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => (el.placeholder = t(el.dataset.i18nPlaceholder)));
+    document.querySelectorAll("[data-i18n-title]").forEach((el) => { el.title = t(el.dataset.i18nTitle); el.setAttribute("aria-label", el.title); });
     $("#langBtn").textContent = lang === "es" ? "EN" : "ES";
   }
   $("#langBtn").onclick = () => { localStorage.setItem("bl_lang", lang === "es" ? "en" : "es"); location.reload(); };
@@ -78,7 +83,7 @@
   let selection = null, regionParams = {};
   const grid = new BirdData.BirdGrid($("#birdGrid"), {
     lang, t,
-    onOpen: (id) => BirdData.openDetail({ id, lang, t, regionParams }),
+    onOpen: (id) => openSpecies(id),
     onStatus: (s) => {
       const st = $("#birdsStatus");
       if (s.loading) st.textContent = t("loading");
@@ -88,8 +93,8 @@
         st.textContent = `${s.filtered ? `${s.total.toLocaleString()} ${t("of")} ` : ""}${s.of.toLocaleString()} ${t("speciesN")} · ${t("savedData")} (${date})`;
       }
       else st.textContent = `${(s.total || 0).toLocaleString()} ${t("speciesN")} ${s.approx ? t("approx") : ""}`;
-      $("#moreBtn").hidden = !s.more;
     },
+    onPage: (p) => renderPager(p),
     onFamilies: (fams) => {
       const el = $("#familyChips");
       el.hidden = !fams.length;
@@ -101,14 +106,53 @@
   $("#familyChips").addEventListener("click", (e) => {
     const b = e.target.closest("[data-fam]"); if (!b) return;
     $("#familyChips").querySelectorAll(".chip").forEach((c) => c.classList.toggle("is-active", c === b));
-    grid.setFamily(b.dataset.fam);
+    grid.setFamily(b.dataset.fam); toTop();
   });
-  $("#moreBtn").onclick = () => grid.more();
+
+  // ---------- pagination ----------
+  // Page numbers with ellipses: 1 … 4 5 [6] 7 8 … 16
+  function pageList(cur, n) {
+    const out = [], add = (x) => out.push(x);
+    const lo = Math.max(2, cur - 2), hi = Math.min(n - 1, cur + 2);
+    add(1); if (lo > 2) add("…");
+    for (let i = lo; i <= hi; i++) add(i);
+    if (hi < n - 1) add("…"); if (n > 1) add(n);
+    return out;
+  }
+  const ICON = {
+    first: '<path d="m17 18-6-6 6-6M7 6v12"/>', prev: '<path d="m15 18-6-6 6-6"/>',
+    next: '<path d="m9 18 6-6-6-6"/>', last: '<path d="m7 18 6-6-6-6M17 6v12"/>'
+  };
+  const KEY = { first: "pgFirst", prev: "pgPrev", next: "pgNext", last: "pgLast" };
+  const iconBtn = (go, icon, dis) => `<button type="button" class="pager__btn pager__btn--icon" data-page="${go}" aria-label="${t(KEY[icon])}" title="${t(KEY[icon])}"${dis ? " disabled" : ""}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[icon]}</svg></button>`;
+  function renderPager(p) {
+    const el = $("#pager");
+    el.hidden = !p.total;
+    if (!p.total) return;
+    const first = p.page === 1, last = p.page === p.pages;
+    el.innerHTML = `
+      <span class="pager__range mono">${p.from.toLocaleString()}–${p.to.toLocaleString()} ${t("of")} ${p.total.toLocaleString()}</span>
+      <span class="pager__pages">
+        ${iconBtn(1, "first", first)}${iconBtn(p.page - 1, "prev", first)}
+        ${pageList(p.page, p.pages).map((n) => n === "…" ? `<span class="pager__gap" aria-hidden="true">…</span>`
+          : `<button type="button" class="pager__btn" data-page="${n}"${n === p.page ? ' aria-current="page"' : ""} aria-label="${t("pgPage")} ${n}">${n}</button>`).join("")}
+        ${iconBtn(p.page + 1, "next", last)}${iconBtn(p.pages, "last", last)}
+      </span>
+      <label class="pager__size"><span>${t("pgSize")}</span>
+        <select id="pageSize">${p.sizes.map((s) => `<option value="${s}"${s === p.size ? " selected" : ""}>${s}</option>`).join("")}</select>
+      </label>`;
+  }
+  const toTop = () => { const sc = $(".birds-pane__scroll"); sc.scrollTop = 0; if (matchMedia("(max-width: 760px)").matches) $("#aves").scrollIntoView({ block: "start" }); };
+  $("#pager").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-page]"); if (!b || b.disabled) return;
+    grid.goTo(+b.dataset.page); toTop();
+  });
+  $("#pager").addEventListener("change", (e) => { if (e.target.id === "pageSize") { grid.setSize(+e.target.value); toTop(); } });
   $("#birdFilter").oninput = (e) => grid.filter(e.target.value);
 
-  // ---------- globe ----------
-  const tip = $("#globeTip");
-  const globe = new BirdGlobe($("#globe"), {
+  // ---------- map ----------
+  const tip = $("#mapTip");
+  const globe = new BirdMap($("#map"), {
     lang,
     markers: [{ ll: [-78.4678, -0.1807], label: "Quito" }],
     onHover: (h) => {
@@ -141,12 +185,13 @@
     clearTimeout(loadTimer);
     loadTimer = setTimeout(async () => {
       regionParams = (await BirdData.placeFor(sel, lang)).params;
-      grid.load(sel);
+      await grid.load(sel);
+      firstLoad();
     }, 250);
   }
   function fillPlaceList(provs) {
     const names = globe.countries.map((c) => globe.name(c)).concat(provs.map((p) => globe.name(p)));
-    $("#placeList").innerHTML = [...new Set(names)].sort((a, b) => a.localeCompare(b)).map((n) => `<option value="${esc(n)}">`).join("");
+    $("#placeList").innerHTML = [...new Set(names.filter(Boolean))].sort((a, b) => a.localeCompare(b)).map((n) => `<option value="${esc(n)}">`).join("");
     if (globe.selCountry) $("#placeMeta").textContent = selection && selection.level === "province" ? $("#placeMeta").textContent
       : `${t("country")} · ${provs.length ? provs.length + " " + t("provinces") : t("noProvinces")}`;
   }
@@ -175,16 +220,78 @@
     if (p) globe.selectProvince(p); else globe.emit();
   });
 
-  // ---------- drawer / lightbox ----------
-  const closeDetail = () => { $("#detail").classList.remove("is-open"); $("#detail").setAttribute("aria-hidden", "true"); document.body.style.overflow = ""; };
-  $("#closeDetail").onclick = closeDetail;
-  $("#detail").onclick = (e) => { if (e.target.id === "detail") closeDetail(); };
+  // ---------- species view: centered modal, deep link #especie/<id> ----------
+  // Opening pushes a history entry, so the browser's Back button closes it and
+  // the link can be shared. Prev/next walk the filtered list without new entries.
+  const ROUTE = /^#especie\/(\d+)$/;
+  const baseTitle = document.title;
+  let firstLoad, pushed = false, lastFocus = null;
+  const ready = new Promise((r) => (firstLoad = r));
+  function openSpecies(id) {
+    lastFocus = document.activeElement;
+    if (location.hash !== `#especie/${id}`) { pushed = true; location.hash = `especie/${id}`; }
+    else showSpecies(id);
+  }
+  async function showSpecies(id) {
+    const m = $("#detail");
+    if (!m.classList.contains("is-open")) {
+      m.classList.add("is-open"); m.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+      $("#closeDetail").focus({ preventScroll: true });
+    }
+    const ids = grid.matched().map((it) => it.taxon.id), i = ids.indexOf(id);
+    $("#detailPos").textContent = i >= 0 ? `${(i + 1).toLocaleString()} / ${ids.length.toLocaleString()}` : "";
+    $("#prevDetail").disabled = i <= 0; $("#nextDetail").disabled = i < 0 || i >= ids.length - 1;
+    $("#detail").dataset.id = id;
+    const name = await BirdData.openDetail({ id, lang, t, regionParams });
+    if (name && +$("#detail").dataset.id === id) document.title = `${name} · BirdLand`;
+  }
+  function hideSpecies() {
+    const m = $("#detail");
+    if (!m.classList.contains("is-open")) return;
+    m.classList.remove("is-open"); m.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = ""; document.title = baseTitle;
+    m.querySelectorAll("audio").forEach((a) => a.pause());
+    if (lastFocus && lastFocus.isConnected) lastFocus.focus({ preventScroll: true });
+  }
+  function closeSpecies() {
+    if (pushed) { pushed = false; history.back(); }
+    else { history.replaceState(null, "", location.pathname + location.search); hideSpecies(); }
+  }
+  function step(d) {
+    const ids = grid.matched().map((it) => it.taxon.id), i = ids.indexOf(+$("#detail").dataset.id);
+    const next = ids[i + d]; if (next === undefined) return;
+    // keep the grid page in step with the species on screen
+    const page = Math.floor((i + d) / grid.size) + 1;
+    if (grid.local && page !== grid.page) grid.goTo(page);
+    location.replace(`#especie/${next}`);
+  }
+  const route = () => { const m = location.hash.match(ROUTE); if (m) showSpecies(+m[1]); else { pushed = false; hideSpecies(); } };
+  addEventListener("hashchange", route);
+  ready.then(route); // a shared link opens once the place's list is loaded
+  $("#closeDetail").onclick = closeSpecies;
+  $("#prevDetail").onclick = () => step(-1);
+  $("#nextDetail").onclick = () => step(1);
+  $("#copyDetail").onclick = async (e) => {
+    const b = e.currentTarget;
+    try { await navigator.clipboard.writeText(location.href); } catch { return; }
+    b.classList.add("is-done"); b.title = t("copied");
+    setTimeout(() => { b.classList.remove("is-done"); b.title = t("copyLink"); }, 1400);
+  };
+  $("#detail").onclick = (e) => { if (e.target.id === "detail") closeSpecies(); };
   $("#detailBody").addEventListener("click", (e) => {
     const img = e.target.closest("img[data-full]"); if (!img) return;
     $("#lightboxImg").src = img.dataset.full; $("#lightboxCap").textContent = img.dataset.cap; $("#lightbox").hidden = false;
   });
   $("#lightbox").onclick = () => ($("#lightbox").hidden = true);
-  addEventListener("keydown", (e) => { if (e.key === "Escape") { $("#lightbox").hidden = true; closeDetail(); } });
+  addEventListener("keydown", (e) => {
+    const open = $("#detail").classList.contains("is-open");
+    if (e.key === "Escape") { if (!$("#lightbox").hidden) $("#lightbox").hidden = true; else if (open) closeSpecies(); }
+    if (open && $("#lightbox").hidden && !/input|select|textarea/i.test(document.activeElement.tagName)) {
+      if (e.key === "ArrowLeft") step(-1);
+      if (e.key === "ArrowRight") step(1);
+    }
+  });
 
   // ---------- counters (live from iNaturalist, animated on scroll) ----------
   function countUp(el, to) {

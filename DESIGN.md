@@ -6,20 +6,20 @@ The design system now lives as a Claude Design System artifact named **BirdLand*
 1. **The bird is the star; the interface is an instrument.** Quiet chrome: hairline borders, small controls, no big hero.
 2. **Dense, not cramped.** 13px body, 4px spacing grid, 28px controls, 36px panel headers.
 3. **Data reads as data.** Counts and dates in IBM Plex Mono with tabular numbers; uppercase 11px labels.
-4. **Nature, restrained.** The forest lives in the dark chrome (top bar, globe panel, status bar), a low treeline under the globe and a faint flock crossing it.
+4. **Nature, restrained.** The forest lives in the dark chrome (top bar, map panel, status bar) and a faint flock crossing the map.
 5. **Credit always visible.** Every photo, cutout and sound shows author + license; credits are one click away in the status bar.
 
 ## Files
 | File | What it holds |
 |---|---|
 | `css/tokens.css` | All design tokens (CSS custom properties). Change values here only. |
-| `css/components.css` | Base, type helpers, button, segmented control, chip/badge, breadcrumbs, field, panel, key/value table, bird tile (grid + list view), masonry, drawer, lightbox, tooltip, reveal and ambient motion. |
+| `css/components.css` | Base, type helpers, button, segmented control, chip/badge, breadcrumbs, field, panel, key/value table, bird tile (grid + list view), masonry, pager, modal (species view), lightbox, tooltip, reveal and ambient motion. |
 | `css/site.css` | App shell: top bar, two-pane workspace, status bar, credits popover, narrow-screen stacking. |
 | `js/decor.js` | Procedural SVG decor (treeline, flock; leaf, branch and tree remain available). |
 | `js/motion.js` | `data-reveal` scroll reveal (also inside scrolling panels). |
 
 ## Tokens in brief
-- **Color.** Scales `--green-*`, `--moss-*`, `--teal-*`, `--bark-*`, `--sun-*`, `--berry-*`. Roles: `--color-bg` (gutters), `--color-surface` (panels), `--color-surface-muted` (headers, zebra rows), `--color-surface-sunken` (wells), `--color-ink` / `-muted` / `-subtle`, `--color-primary` / `-soft`, `--color-accent`, `--color-border` / `-strong`, `--color-focus`, `--color-danger` / `-soft` / `-ink`. Dark chrome: `--forest-bg`, `--forest-surface`, `--forest-raised`, `--forest-border`, `--forest-ink`, `--forest-muted`. Globe: `--globe-*`.
+- **Color.** Scales `--green-*`, `--moss-*`, `--teal-*`, `--bark-*`, `--sun-*`, `--berry-*`. Roles: `--color-bg` (gutters), `--color-surface` (panels), `--color-surface-muted` (headers, zebra rows), `--color-surface-sunken` (wells), `--color-ink` / `-muted` / `-subtle`, `--color-primary` / `-soft`, `--color-accent`, `--color-border` / `-strong`, `--color-focus`, `--color-danger` / `-soft` / `-ink`. Dark chrome: `--forest-bg`, `--forest-surface`, `--forest-raised`, `--forest-border`, `--forest-ink`, `--forest-muted`. Map: `--globe-*` (names kept from the globe era).
 - **Type.** IBM Plex Sans (`--font-body`) + IBM Plex Mono (`--font-mono`), Google Fonts. Fixed scale `--text-2xs` 10px … `--text-2xl` 24px; weights 400/500/600.
 - **Space.** `--space-0` 2px, `--space-1` 4px … `--space-8` 48px. Sizes: `--control-sm/md/lg` 24/28/32, `--bar-h` 44, `--pane-head` 36, `--status-h` 24, `--sidebar-w` 400.
 - **Shape.** `--radius-xs/sm/md/lg` 2/4/6/8, `--radius-pill`; `--radius-blob` only behind cutouts.
