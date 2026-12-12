@@ -15,7 +15,7 @@
       heroCredit: "Colibrí aliazul (<i>Pterophanes cyanopterus</i>) · foto © Giovanni Bermúdez Bohórquez, CC BY, recortada",
       introEyebrow: "Empezamos en casa", introTitle: "Quito, una ciudad entre colibríes",
       introLead: "En el Distrito Metropolitano de Quito se han registrado cientos de especies de aves, desde el gorrión chingolo del parque hasta el colibrí picoespada del bosque nublado.",
-      stat1: "especies observadas en Quito", stat2: "especies observadas en Ecuador", stat3: "provincias y estados en el globo",
+      stat1: "especies observadas en Pichincha", stat2: "especies observadas en Ecuador", stat3: "provincias y estados en el globo",
       globeEyebrow: "Globo interactivo", globeTitle: "Elige un lugar, descubre sus aves",
       globeHint: "Arrastra para girar · rueda o pellizco para acercar · clic para elegir",
       placeSearch: "Buscar país o provincia…", seeBirds: "Ver aves de", world: "Mundo",
@@ -27,7 +27,10 @@
       provinces: "provincias / estados", noProvinces: "Sin divisiones en los datos", country: "País", province: "Provincia / estado",
       footerLead: "Un proyecto sin fines comerciales para descubrir aves. Cada foto y sonido muestra su autor y licencia.",
       credits: "Créditos", cData: "Especies, fotos y cantos:", cCut: "Recortes sin fondo: hechos con rembg a partir de fotos CC de iNaturalist; conservan la licencia y autoría original.",
-      cMap: "Fronteras de países y provincias:", cFont: "Tipografías:"
+      cMap: "Fronteras de países y provincias:", cFont: "Tipografías:",
+      savedData: "datos guardados de iNaturalist", of: "de", allFamilies: "Todas", endemic: "Endémica", introduced: "Introducida", hasSong: "Tiene canto",
+      obsHere: "obs. en", soundElsewhere: "grabado fuera de la provincia", wikiCredit: "Texto:",
+      iucnLC: "Preocupación menor", iucnNT: "Casi amenazada", iucnVU: "Vulnerable", iucnEN: "En peligro", iucnCR: "En peligro crítico"
     },
     en: {
       navGlobe: "Globe", navBirds: "Birds", navObs: "Observations", navDS: "Design system",
@@ -38,7 +41,7 @@
       heroCredit: "Great Sapphirewing (<i>Pterophanes cyanopterus</i>) · photo © Giovanni Bermúdez Bohórquez, CC BY, cut out",
       introEyebrow: "Starting at home", introTitle: "Quito, a city among hummingbirds",
       introLead: "Hundreds of bird species have been recorded in Quito's Metropolitan District, from the park's Rufous-collared Sparrow to the cloud forest's Sword-billed Hummingbird.",
-      stat1: "species observed in Quito", stat2: "species observed in Ecuador", stat3: "provinces and states on the globe",
+      stat1: "species observed in Pichincha", stat2: "species observed in Ecuador", stat3: "provinces and states on the globe",
       globeEyebrow: "Interactive globe", globeTitle: "Pick a place, meet its birds",
       globeHint: "Drag to spin · scroll or pinch to zoom · click to choose",
       placeSearch: "Search a country or province…", seeBirds: "See birds of", world: "World",
@@ -50,7 +53,10 @@
       provinces: "provinces / states", noProvinces: "No subdivisions in the data", country: "Country", province: "Province / state",
       footerLead: "A non-commercial project to discover birds. Every photo and sound shows its author and license.",
       credits: "Credits", cData: "Species, photos and sounds:", cCut: "Background-free cutouts: made with rembg from CC iNaturalist photos; they keep the original license and author.",
-      cMap: "Country and province borders:", cFont: "Fonts:"
+      cMap: "Country and province borders:", cFont: "Fonts:",
+      savedData: "saved iNaturalist data", of: "of", allFamilies: "All", endemic: "Endemic", introduced: "Introduced", hasSong: "Has a song",
+      obsHere: "obs. in", soundElsewhere: "recorded outside the province", wikiCredit: "Text:",
+      iucnLC: "Least concern", iucnNT: "Near threatened", iucnVU: "Vulnerable", iucnEN: "Endangered", iucnCR: "Critically endangered"
     }
   };
   let lang = localStorage.getItem("bl_lang") || ((navigator.language || "es").startsWith("en") ? "en" : "es");
@@ -75,9 +81,25 @@
       const st = $("#birdsStatus");
       if (s.loading) st.textContent = t("loading");
       else if (s.error) st.textContent = s.offline ? t("offline") : t("error");
+      else if (s.saved) {
+        const date = new Date(s.saved + "T12:00:00").toLocaleDateString(lang, { day: "numeric", month: "short", year: "numeric" });
+        st.textContent = `${s.filtered ? `${s.total.toLocaleString()} ${t("of")} ` : ""}${s.of.toLocaleString()} ${t("speciesN")} · ${t("savedData")} (${date})`;
+      }
       else st.textContent = `${(s.total || 0).toLocaleString()} ${t("speciesN")} ${s.approx ? t("approx") : ""}`;
       $("#moreBtn").hidden = !s.more;
+    },
+    onFamilies: (fams) => {
+      const el = $("#familyChips");
+      el.hidden = !fams.length;
+      const top = fams.slice(0, 10);
+      el.innerHTML = [`<button class="chip is-active" data-fam="">${t("allFamilies")}</button>`]
+        .concat(top.map((f) => `<button class="chip" data-fam="${esc(f.fam)}">${esc(f.label)} <small>${f.n}</small></button>`)).join("");
     }
+  });
+  $("#familyChips").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-fam]"); if (!b) return;
+    $("#familyChips").querySelectorAll(".chip").forEach((c) => c.classList.toggle("is-active", c === b));
+    grid.setFamily(b.dataset.fam);
   });
   $("#moreBtn").onclick = () => grid.more();
   $("#birdFilter").oninput = (e) => grid.filter(e.target.value);
@@ -173,7 +195,10 @@
     if (!e.isIntersecting) return; counted.unobserve(e.target);
     const el = e.target;
     if (el.dataset.count) return countUp(el, +el.dataset.count);
-    const params = el.id === "statQuito" ? { swlat: -0.42, swlng: -78.65, nelat: 0.05, nelng: -78.25 } : { place_id: 7512 };
+    if (el.id === "statQuito") { // Pichincha: from the saved dataset, no API call
+      return fetch("data/places/ecu-pichincha.json").then((r) => r.json()).then((d) => countUp(el, d.total)).catch(() => (el.textContent = "—"));
+    }
+    const params = { place_id: 7512 };
     BirdData.inat("/observations/species_counts", { ...params, taxon_id: 3, quality_grade: "research", per_page: 1 }, lang)
       .then((d) => countUp(el, d.total_results)).catch(() => (el.textContent = "—"));
   }), { threshold: .6 });
