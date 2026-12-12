@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BirdLand · Observaciones en el mapa</title>
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Fraunces:opsz,wght,SOFT,WONK@9..144,500..800,0..100,0..1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/observaciones.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html"><img src="img/logo.svg" alt="" width="28" height="28" /> <strong>BirdLand</strong></a>
+    <label class="region">
+      <span data-i18n="region">Región</span>
+      <select id="regionSelect"></select>
+    </label>
+    <input id="searchBox" type="search" data-i18n-placeholder="search" placeholder="Buscar especie…" />
+    <div class="spacer"></div>
+    <button id="langBtn" class="ghost" title="Idioma / Language">EN</button>
+    <button id="settingsBtn" class="ghost" data-i18n-title="settings" title="Ajustes">⚙️</button>
+  </header>
+
+  <main class="layout">
+    <section class="mapwrap">
+      <div id="map"></div>
+      <button id="searchAreaBtn" class="floating hidden" data-i18n="searchArea">Buscar en esta zona</button>
+      <div id="status" class="status"></div>
+    </section>
+
+    <aside class="sidebar">
+      <div class="sidebar-head">
+        <h2 id="listTitle" data-i18n="species">Especies</h2>
+        <span id="speciesCount" class="muted"></span>
+      </div>
+      <div id="speciesGrid" class="grid"></div>
+      <button id="moreBtn" class="ghost wide hidden" data-i18n="more">Cargar más</button>
+    </aside>
+  </main>
+
+  <!-- Species detail -->
+  <div id="detail" class="drawer hidden" role="dialog" aria-modal="true">
+    <div class="drawer-inner">
+      <button id="closeDetail" class="close" aria-label="Cerrar">✕</button>
+      <div id="detailBody"></div>
+    </div>
+  </div>
+
+  <!-- Lightbox for full resolution photos -->
+  <div id="lightbox" class="lightbox hidden">
+    <img id="lightboxImg" alt="" />
+    <div id="lightboxCaption" class="caption"></div>
+  </div>
+
+  <!-- Settings -->
+  <div id="settings" class="drawer small hidden" role="dialog" aria-modal="true">
+    <div class="drawer-inner">
+      <button id="closeSettings" class="close" aria-label="Cerrar">✕</button>
+      <h3 data-i18n="settings">Ajustes</h3>
+      <p data-i18n="xcHelp">Opcional: añade tu clave de API de Xeno-canto para escuchar más grabaciones. Se guarda solo en este navegador.</p>
+      <input id="xcKey" type="password" placeholder="Xeno-canto API key" />
+      <p class="muted"><a href="https://xeno-canto.org/account" target="_blank" rel="noopener" data-i18n="xcGet">Obtener una clave</a></p>
+      <button id="saveSettings" data-i18n="save">Guardar</button>
+    </div>
+  </div>
+
+  <footer class="credits">
+    <span data-i18n="credits">Datos e imágenes:</span>
+    <a href="https://www.inaturalist.org" target="_blank" rel="noopener">iNaturalist</a> ·
+    <a href="https://xeno-canto.org" target="_blank" rel="noopener">Xeno-canto</a> ·
+    <span data-i18n="map">Mapa</span> © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>.
+    <span data-i18n="licNote">Cada foto y sonido muestra su autor y licencia.</span>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+  <script src="js/regions.js"></script>
+  <script src="js/observaciones.js"></script>
+</body>
+</html>

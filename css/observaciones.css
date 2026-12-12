@@ -1,19 +1,21 @@
 :root {
-  --bg: #0f1a14; --panel: #15231b; --card: #1c2e24; --text: #eef3ee; --muted: #9db3a4;
-  --accent: #f2b134; --accent2: #3fb47d; --radius: 12px;
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  /* Mapped to BirdLand design tokens (css/tokens.css) */
+  --bg: var(--forest-bg); --panel: var(--forest-surface); --card: #1a3d26; --text: var(--forest-ink); --muted: var(--forest-muted);
+  --accent: var(--moss-400); --accent2: var(--green-400); --radius: var(--radius-md);
+  font-family: var(--font-body);
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); }
 a { color: var(--accent); }
-button { font: inherit; cursor: pointer; border: 0; border-radius: 8px; padding: .5rem .9rem; background: var(--accent); color: #1b1300; font-weight: 600; }
+button { font: inherit; cursor: pointer; border: 0; border-radius: var(--radius-pill); padding: .5rem 1rem; background: var(--accent); color: var(--green-950); font-weight: 700; }
 button.ghost { background: transparent; color: var(--text); border: 1px solid #2f4a3a; }
 button.wide { width: 100%; margin-top: .75rem; }
 .hidden { display: none !important; }
 .muted { color: var(--muted); }
 
 .topbar { height: 56px; display: flex; align-items: center; gap: .75rem; padding: 0 1rem; background: var(--panel); border-bottom: 1px solid #24382c; }
-.brand { font-size: 1.2rem; white-space: nowrap; }
+.brand { display: inline-flex; align-items: center; gap: .4rem; font-family: var(--font-display); font-size: 1.25rem; white-space: nowrap; color: var(--text); text-decoration: none; }
+h2, h3 { font-family: var(--font-display); }
 .region { display: flex; align-items: center; gap: .4rem; font-size: .85rem; color: var(--muted); }
 select, input { font: inherit; background: var(--card); color: var(--text); border: 1px solid #2f4a3a; border-radius: 8px; padding: .45rem .6rem; }
 #searchBox { min-width: 180px; flex: 0 1 280px; }
