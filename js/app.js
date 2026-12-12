@@ -37,7 +37,8 @@
       footerLead: "Un proyecto sin fines comerciales para descubrir aves. Cada foto y sonido muestra su autor y licencia.",
       credits: "Créditos", cData: "Especies, fotos y cantos:", cCut: "Recortes sin fondo: hechos con rembg a partir de fotos CC de iNaturalist; conservan la licencia y autoría original.",
       cMap: "Fronteras de países y provincias:", cFont: "Tipografías:",
-      savedData: "datos guardados de iNaturalist", of: "de", allFamilies: "Todas", endemic: "Endémica", introduced: "Introducida", hasSong: "Tiene canto",
+      savedData: "datos guardados de iNaturalist", of: "de", allFamilies: "Todas", famLabel: "Familia", famAll: "Todas las familias", groupLabel: "Grupos de aves",
+      practice: "Practicar", practiceTip: "Jugar a reconocer estas aves", navGame: "Juego", srchGroups: "Grupos y familias", srchGroupN: "especies en Pichincha", endemic: "Endémica", introduced: "Introducida", hasSong: "Tiene canto",
       obsHere: "obs. en", soundElsewhere: "grabado fuera de la provincia", wikiCredit: "Texto:",
       iucnLC: "Preocupación menor", iucnNT: "Casi amenazada", iucnVU: "Vulnerable", iucnEN: "En peligro", iucnCR: "En peligro crítico"
     },
@@ -72,7 +73,8 @@
       footerLead: "A non-commercial project to discover birds. Every photo and sound shows its author and license.",
       credits: "Credits", cData: "Species, photos and sounds:", cCut: "Background-free cutouts: made with rembg from CC iNaturalist photos; they keep the original license and author.",
       cMap: "Country and province borders:", cFont: "Fonts:",
-      savedData: "saved iNaturalist data", of: "of", allFamilies: "All", endemic: "Endemic", introduced: "Introduced", hasSong: "Has a song",
+      savedData: "saved iNaturalist data", of: "of", allFamilies: "All", famLabel: "Family", famAll: "All families", groupLabel: "Bird groups",
+      practice: "Practice", practiceTip: "Play to learn these birds", navGame: "Game", srchGroups: "Groups and families", srchGroupN: "species in Pichincha", endemic: "Endemic", introduced: "Introduced", hasSong: "Has a song",
       obsHere: "obs. in", soundElsewhere: "recorded outside the province", wikiCredit: "Text:",
       iucnLC: "Least concern", iucnNT: "Near threatened", iucnVU: "Vulnerable", iucnEN: "Endangered", iucnCR: "Critically endangered"
     }
@@ -107,19 +109,47 @@
       else st.textContent = `${(s.total || 0).toLocaleString()} ${t("speciesN")} ${s.approx ? t("approx") : ""}`;
     },
     onPage: (p) => renderPager(p),
-    onFamilies: (fams) => {
-      const el = $("#familyChips");
-      el.hidden = !fams.length;
-      const top = fams.slice(0, 10);
-      el.innerHTML = [`<button class="chip is-active" data-fam="">${t("allFamilies")}</button>`]
-        .concat(top.map((f) => `<button class="chip" data-fam="${esc(f.fam)}">${esc(f.label)} <small>${f.n}</small></button>`)).join("");
-    }
+    onFamilies: (list, current) => renderGroupBar(list, current)
   });
-  $("#familyChips").addEventListener("click", (e) => {
-    const b = e.target.closest("[data-fam]"); if (!b) return;
-    $("#familyChips").querySelectorAll(".chip").forEach((c) => c.classList.toggle("is-active", c === b));
-    grid.setFamily(b.dataset.fam); toTop();
-  });
+
+  // ---------- group / family filter (js/groups.js) ----------
+  // Friendly groups as chips (Hummingbirds, Flowerpiercers, Falcons…) plus every family
+  // in a select. One filter at a time: picking a group clears the family and vice versa.
+  function renderGroupBar(list, current = "") {
+    const el = $("#familyChips");
+    el.hidden = !list.length;
+    if (!list.length) return;
+    const groups = BirdGroups.count(list), fams = BirdGroups.families(list, lang);
+    el.innerHTML = `
+      <label class="field field--sm group-bar__fam">
+        <span class="label">${t("famLabel")}</span>
+        <select id="famSelect" aria-label="${t("famLabel")}">
+          <option value="">${t("famAll")} (${fams.length})</option>
+          ${fams.map((f) => `<option value="f:${esc(f.fam)}">${esc(f.label)} · ${esc(f.fam)} (${f.n})</option>`).join("")}
+        </select>
+      </label>
+      <span class="group-bar__chips" role="toolbar" aria-label="${t("groupLabel")}">
+        <button class="chip" data-grp="">${t("allFamilies")} <small>${list.length}</small></button>
+        ${groups.map(({ g, n }) => `<button class="chip" data-grp="g:${g.id}">${esc(BirdGroups.label(g, lang))} <small>${n}</small></button>`).join("")}
+      </span>
+      <a id="practiceLink" class="btn btn--sm btn--secondary group-bar__play" href="juego.html" title="${t("practiceTip")}">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>${t("practice")}</a>`;
+    markGroup(current);
+  }
+  function markGroup(v) {
+    const chip = v.startsWith("f:") ? null : v;
+    $("#familyChips").querySelectorAll("[data-grp]").forEach((c) => { const on = c.dataset.grp === chip; c.classList.toggle("is-active", on); c.setAttribute("aria-pressed", String(on)); });
+    const sel = $("#famSelect"); if (sel) sel.value = v.startsWith("f:") ? v : "";
+    const a = $("#practiceLink");
+    if (a) a.href = `juego.html?c=ECU&area=pichincha${v ? `&grp=${encodeURIComponent(v)}` : ""}`;
+  }
+  function setGroup(v) {
+    grid.setGroup(v); markGroup(v); toTop();
+    const on = $("#familyChips").querySelector(".chip.is-active");
+    if (on) on.scrollIntoView({ block: "nearest", inline: "nearest" });
+  }
+  $("#familyChips").addEventListener("click", (e) => { const b = e.target.closest("[data-grp]"); if (b) setGroup(b.dataset.grp); });
+  $("#familyChips").addEventListener("change", (e) => { if (e.target.id === "famSelect") setGroup(e.target.value); });
 
   // ---------- pagination ----------
   // Page numbers with ellipses: 1 … 4 5 [6] 7 8 … 16
@@ -210,7 +240,13 @@
   new BirdSearch.SpeciesSearch($("#placeSearch"), {
     lang, t, map: globe,
     onSpecies: (id) => openSpecies(id),
-    onPlace: (f, type) => (type === "province" ? globe.selectProvince(f) : globe.selectCountry(f.properties.a3))
+    onPlace: (f, type) => (type === "province" ? globe.selectProvince(f) : globe.selectCountry(f.properties.a3)),
+    // A group or family: filter the list (groups need a saved dataset, so go to Pichincha if needed).
+    onGroup: (v) => {
+      if (grid.local) return setGroup(v);
+      grid.pendingGroup = v;
+      globe.selectProvinceByName("ECU", (f) => f.properties.name === "Pichincha");
+    }
   });
   let pendingFilter = null; // species name to filter the grid by once a place loads
   document.addEventListener("click", (e) => {

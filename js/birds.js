@@ -128,8 +128,9 @@
         this.page = 1;
         this.local = currentLocal = await localFor(sel);
         if (token !== this.token) return;
-        this.family = null;
-        this.onFamilies(this.local ? this.families() : []);
+        this.group = this.pendingGroup || "";
+        this.pendingGroup = null;
+        this.onFamilies(this.local ? this.local.species : [], this.group);
         if (this.local) {
           this.items = this.local.species.map((x) => ({ count: x.n, taxon: { id: x.id, name: x.sci, _es: cap(x.es), _en: x.en }, local: x }));
           this.total = this.items.length;
@@ -180,26 +181,17 @@
       return this.load(this.sel, { keepPage: true });
     }
     filter(q) { this.query = q.trim().toLowerCase(); if (this.local) this.page = 1; this.render(); }
-    setFamily(f) { this.family = f || null; this.page = 1; this.render(); }
-    // Families of the saved dataset, biggest first: [{ fam, label, n }]
-    families() {
-      const m = new Map();
-      this.local.species.forEach((x) => {
-        if (!x.fam) return;
-        const e = m.get(x.fam) || { fam: x.fam, label: ((this.lang === "es" ? x.famEs : x.famEn) || x.fam).split(",")[0], n: 0 };
-        e.n++; m.set(x.fam, e);
-      });
-      return [...m.values()].sort((a, b) => b.n - a.n);
-    }
+    // Group or family filter: "g:<groupId>", "f:<Family>" or "" (see js/groups.js).
+    setGroup(v) { this.group = v || ""; this.page = 1; this.render(); }
     skeleton() {
       this.el.innerHTML = Array.from({ length: Math.min(this.size, 12) }, (_, i) => `<div class="skeleton" style="--rows:${24 + ((i * 7) % 4) * 8};--cols:${i % 5 === 0 ? 2 : 1}"></div>`).join("");
     }
     name(tx) { return (this.lang === "es" ? tx._es : tx._en) || tx.preferred_common_name || (cutouts.get(tx.id) || {})[this.lang] || tx.name; }
-    // Items passing the name filter and the family chip.
+    // Items passing the name filter and the group / family filter.
     matched() {
       const q = this.query;
       let list = this.items.filter(({ taxon }) => !q || norm(this.name(taxon)).includes(norm(q)) || taxon.name.toLowerCase().includes(q));
-      if (this.local && this.family) list = list.filter((it) => it.local.fam === this.family);
+      if (this.local && this.group) { const ok = BirdGroups.matcher(this.group); list = list.filter((it) => ok(it.local)); }
       return list;
     }
     render() {
