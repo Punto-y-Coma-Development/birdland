@@ -7,6 +7,7 @@
   const INAT = "https://api.inaturalist.org/v1";
   const AVES = 3;
   const PER_PAGE = 30;
+  const LOCAL_PAGE = 48; // cards rendered per "load more" for saved datasets
   const $ = (s, r = document) => r.querySelector(s);
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const stripTags = (h) => new DOMParser().parseFromString(h || "", "text/html").body.textContent;
@@ -44,7 +45,7 @@
   // Guess: iNat "standard" places use admin_level 0 for countries and 10 for states/provinces.
   const PLACE_CACHE_KEY = "bl_places_v1";
   const placeCache = JSON.parse(localStorage.getItem(PLACE_CACHE_KEY) || "{}");
-  const KNOWN = { "country:ECU": 7512 };
+  const KNOWN = { "country:ECU": 7512, "prov:ECU:EC-P": 10011 };
   const norm = (s) => (s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim();
 
   async function placeFor(sel, lang) {
@@ -78,6 +79,25 @@
     return { params: { swlat: s.toFixed(3), swlng: w.toFixed(3), nelat: n.toFixed(3), nelng: e.toFixed(3) }, approx: true };
   }
 
+  // ---------- saved (checked-in) datasets ----------
+  // Built from iNaturalist with tools/build_place_dataset.js; the grid and drawer
+  // work from these files with no live API calls. Key: "<A3>:<ISO 3166-2>".
+  const LOCAL = { "ECU:EC-P": "data/places/ecu-pichincha.json" };
+  const localCache = new Map();
+  function localFor(sel) {
+    if (!sel || sel.level !== "province") return Promise.resolve(null);
+    const url = LOCAL[`${sel.country.a3}:${sel.province.iso}`];
+    if (!url) return Promise.resolve(null);
+    if (!localCache.has(url)) localCache.set(url, fetch(url).then((r) => (r.ok ? r.json() : null)).then((d) => {
+      if (d) d.byId = new Map(d.species.map((x) => [x.id, x]));
+      return d;
+    }).catch(() => null));
+    return localCache.get(url);
+  }
+  let currentLocal = null; // dataset of the selected place, if any
+  const cap = (s) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : s);
+  const photoCredit = (p) => `© ${p.by} · ${licLabel(p.lic)}`;
+
   // Offline / first-paint list from the curated cutouts (Quito -> Pichincha, Ecuador).
   function curatedFor(sel) {
     let key = null;
@@ -90,8 +110,8 @@
 
   // ---------- masonry grid ----------
   class BirdGrid {
-    constructor(el, { lang = "es", t, onOpen, onStatus } = {}) {
-      this.el = el; this.lang = lang; this.t = t; this.onOpen = onOpen; this.onStatus = onStatus || (() => {});
+    constructor(el, { lang = "es", t, onOpen, onStatus, onFamilies } = {}) {
+      this.el = el; this.lang = lang; this.t = t; this.onOpen = onOpen; this.onStatus = onStatus || (() => {}); this.onFamilies = onFamilies || (() => {});
       this.items = []; this.page = 1; this.total = 0; this.sel = null; this.query = "";
       this.io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-visible"); this.io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
       new ResizeObserver(() => this.layout()).observe(el);
@@ -101,6 +121,21 @@
       await ready;
       this.sel = sel;
       const token = (this.token = Symbol());
+      if (!append) {
+        this.local = currentLocal = await localFor(sel);
+        if (token !== this.token) return;
+        this.family = null;
+        this.onFamilies(this.local ? this.families() : []);
+        if (this.local) {
+          this.shown = LOCAL_PAGE;
+          this.items = this.local.species.map((x) => ({ count: x.n, taxon: { id: x.id, name: x.sci, _es: cap(x.es), _en: x.en }, local: x }));
+          this.total = this.items.length;
+          this.render();
+          return;
+        }
+      } else if (this.local) {
+        this.shown += LOCAL_PAGE; this.render(); return;
+      }
       if (!append) {
         this.page = 1; this.items = []; this.total = 0;
         const cur = curatedFor(sel);
@@ -124,24 +159,46 @@
       }
     }
     more() { this.page++; return this.load(this.sel, true); }
-    filter(q) { this.query = q.trim().toLowerCase(); this.render(); }
+    filter(q) { this.query = q.trim().toLowerCase(); this.shown = LOCAL_PAGE; this.render(); }
+    setFamily(f) { this.family = f || null; this.shown = LOCAL_PAGE; this.render(); }
+    // Families of the saved dataset, biggest first: [{ fam, label, n }]
+    families() {
+      const m = new Map();
+      this.local.species.forEach((x) => {
+        if (!x.fam) return;
+        const e = m.get(x.fam) || { fam: x.fam, label: ((this.lang === "es" ? x.famEs : x.famEn) || x.fam).split(",")[0], n: 0 };
+        e.n++; m.set(x.fam, e);
+      });
+      return [...m.values()].sort((a, b) => b.n - a.n);
+    }
     skeleton() {
       this.el.innerHTML = Array.from({ length: 10 }, (_, i) => `<div class="skeleton" style="--rows:${24 + ((i * 7) % 4) * 8};--cols:${i % 5 === 0 ? 2 : 1}"></div>`).join("");
     }
     name(tx) { return (this.lang === "es" ? tx._es : tx._en) || tx.preferred_common_name || (cutouts.get(tx.id) || {})[this.lang] || tx.name; }
     render() {
       const q = this.query;
-      const list = this.items.filter(({ taxon }) => !q || norm(this.name(taxon)).includes(norm(q)) || taxon.name.toLowerCase().includes(q));
+      let list = this.items.filter(({ taxon }) => !q || norm(this.name(taxon)).includes(norm(q)) || taxon.name.toLowerCase().includes(q));
+      if (this.local && this.family) list = list.filter((it) => it.local.fam === this.family);
+      const matched = list.length;
+      if (this.local) {
+        list = list.slice(0, this.shown);
+        const d = this.local;
+        this.onStatus({ loading: false, total: matched, of: d.total, saved: d.generated, filtered: matched !== d.total, more: list.length < matched });
+      }
       if (!list.length) { this.el.innerHTML = `<p class="muted">${this.t("noResults")}</p>`; return; }
-      this.el.innerHTML = list.map(({ taxon, count }, i) => this.card(taxon, count, i)).join("");
+      this.el.innerHTML = list.map((it, i) => this.card(it.taxon, it.count, i, it.local)).join("");
       this.el.querySelectorAll("[data-reveal]").forEach((c) => this.io.observe(c));
       this.layout();
     }
-    card(tx, count, i) {
+    card(tx, count, i, loc) {
       const cut = cutouts.get(tx.id);
       const ph = tx.default_photo;
       let img, w, h, credit, isPhoto = false;
       if (cut) { img = cut.img; w = cut.w; h = cut.h; credit = cut.attribution; }
+      else if (loc && loc.ph) {
+        img = photoSize(loc.ph.u, "medium"); w = loc.ph.w || 4; h = loc.ph.h || 3;
+        credit = photoCredit(loc.ph); isPhoto = true;
+      }
       else if (ph) {
         img = ph.medium_url || photoSize(ph.url, "medium");
         w = (ph.original_dimensions || {}).width || 4; h = (ph.original_dimensions || {}).height || 3;
@@ -154,7 +211,7 @@
       return `<button class="bird-card mood-${mood}${isPhoto ? " bird-card--photo" : ""}" data-taxon="${tx.id}" data-ar="${(w / h).toFixed(3)}" data-reveal="grow" style="--i:${i % 6};--cols:${wide ? 2 : 1}">
         <span class="bird-card__media">${img ? `<img src="${esc(img)}" alt="${esc(name)}" loading="lazy" decoding="async">` : ""}</span>
         <span class="bird-card__body"><span class="bird-card__name">${esc(name)}</span><span class="bird-card__sci">${esc(tx.name)}</span>
-        <span class="bird-card__meta"><span class="chip">${count} ${this.t("obs")}</span>${cut ? "" : `<span class="chip">${this.t("photo")}</span>`}</span></span>
+        <span class="bird-card__meta"><span class="chip">${count.toLocaleString()} ${this.t("obs")}</span>${loc && loc.est === "endemic" ? `<span class="chip chip--leaf">${this.t("endemic")}</span>` : ""}${loc && loc.snd && loc.snd.length ? `<span class="chip" title="${this.t("hasSong")}">♪</span>` : ""}${cut ? "" : `<span class="chip">${this.t("photo")}</span>`}</span></span>
         ${credit ? `<span class="bird-card__credit">${esc(credit)}</span>` : ""}
       </button>`;
     }
@@ -181,6 +238,8 @@
     document.body.style.overflow = "hidden";
     body.innerHTML = `<div class="skeleton" style="height:260px;margin-top:3rem"></div>`;
     const cut = cutouts.get(id);
+    const loc = currentLocal && currentLocal.byId.get(id);
+    if (loc) return renderLocal(loc, cut, { body, lang, t });
     inat(`/taxa/${id}`, {}, lang).then(({ results: [tx] }) => {
       const name = tx.preferred_common_name || (cut && cut[lang]) || tx.name;
       const photos = (tx.taxon_photos || []).map((p) => p.photo).filter((p) => p.license_code).slice(0, 9);
@@ -206,6 +265,42 @@
       loadSounds(tx, lang, t, regionParams);
     }).catch(() => { body.innerHTML = `<p style="margin-top:3rem">${t("error")}</p>`; });
   }
+  // Drawer from the saved dataset: no API calls (photos and sounds load from iNaturalist's file servers).
+  function renderLocal(x, cut, { body, lang, t }) {
+    const name = (lang === "es" ? cap(x.es) || x.en : x.en || cap(x.es)) || x.sci;
+    const fam = (lang === "es" ? x.famEs : x.famEn) || x.fam;
+    const about = lang === "es" ? (x.wiki.es || x.wiki.en) : (x.wiki.en || x.wiki.es);
+    const aboutLang = lang === "es" && !x.wiki.es && x.wiki.en ? " (en inglés)" : lang === "en" && !x.wiki.en && x.wiki.es ? " (in Spanish)" : "";
+    const wikiUrl = lang === "es" ? (x.wiki.esUrl || x.wiki.enUrl) : (x.wiki.enUrl || x.wiki.esUrl);
+    const photos = x.photos.length ? x.photos : x.ph ? [x.ph] : [];
+    const big = (p, s) => photoSize(p.u, s);
+    const hero = cut ? `<img src="${esc(cut.img)}" alt="${esc(name)}">`
+      : photos[0] ? `<img class="is-photo" src="${esc(big(photos[0], "large"))}" alt="${esc(name)}">` : "";
+    const IUCN = { LC: t("iucnLC"), NT: t("iucnNT"), VU: t("iucnVU"), EN: t("iucnEN"), CR: t("iucnCR") };
+    const sounds = x.snd.map((s) => `<div class="sound"><audio controls preload="none" src="${esc(s.u)}"></audio><small>${esc(s.by)} · <a href="${licUrl(s.lic)}" target="_blank" rel="noopener">${licLabel(s.lic)}</a>${s.at ? " · " + esc(s.at) : ""}${s.here ? "" : ` · <em>${t("soundElsewhere")}</em>`} · <a href="${esc(s.obs)}" target="_blank" rel="noopener">iNat</a></small></div>`).join("");
+    body.innerHTML = `
+      <span class="eyebrow">${esc(fam || "Aves")}</span>
+      <h2 id="detailTitle" style="margin-top:.5rem">${esc(name)}</h2>
+      <p class="sci">${esc(x.sci)}${lang === "es" && x.en ? ` · ${esc(x.en)}` : lang === "en" && x.es ? ` · ${esc(cap(x.es))}` : ""}</p>
+      <div class="row">
+        <span class="chip chip--leaf">${x.n.toLocaleString()} ${t("obsHere")} ${esc(currentLocal.place.name)}</span>
+        ${x.est === "endemic" ? `<span class="chip chip--leaf">${t("endemic")}</span>` : x.est === "introduced" ? `<span class="chip">${t("introduced")}</span>` : ""}
+        ${x.iucn && x.iucn !== "LC" ? `<span class="chip chip--danger">${t("status")}: ${esc(IUCN[x.iucn] || x.iucn)}</span>` : ""}
+      </div>
+      <div class="drawer__hero">${hero}</div>
+      ${cut ? `<p class="credit">${t("cutoutCredit")} ${esc(cut.attribution)} · <a href="${licUrl(cut.license)}" target="_blank" rel="noopener">${licLabel(cut.license)}</a> · <a href="${esc(cut.source)}" target="_blank" rel="noopener">iNaturalist</a></p>`
+        : photos[0] ? `<p class="credit">${esc(photoCredit(photos[0]))} · <a href="https://www.inaturalist.org/photos/${photos[0].id}" target="_blank" rel="noopener">iNaturalist</a></p>` : ""}
+      ${about ? `<h3>${t("about")}${aboutLang}</h3><p>${esc(about)}</p>${wikiUrl ? `<p class="credit">${t("wikiCredit")} <a href="${esc(wikiUrl)}" target="_blank" rel="noopener">Wikipedia</a> · CC BY-SA</p>` : ""}` : ""}
+      <h3>${t("sounds")}</h3><div id="soundList">${sounds || `<p class="muted">${t("noSounds")}</p>`}</div>
+      <h3>${t("photos")}</h3>
+      <div class="gallery">${photos.map((p) => `<figure><img src="${esc(big(p, "medium"))}" data-full="${esc(big(p, "original"))}" data-cap="${esc(photoCredit(p))}" loading="lazy" alt="${esc(name)}" onerror="this.closest('figure').remove()"><figcaption>${esc(p.by)} · <a href="${licUrl(p.lic)}" target="_blank" rel="noopener">${licLabel(p.lic)}</a></figcaption></figure>`).join("")}</div>
+      <h3>${t("links")}</h3>
+      <p class="row"><a class="btn btn--sm btn--ghost" href="https://www.inaturalist.org/taxa/${x.id}" target="_blank" rel="noopener">iNaturalist</a>
+        ${wikiUrl ? `<a class="btn btn--sm btn--ghost" href="${esc(wikiUrl)}" target="_blank" rel="noopener">Wikipedia</a>` : ""}
+        <a class="btn btn--sm btn--ghost" href="https://xeno-canto.org/explore?query=${encodeURIComponent(x.sci)}" target="_blank" rel="noopener">Xeno-canto</a>
+        <a class="btn btn--sm btn--ghost" href="https://ebird.org/search?q=${encodeURIComponent(x.sci)}" target="_blank" rel="noopener">eBird</a></p>`;
+  }
+
   async function loadSounds(tx, lang, t, regionParams) {
     const el = $("#soundList");
     const fetchS = async (params) => {
@@ -221,5 +316,5 @@
     } catch { if (el.isConnected) el.innerHTML = `<p class="muted">${t("error")}</p>`; }
   }
 
-  window.BirdData = { BirdGrid, openDetail, placeFor, inat, ready, cutouts: () => cutouts, manifest: () => manifest };
+  window.BirdData = { BirdGrid, openDetail, placeFor, localFor, inat, ready, cutouts: () => cutouts, manifest: () => manifest };
 })();

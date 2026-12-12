@@ -81,7 +81,7 @@
         <h2 data-split data-i18n="introTitle">Quito, una ciudad entre colibríes</h2>
         <p class="lead" data-reveal data-i18n="introLead">En el Distrito Metropolitano de Quito se han registrado cientos de especies de aves, desde el gorrión chingolo del parque hasta el colibrí picoespada del bosque nublado.</p>
         <dl class="stats">
-          <div data-reveal style="--i:1"><dt data-i18n="stat1">especies observadas en Quito</dt><dd><span id="statQuito">—</span></dd></div>
+          <div data-reveal style="--i:1"><dt data-i18n="stat1">especies observadas en Pichincha</dt><dd><span id="statQuito">—</span></dd></div>
           <div data-reveal style="--i:2"><dt data-i18n="stat2">especies observadas en Ecuador</dt><dd><span id="statEcuador">—</span></dd></div>
           <div data-reveal style="--i:3"><dt data-i18n="stat3">provincias y estados en el globo</dt><dd><span data-count="4596">0</span></dd></div>
         </dl>
@@ -146,6 +146,7 @@
           <input id="birdFilter" type="search" data-i18n-placeholder="filter" placeholder="Filtrar por nombre…" />
         </label>
       </header>
+      <div id="familyChips" class="birds__families" role="toolbar" hidden></div>
       <div id="birdGrid" class="masonry" aria-live="polite"></div>
       <div class="birds__more"><button id="moreBtn" class="btn btn--ghost" hidden data-i18n="more">Cargar más aves</button></div>
     </div>
