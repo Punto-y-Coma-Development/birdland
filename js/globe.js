@@ -285,7 +285,7 @@
         const [x, y] = this.proj(m.ll), t = (now / 1600) % 1;
         ctx.beginPath(); ctx.arc(x, y, 4 + t * 14, 0, TAU); ctx.strokeStyle = `rgba(242,181,68,${1 - t})`; ctx.lineWidth = 2; ctx.stroke();
         ctx.beginPath(); ctx.arc(x, y, 4, 0, TAU); ctx.fillStyle = C.active; ctx.fill(); ctx.strokeStyle = "#fff"; ctx.lineWidth = 1.5; ctx.stroke();
-        if (this.k > 2.5) { ctx.font = "600 12px DM Sans, sans-serif"; ctx.fillStyle = "#fff"; ctx.fillText(m.label, x + 9, y + 4); }
+        if (this.k > 2.5) { ctx.font = "500 11px IBM Plex Sans, sans-serif"; ctx.fillStyle = "#fff"; ctx.fillText(m.label, x + 9, y + 4); }
       });
     }
   }

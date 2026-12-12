@@ -7,7 +7,8 @@
   // ---------- i18n ----------
   const T = {
     es: {
-      navGlobe: "Globo", navBirds: "Aves", navObs: "Observaciones", navDS: "Sistema de diseño",
+      navGlobe: "Explorador", navBirds: "Aves", navObs: "Observaciones",
+      selected: "Selección", quick: "Accesos rápidos", footerShort: "Sin fines comerciales · cada foto y sonido muestra su autor y licencia",
       heroEyebrow: "Quito · Ecuador · El mundo",
       heroTitle: 'Cada rincón del planeta <em class="text-accent">canta</em> distinto.',
       heroLead: "Gira el globo, toca un país o una provincia y descubre sus aves con fotos en alta resolución y sus cantos.",
@@ -15,8 +16,8 @@
       heroCredit: "Colibrí aliazul (<i>Pterophanes cyanopterus</i>) · foto © Giovanni Bermúdez Bohórquez, CC BY, recortada",
       introEyebrow: "Empezamos en casa", introTitle: "Quito, una ciudad entre colibríes",
       introLead: "En el Distrito Metropolitano de Quito se han registrado cientos de especies de aves, desde el gorrión chingolo del parque hasta el colibrí picoespada del bosque nublado.",
-      stat1: "especies observadas en Pichincha", stat2: "especies observadas en Ecuador", stat3: "provincias y estados en el globo",
-      globeEyebrow: "Globo interactivo", globeTitle: "Elige un lugar, descubre sus aves",
+      stat1: "Especies en Pichincha", stat2: "Especies en Ecuador", stat3: "Provincias y estados en el globo",
+      globeEyebrow: "Globo", globeTitle: "Elige un lugar, descubre sus aves",
       globeHint: "Arrastra para girar · rueda o pellizco para acercar · clic para elegir",
       placeSearch: "Buscar país o provincia…", seeBirds: "Ver aves de", world: "Mundo",
       birdsEyebrow: "Aves observadas", birdsOf: "Aves de", birdsWorld: "Aves del mundo", filter: "Filtrar por nombre…", more: "Cargar más aves",
@@ -33,7 +34,8 @@
       iucnLC: "Preocupación menor", iucnNT: "Casi amenazada", iucnVU: "Vulnerable", iucnEN: "En peligro", iucnCR: "En peligro crítico"
     },
     en: {
-      navGlobe: "Globe", navBirds: "Birds", navObs: "Observations", navDS: "Design system",
+      navGlobe: "Explorer", navBirds: "Birds", navObs: "Observations",
+      selected: "Selection", quick: "Quick picks", footerShort: "Non-commercial · every photo and sound shows its author and license",
       heroEyebrow: "Quito · Ecuador · The world",
       heroTitle: 'Every corner of the planet <em class="text-accent">sings</em> differently.',
       heroLead: "Spin the globe, tap a country or a province and meet its birds with high-resolution photos and their songs.",
@@ -41,8 +43,8 @@
       heroCredit: "Great Sapphirewing (<i>Pterophanes cyanopterus</i>) · photo © Giovanni Bermúdez Bohórquez, CC BY, cut out",
       introEyebrow: "Starting at home", introTitle: "Quito, a city among hummingbirds",
       introLead: "Hundreds of bird species have been recorded in Quito's Metropolitan District, from the park's Rufous-collared Sparrow to the cloud forest's Sword-billed Hummingbird.",
-      stat1: "species observed in Pichincha", stat2: "species observed in Ecuador", stat3: "provinces and states on the globe",
-      globeEyebrow: "Interactive globe", globeTitle: "Pick a place, meet its birds",
+      stat1: "Species in Pichincha", stat2: "Species in Ecuador", stat3: "Provinces and states on the globe",
+      globeEyebrow: "Globe", globeTitle: "Pick a place, meet its birds",
       globeHint: "Drag to spin · scroll or pinch to zoom · click to choose",
       placeSearch: "Search a country or province…", seeBirds: "See birds of", world: "World",
       birdsEyebrow: "Observed birds", birdsOf: "Birds of", birdsWorld: "Birds of the world", filter: "Filter by name…", more: "Load more birds",
@@ -133,7 +135,6 @@
     const name = placeLabel(sel);
     $("#placeName").textContent = name;
     $("#placeName").classList.remove("pop"); void $("#placeName").offsetWidth; $("#placeName").classList.add("pop");
-    $("#ctaPlace").textContent = name;
     $("#placeMeta").textContent = sel.level === "province" ? `${t("province")} · ${sel.country.name}` : sel.level === "country" ? t("country") : "";
     $("#birdsTitle").textContent = sel.level === "world" ? t("birdsWorld") : `${t("birdsOf")} ${name}`;
     $("#birdFilter").value = ""; grid.query = "";
@@ -204,7 +205,18 @@
   }), { threshold: .6 });
   document.querySelectorAll("[data-count], #statQuito, #statEcuador").forEach((el) => counted.observe(el));
 
-  // header style on scroll
-  const nav = $(".topnav");
-  addEventListener("scroll", () => nav.classList.toggle("is-scrolled", scrollY > 40), { passive: true });
+  // ---------- grid / list view ----------
+  const setView = (v) => {
+    $("#birdGrid").classList.toggle("is-list", v === "list");
+    document.querySelectorAll("[data-view]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.view === v)));
+    localStorage.setItem("bl_view", v);
+    if (v !== "list") grid.layout();
+  };
+  document.querySelectorAll("[data-view]").forEach((b) => (b.onclick = () => setView(b.dataset.view)));
+  setView(localStorage.getItem("bl_view") || "grid");
+
+  // ---------- keyboard: "/" jumps to the place search ----------
+  addEventListener("keydown", (e) => {
+    if (e.key === "/" && !/input|textarea|select/i.test(document.activeElement.tagName)) { e.preventDefault(); $("#placeSearch").focus(); }
+  });
 })();

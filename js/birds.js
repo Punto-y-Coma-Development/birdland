@@ -218,14 +218,16 @@
     layout() {
       const cols = getComputedStyle(this.el).gridTemplateColumns.split(" ").filter(Boolean);
       if (!cols.length) return;
-      const colW = parseFloat(cols[0]), gap = parseFloat(getComputedStyle(this.el).rowGap) || 16, row = 8;
+      if (this.el.classList.contains("is-list")) return;
+      const colW = parseFloat(cols[0]), gap = parseFloat(getComputedStyle(this.el).rowGap) || 8, row = 4;
       this.el.querySelectorAll(".bird-card").forEach((c, i) => {
         const span = Math.min(+getComputedStyle(c).getPropertyValue("--cols") || 1, cols.length);
-        const w = colW * span + gap * (span - 1) - 32;
+        const w = colW * span + gap * (span - 1) - 12;
         let ar = +c.dataset.ar || 1.3;
         ar = Math.max(.65, Math.min(ar, 2.2));
         const vary = [1, 1.15, .92, 1.3][(i * 5) % 4];                // extra height rhythm
-        const h = (w / ar) * vary + 110;                               // media + text
+        const media = Math.min((w / ar) * vary, w * 1.15, 300);        // keep tall birds from dominating
+        const h = media + 62;                                          // media + compact text block
         c.style.setProperty("--rows", Math.ceil((h + gap) / (row + gap)));
       });
     }
