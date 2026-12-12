@@ -9,6 +9,9 @@ npx serve .        # or: python -m http.server 8000
 ```
 Then open the address it prints. (Opening `index.html` from disk won't work: the browser blocks loading the map data files.)
 
+## Live site
+https://punto-y-coma-development.github.io/birdland/ – published by `.github/workflows/pages.yml` on every push to `main`. Keep asset and data paths relative (no leading `/`) so they work under the `/birdland/` subpath.
+
 ## Pages
 - `index.html` – the explorer, laid out like a compact tool: top bar (breadcrumbs, place search, `/` to focus it), the **interactive globe** with a place inspector (every country and every province/state; drag, zoom, click) and a species panel with family filters, name filter and a **grid / list** switch. Click a bird for photos, songs and a Wikipedia summary. Credits are in the status bar.
 - `observaciones.html` – v1 observation map (Leaflet + OpenStreetMap) with clustered sightings, restyled with the new tokens.
