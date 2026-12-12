@@ -1,0 +1,158 @@
+/* =========================================================================
+   BirdLand design tokens
+   One source of truth for color, type, spacing, radius, shadow and motion.
+   Every other stylesheet uses these variables; never hard-code values.
+   ========================================================================= */
+:root {
+  /* ---------- Color: forest greens (primary scale) ---------- */
+  --green-50:  #f1f8f0;
+  --green-100: #dcefd9;
+  --green-200: #b8dfb3;
+  --green-300: #8ac985;
+  --green-400: #5cad5e;
+  --green-500: #3b8f45;
+  --green-600: #2b7336;
+  --green-700: #215a2c;
+  --green-800: #1a4524;
+  --green-900: #12321b;
+  --green-950: #0a1f10;
+
+  /* ---------- Color: supporting naturals ---------- */
+  --moss-300:  #d6ea7a;   /* new leaf, highlight */
+  --moss-400:  #c2dc4f;
+  --moss-500:  #a3c037;
+  --teal-400:  #4fb3a0;   /* water, ocean */
+  --teal-600:  #24786b;
+  --teal-900:  #0d3a35;
+  --bark-400:  #9a7352;   /* branches, trunks */
+  --bark-600:  #6b4a2f;
+  --bark-800:  #3e2a1a;
+  --sun-300:   #ffd98a;   /* plumage warmth, focus, stars */
+  --sun-500:   #f2b544;
+  --berry-500: #d9574a;   /* errors, endangered */
+  --sky-100:   #eaf6f1;
+
+  /* ---------- Color: semantic roles ---------- */
+  --color-bg:            #f4f8f1;           /* page, "paper" */
+  --color-bg-alt:        var(--green-50);
+  --color-surface:       #ffffff;
+  --color-surface-muted: #e9f1e5;
+  --color-ink:           #10241a;           /* main text */
+  --color-ink-muted:     #4b6153;
+  --color-ink-subtle:    #7c8f82;
+  --color-ink-inverse:   #eef7ec;
+  --color-primary:       var(--green-600);
+  --color-primary-hover: var(--green-700);
+  --color-primary-ink:   #ffffff;
+  --color-accent:        var(--moss-400);
+  --color-accent-ink:    var(--green-950);
+  --color-border:        #d3e2cf;
+  --color-border-strong: #a9c4a4;
+  --color-focus:         var(--sun-500);
+  --color-danger:        var(--berry-500);
+
+  /* Dark "forest" sections (globe, hero, footer) */
+  --forest-bg:      var(--green-950);
+  --forest-surface: #12301d;
+  --forest-border:  #24533a;
+  --forest-ink:     #e3f2df;
+  --forest-muted:   #9fbfa5;
+
+  /* Globe */
+  --globe-ocean-1:  #154a3c;
+  --globe-ocean-2:  #0a2a22;
+  --globe-land:     #6fb86f;
+  --globe-land-alt: #5aa35f;
+  --globe-stroke:   rgba(10, 31, 16, .55);
+  --globe-hover:    var(--moss-300);
+  --globe-active:   var(--sun-500);
+  --globe-glow:     rgba(194, 220, 79, .28);
+
+  /* Gradients */
+  --grad-canopy: linear-gradient(180deg, var(--green-950) 0%, var(--green-800) 55%, var(--green-600) 100%);
+  --grad-leaf:   linear-gradient(135deg, var(--moss-300), var(--green-400));
+  --grad-mist:   linear-gradient(180deg, rgba(244,248,241,0) 0%, var(--color-bg) 100%);
+
+  /* ---------- Typography (Google Fonts: Fraunces + DM Sans) ---------- */
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-body:    "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono:    ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  /* Fluid type scale (min at 360px, max at 1280px) */
+  --text-xs:   .75rem;
+  --text-sm:   .875rem;
+  --text-base: 1rem;
+  --text-md:   clamp(1.06rem, 1rem + .3vw, 1.2rem);
+  --text-lg:   clamp(1.25rem, 1.1rem + .6vw, 1.5rem);
+  --text-xl:   clamp(1.6rem, 1.3rem + 1.2vw, 2.25rem);
+  --text-2xl:  clamp(2.1rem, 1.6rem + 2.2vw, 3.4rem);
+  --text-3xl:  clamp(2.8rem, 1.8rem + 4.4vw, 5.6rem);
+
+  --weight-regular: 400;
+  --weight-medium:  500;
+  --weight-bold:    700;
+  --leading-tight:  1.05;
+  --leading-snug:   1.25;
+  --leading-body:   1.6;
+  --tracking-tight: -.02em;
+  --tracking-wide:  .12em;
+
+  /* ---------- Spacing (4px base) ---------- */
+  --space-1: .25rem;
+  --space-2: .5rem;
+  --space-3: .75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+  --space-10: 8rem;
+  --container: 1200px;
+  --gutter: clamp(1rem, 4vw, 2.5rem);
+
+  /* ---------- Radius: soft, organic ---------- */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 24px;
+  --radius-xl: 36px;
+  --radius-pill: 999px;
+  --radius-leaf: 60% 8% 60% 8%;          /* leaf-shaped corners */
+  --radius-blob: 58% 42% 52% 48% / 46% 54% 46% 54%;
+
+  /* ---------- Elevation ---------- */
+  --shadow-sm: 0 1px 2px rgba(10, 31, 16, .08), 0 1px 1px rgba(10, 31, 16, .04);
+  --shadow-md: 0 6px 18px -6px rgba(10, 31, 16, .22);
+  --shadow-lg: 0 22px 50px -18px rgba(10, 31, 16, .38);
+  --shadow-bird: 0 18px 22px rgba(10, 31, 16, .25);   /* used as drop-shadow on cutouts */
+  --shadow-glow: 0 0 0 6px var(--globe-glow);
+
+  /* ---------- Motion ---------- */
+  --ease-out:    cubic-bezier(.22, 1, .36, 1);       /* entrances */
+  --ease-in-out: cubic-bezier(.65, 0, .35, 1);       /* state changes */
+  --ease-spring: cubic-bezier(.34, 1.56, .64, 1);    /* playful pops */
+  --ease-flutter: cubic-bezier(.45, .05, .55, .95);  /* leaves, wings */
+  --dur-instant: 120ms;
+  --dur-fast:    200ms;
+  --dur-base:    350ms;
+  --dur-slow:    700ms;
+  --dur-reveal:  900ms;
+  --dur-ambient: 9s;                                  /* sway, float loops */
+  --reveal-distance: 40px;
+  --stagger: 70ms;
+
+  /* ---------- Layers ---------- */
+  --z-decor: 0;
+  --z-content: 1;
+  --z-sticky: 20;
+  --z-overlay: 40;
+  --z-modal: 50;
+  --z-toast: 60;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0ms; --dur-base: 0ms; --dur-slow: 0ms; --dur-reveal: 0ms;
+    --reveal-distance: 0px; --stagger: 0ms;
+  }
+}

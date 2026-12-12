@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BirdLand · Sistema de diseño</title>
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Fraunces:opsz,wght,SOFT,WONK@9..144,500..800,0..100,0..1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <style>
+    /* Showcase-only layout */
+    .ds-header { background: var(--grad-canopy); color: var(--forest-ink); padding: var(--space-9) 0 var(--space-8); position: relative; overflow: hidden; }
+    .ds-header .lead { color: #cfe6ca; }
+    .ds-header .decor { right: -40px; bottom: -10px; width: 420px; }
+    .ds-nav { position: sticky; top: 0; z-index: 10; background: rgba(244,248,241,.9); backdrop-filter: blur(10px); border-bottom: 1px solid var(--color-border); }
+    .ds-nav .container { display: flex; gap: var(--space-4); overflow-x: auto; padding-block: var(--space-3); font-size: var(--text-sm); }
+    .ds-nav a { text-decoration: none; white-space: nowrap; }
+    .ds-section { padding-block: var(--space-8); border-bottom: 1px solid var(--color-border); }
+    .ds-section > .container > h2 { margin-bottom: var(--space-2); }
+    .ds-grid { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); margin-top: var(--space-5); }
+    .swatch { border-radius: var(--radius-md); overflow: hidden; background: var(--color-surface); box-shadow: var(--shadow-sm); border: 1px solid var(--color-border); font-size: var(--text-xs); }
+    .swatch div { height: 70px; }
+    .swatch p { margin: 0; padding: var(--space-2) var(--space-3); line-height: 1.4; }
+    .swatch code { color: var(--color-ink-muted); }
+    .type-row { display: grid; grid-template-columns: 120px 1fr; gap: var(--space-4); align-items: baseline; padding-block: var(--space-3); border-bottom: 1px dashed var(--color-border); }
+    .type-row code { font-size: var(--text-xs); color: var(--color-ink-muted); }
+    .space-bar { height: 14px; background: var(--grad-leaf); border-radius: 4px; }
+    .box { background: var(--color-surface); border: 1px solid var(--color-border); padding: var(--space-4); border-radius: var(--radius-md); }
+    .ease-track { position: relative; height: 34px; background: var(--color-surface-muted); border-radius: var(--radius-pill); margin-top: var(--space-2); }
+    .ease-dot { position: absolute; left: 6px; top: 5px; width: 24px; height: 24px; border-radius: 50%; background: var(--color-primary); transition: left 1.2s var(--e); }
+    .ease-track.go .ease-dot { left: calc(100% - 30px); }
+    .decor-demo { display: grid; place-items: center; min-height: 200px; position: relative; overflow: hidden; }
+    .decor-demo .decor { position: relative; }
+    .dark { background: var(--forest-bg); color: var(--forest-ink); }
+    .demo-masonry .bird-card { min-height: 0; }
+    .flock-demo { position: relative; height: 160px; overflow: hidden; border-radius: var(--radius-lg); background: linear-gradient(180deg, #cfe9d6, #f4f8f1); }
+    .leaves-demo { position: relative; height: 260px; overflow: hidden; border-radius: var(--radius-lg); background: var(--green-900); }
+  </style>
+</head>
+<body>
+  <header class="ds-header">
+    <div class="decor float" data-decor="tree" data-seed="3" aria-hidden="true"></div>
+    <div class="container">
+      <a class="btn btn--ghost btn--sm" href="index.html">← BirdLand</a>
+      <h1 class="display" style="margin-top:var(--space-6)" data-split>Sistema de diseño</h1>
+      <p class="lead" data-reveal>Colores de bosque, tipografía orgánica, movimiento suave y objetos de la naturaleza. Todo sale de <code>css/tokens.css</code>; los componentes viven en <code>css/components.css</code> y los objetos decorativos en <code>js/decor.js</code>.</p>
+    </div>
+  </header>
+  <nav class="ds-nav"><div class="container">
+    <a href="#color">Color</a><a href="#type">Tipografía</a><a href="#space">Espaciado</a><a href="#shape">Forma y sombra</a>
+    <a href="#motion">Movimiento</a><a href="#components">Componentes</a><a href="#cards">Tarjetas de aves</a><a href="#decor">Objetos</a><a href="#scroll">Scroll</a>
+  </div></nav>
+
+  <section class="ds-section" id="color"><div class="container">
+    <span class="eyebrow">Tokens</span><h2>Color</h2>
+    <p class="lead">Una escala de verdes de bosque como color principal, con naturales de apoyo: musgo (acento), agua, corteza, sol (foco y selección) y baya (alertas).</p>
+    <h3 style="margin-top:var(--space-6)">Verdes</h3><div class="ds-grid" id="sw-green"></div>
+    <h3 style="margin-top:var(--space-6)">Naturales de apoyo</h3><div class="ds-grid" id="sw-nature"></div>
+    <h3 style="margin-top:var(--space-6)">Roles semánticos</h3><div class="ds-grid" id="sw-role"></div>
+  </div></section>
+
+  <section class="ds-section" id="type"><div class="container">
+    <span class="eyebrow">Google Fonts</span><h2>Tipografía</h2>
+    <p class="lead"><b>Fraunces</b> (títulos; ejes SOFT y WONK para un trazo suave y orgánico) + <b>DM Sans</b> (texto e interfaz). Escala fluida con <code>clamp()</code>.</p>
+    <div class="type-row"><code>--text-3xl</code><span class="display" style="margin:0">Colibrí</span></div>
+    <div class="type-row"><code>--text-2xl / h1</code><h1 style="margin:0">Aves de Pichincha</h1></div>
+    <div class="type-row"><code>--text-xl / h2</code><h2 style="margin:0">Elige un lugar</h2></div>
+    <div class="type-row"><code>--text-lg / h3</code><h3 style="margin:0">Cantos y llamados</h3></div>
+    <div class="type-row"><code>--text-md / .lead</code><p class="lead" style="margin:0">Gira el globo y descubre sus aves.</p></div>
+    <div class="type-row"><code>--text-base</code><p style="margin:0">El gorrión chingolo es una de las aves más comunes de Quito.</p></div>
+    <div class="type-row"><code>.sci</code><p class="sci" style="margin:0">Zonotrichia capensis</p></div>
+    <div class="type-row"><code>.eyebrow</code><span class="eyebrow">Aves observadas</span></div>
+  </div></section>
+
+  <section class="ds-section" id="space"><div class="container">
+    <span class="eyebrow">Tokens</span><h2>Espaciado</h2>
+    <p class="lead">Base de 4 px. Usa <code>--space-1</code> a <code>--space-10</code>; márgenes laterales con <code>--gutter</code>.</p>
+    <div id="spaces" class="stack" style="margin-top:var(--space-5)"></div>
+  </div></section>
+
+  <section class="ds-section" id="shape"><div class="container">
+    <span class="eyebrow">Tokens</span><h2>Forma y sombra</h2>
+    <p class="lead">Esquinas suaves y dos formas orgánicas: <code>--radius-leaf</code> (hoja) y <code>--radius-blob</code> (mancha), usadas para fotos sin recorte y fondos.</p>
+    <div class="ds-grid" id="radii"></div>
+    <div class="ds-grid" id="shadows"></div>
+  </div></section>
+
+  <section class="ds-section" id="motion"><div class="container">
+    <span class="eyebrow">Tokens</span><h2>Movimiento</h2>
+    <p class="lead">Entradas con <code>--ease-out</code>, cambios de estado con <code>--ease-in-out</code>, toques juguetones con <code>--ease-spring</code>, hojas y alas con <code>--ease-flutter</code>. Todo se desactiva con <i>prefers-reduced-motion</i>.</p>
+    <button class="btn" id="playEase" style="margin-top:var(--space-4)">▶ Reproducir curvas</button>
+    <div id="eases" class="stack" style="margin-top:var(--space-4)"></div>
+    <div class="ds-grid" style="margin-top:var(--space-6)">
+      <div class="box"><b>Flotar</b><p class="muted">.float · --dur-ambient</p><img class="float" src="img/birds/6072.webp" alt="" style="height:90px;margin:auto"></div>
+      <div class="box"><b>Mecer</b><p class="muted">.sway · ramas</p><div class="sway" style="--origin:0 50%" data-decor="branch" data-seed="2" data-leaves="12"></div></div>
+      <div class="box dark"><b>Aletear</b><p class="muted">.bird-sil</p><div data-decor="bird" data-fill="var(--moss-300)" style="width:90px;margin:auto"></div></div>
+      <div class="box"><b>Pop</b><p class="muted">--ease-spring</p><button class="btn btn--accent" onclick="this.animate([{transform:'scale(.7)'},{transform:'scale(1)'}],{duration:500,easing:'cubic-bezier(.34,1.56,.64,1)'})">Toca</button></div>
+    </div>
+  </div></section>
+
+  <section class="ds-section" id="components"><div class="container">
+    <span class="eyebrow">Componentes</span><h2>Botones, chips, campos y migas</h2>
+    <h3 style="margin-top:var(--space-5)">Botones</h3>
+    <div class="row"><button class="btn">Primario</button><button class="btn btn--accent">Acento</button><button class="btn btn--ghost">Fantasma</button><button class="btn btn--sm">Pequeño</button><button class="btn btn--icon" aria-label="Acercar">+</button></div>
+    <div class="row dark box" style="margin-top:var(--space-3)"><button class="btn btn--accent">Explorar el globo</button><button class="btn btn--ghost">Aves de Quito</button></div>
+    <h3 style="margin-top:var(--space-5)">Chips</h3>
+    <div class="row"><span class="chip">2.991 obs.</span><span class="chip chip--leaf">Endémica</span><span class="chip chip--danger">Vulnerable</span><span class="chip chip--forest">Pichincha · Quito</span></div>
+    <h3 style="margin-top:var(--space-5)">Campo de búsqueda</h3>
+    <label class="field" style="max-width:360px"><span aria-hidden="true">🔎</span><input placeholder="Buscar país o provincia…"></label>
+    <h3 style="margin-top:var(--space-5)">Migas del globo</h3>
+    <div class="box dark"><nav class="crumbs"><button>Mundo</button><span class="sep">›</span><button>Ecuador</button><span class="sep">›</span><span aria-current="location">Pichincha</span></nav></div>
+    <h3 style="margin-top:var(--space-5)">Carga</h3>
+    <div class="ds-grid"><div class="skeleton" style="height:120px"></div><div class="skeleton" style="height:120px"></div></div>
+  </div></section>
+
+  <section class="ds-section" id="cards"><div class="container">
+    <span class="eyebrow">Componentes</span><h2>Tarjetas de aves y mosaico</h2>
+    <p class="lead">Cada tarjeta usa el recorte sin fondo del ave (sombra <code>--shadow-bird</code>, brillo en forma de mancha detrás). Si no hay recorte, la foto se muestra en forma orgánica (<code>.bird-card--photo</code>). El mosaico (<code>.masonry</code>) mezcla anchos de 1 y 2 columnas y altos según la forma de cada ave.</p>
+    <div class="masonry demo-masonry" id="demoGrid" style="margin-top:var(--space-5)"></div>
+  </div></section>
+
+  <section class="ds-section" id="decor"><div class="container">
+    <span class="eyebrow">Objetos 2D</span><h2>Árboles, ramas, hojas y aves</h2>
+    <p class="lead">Dibujados por código (SVG) con colores del sistema, así se pueden variar con una semilla: <code>&lt;div class="decor" data-decor="branch" data-seed="5"&gt;</code>.</p>
+    <div class="ds-grid">
+      <div class="box decor-demo"><div class="decor" data-decor="leaf" data-fill="var(--green-400)" style="width:50px"></div><p class="muted">leaf</p></div>
+      <div class="box decor-demo"><div class="decor" data-decor="tree" data-seed="1" style="width:150px"></div><p class="muted">tree · round</p></div>
+      <div class="box decor-demo"><div class="decor" data-decor="tree" data-kind="pine" data-seed="2" data-fill="var(--green-500)" data-shade="var(--green-700)" style="width:130px"></div><p class="muted">tree · pine</p></div>
+      <div class="box decor-demo dark"><div class="decor" data-decor="bird" data-fill="var(--moss-300)" style="width:110px"></div><p class="muted">bird</p></div>
+    </div>
+    <div class="box decor-demo" style="margin-top:var(--space-4)"><div class="decor sway" data-decor="branch" data-seed="7" style="width:min(640px,100%)"></div><p class="muted">branch · seed 7</p></div>
+    <div class="box" style="margin-top:var(--space-4);padding:0;overflow:hidden"><div data-decor="treeline" data-seed="11" data-fill="var(--green-800)" data-h="160" style="height:160px"></div></div>
+    <div class="ds-grid" style="grid-template-columns:1fr 1fr;margin-top:var(--space-4)">
+      <div class="flock-demo" data-decor="flock" data-birds="5" data-y="40%" data-dur="14" data-size="30"></div>
+      <div class="leaves-demo" data-decor="leaves" data-n="14" data-seed="4"></div>
+    </div>
+  </div></section>
+
+  <section class="ds-section" id="scroll"><div class="container">
+    <span class="eyebrow">Movimiento</span><h2 data-split>Animaciones al hacer scroll</h2>
+    <p class="lead">Atributos en HTML, sin código extra: <code>data-reveal</code> (=left, right, zoom, grow), <code>data-split</code> para títulos palabra por palabra, <code>data-parallax="0.2"</code> y <code>data-parallax-rotate="6"</code>. Escalonar con <code>style="--i:n"</code>.</p>
+    <div class="ds-grid" style="margin-top:var(--space-5)">
+      <div class="box" data-reveal style="--i:0">data-reveal</div>
+      <div class="box" data-reveal="left" style="--i:1">left</div>
+      <div class="box" data-reveal="right" style="--i:2">right</div>
+      <div class="box" data-reveal="zoom" style="--i:3">zoom</div>
+      <div class="box" data-reveal="grow" style="--i:4">grow</div>
+    </div>
+    <div style="position:relative;height:260px;margin-top:var(--space-6)" data-parallax-host>
+      <img src="img/birds/18846.webp" alt="" style="position:absolute;left:10%;height:220px" data-parallax="-0.1" data-parallax-rotate="6">
+      <img src="img/birds/9183.webp" alt="" style="position:absolute;right:10%;top:40px;height:150px" data-parallax="0.08">
+    </div>
+  </div></section>
+
+  <footer class="container" style="padding-block:var(--space-7)"><p class="muted credit">Fotos de aves: recortes de fotos CC de iNaturalist (autoría y licencia en cada tarjeta). Fuentes: Fraunces y DM Sans (OFL).</p></footer>
+
+  <script src="js/decor.js"></script>
+  <script src="js/motion.js"></script>
+  <script>
+  (() => {
+    const cs = getComputedStyle(document.documentElement);
+    const sw = (host, names) => document.getElementById(host).innerHTML = names.map((n) => {
+      const v = cs.getPropertyValue(n).trim();
+      return `<div class="swatch"><div style="background:var(${n})"></div><p><b>${n.replace("--", "")}</b><br><code>${v}</code></p></div>`;
+    }).join("");
+    sw("sw-green", [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950].map((n) => `--green-${n}`));
+    sw("sw-nature", ["--moss-300", "--moss-400", "--moss-500", "--teal-400", "--teal-600", "--teal-900", "--bark-400", "--bark-600", "--bark-800", "--sun-300", "--sun-500", "--berry-500"]);
+    sw("sw-role", ["--color-bg", "--color-surface", "--color-surface-muted", "--color-ink", "--color-ink-muted", "--color-primary", "--color-accent", "--color-border", "--color-focus", "--forest-bg", "--forest-surface", "--globe-ocean-1"]);
+    document.getElementById("spaces").innerHTML = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) =>
+      `<div class="row"><code style="width:90px">--space-${n}</code><div class="space-bar" style="width:var(--space-${n})"></div><code class="muted">${cs.getPropertyValue("--space-" + n).trim()}</code></div>`).join("");
+    document.getElementById("radii").innerHTML = ["sm", "md", "lg", "xl", "leaf", "blob"].map((n) =>
+      `<div class="box" style="text-align:center"><div style="height:90px;background:var(--grad-leaf);border-radius:var(--radius-${n})"></div><code>--radius-${n}</code></div>`).join("");
+    document.getElementById("shadows").innerHTML = ["sm", "md", "lg"].map((n) =>
+      `<div class="box" style="box-shadow:var(--shadow-${n});height:100px;display:grid;place-items:center"><code>--shadow-${n}</code></div>`).join("") +
+      `<div class="box" style="display:grid;place-items:center"><img src="img/birds/16447.webp" style="height:80px;filter:drop-shadow(var(--shadow-bird))" alt=""><code>--shadow-bird</code></div>`;
+    const eases = ["--ease-out", "--ease-in-out", "--ease-spring", "--ease-flutter"];
+    document.getElementById("eases").innerHTML = eases.map((e) => `<div><code>${e}</code> <span class="muted">${cs.getPropertyValue(e).trim()}</span><div class="ease-track" style="--e:var(${e})"><div class="ease-dot"></div></div></div>`).join("");
+    document.getElementById("playEase").onclick = () => document.querySelectorAll(".ease-track").forEach((t) => t.classList.toggle("go"));
+
+    fetch("data/cutouts.json").then((r) => r.json()).then(({ species }) => {
+      const pick = species.slice(0, 9);
+      document.getElementById("demoGrid").innerHTML = pick.map((s, i) => {
+        const wide = i % 4 === 0, ar = Math.max(.65, Math.min(s.w / s.h, 2.2));
+        return `<div class="bird-card mood-${1 + (i % 6)}" style="--cols:${wide ? 2 : 1};--rows:${Math.round((wide ? 380 : 180) / ar / 24 + 5)}">
+          <span class="bird-card__media"><img src="${s.img}" alt=""></span>
+          <span class="bird-card__body"><span class="bird-card__name">${s.es}</span><span class="bird-card__sci">${s.sci}</span></span>
+          <span class="bird-card__credit">${s.attribution}</span></div>`;
+      }).join("");
+    });
+  })();
+  </script>
+</body>
+</html>

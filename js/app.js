@@ -1,0 +1,185 @@
+/* BirdLand home page: wires the globe, the bird grid, i18n and counters. */
+(() => {
+  "use strict";
+  const $ = (s) => document.querySelector(s);
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  // ---------- i18n ----------
+  const T = {
+    es: {
+      navGlobe: "Globo", navBirds: "Aves", navObs: "Observaciones", navDS: "Sistema de diseño",
+      heroEyebrow: "Quito · Ecuador · El mundo",
+      heroTitle: 'Cada rincón del planeta <em class="text-accent">canta</em> distinto.',
+      heroLead: "Gira el globo, toca un país o una provincia y descubre sus aves con fotos en alta resolución y sus cantos.",
+      heroCta: "Explorar el globo", heroCta2: "Aves de Quito",
+      heroCredit: "Colibrí aliazul (<i>Pterophanes cyanopterus</i>) · foto © Giovanni Bermúdez Bohórquez, CC BY, recortada",
+      introEyebrow: "Empezamos en casa", introTitle: "Quito, una ciudad entre colibríes",
+      introLead: "En el Distrito Metropolitano de Quito se han registrado cientos de especies de aves, desde el gorrión chingolo del parque hasta el colibrí picoespada del bosque nublado.",
+      stat1: "especies observadas en Quito", stat2: "especies observadas en Ecuador", stat3: "provincias y estados en el globo",
+      globeEyebrow: "Globo interactivo", globeTitle: "Elige un lugar, descubre sus aves",
+      globeHint: "Arrastra para girar · rueda o pellizco para acercar · clic para elegir",
+      placeSearch: "Buscar país o provincia…", seeBirds: "Ver aves de", world: "Mundo",
+      birdsEyebrow: "Aves observadas", birdsOf: "Aves de", birdsWorld: "Aves del mundo", filter: "Filtrar por nombre…", more: "Cargar más aves",
+      loading: "Cargando aves…", speciesN: "especies", approx: "(zona aproximada)", offline: "Sin conexión con iNaturalist: mostramos las aves destacadas guardadas.",
+      error: "No se pudo cargar. Intenta de nuevo.", noResults: "No hay aves con ese nombre aquí.",
+      obs: "obs.", obsWorld: "observaciones en el mundo", photo: "foto", status: "Estado", about: "Sobre esta especie", sounds: "Cantos y llamados",
+      noSounds: "No hay grabaciones con licencia abierta.", photos: "Fotos", links: "Más información", cutoutCredit: "Recorte de foto:",
+      provinces: "provincias / estados", noProvinces: "Sin divisiones en los datos", country: "País", province: "Provincia / estado",
+      footerLead: "Un proyecto sin fines comerciales para descubrir aves. Cada foto y sonido muestra su autor y licencia.",
+      credits: "Créditos", cData: "Especies, fotos y cantos:", cCut: "Recortes sin fondo: hechos con rembg a partir de fotos CC de iNaturalist; conservan la licencia y autoría original.",
+      cMap: "Fronteras de países y provincias:", cFont: "Tipografías:"
+    },
+    en: {
+      navGlobe: "Globe", navBirds: "Birds", navObs: "Observations", navDS: "Design system",
+      heroEyebrow: "Quito · Ecuador · The world",
+      heroTitle: 'Every corner of the planet <em class="text-accent">sings</em> differently.',
+      heroLead: "Spin the globe, tap a country or a province and meet its birds with high-resolution photos and their songs.",
+      heroCta: "Explore the globe", heroCta2: "Birds of Quito",
+      heroCredit: "Great Sapphirewing (<i>Pterophanes cyanopterus</i>) · photo © Giovanni Bermúdez Bohórquez, CC BY, cut out",
+      introEyebrow: "Starting at home", introTitle: "Quito, a city among hummingbirds",
+      introLead: "Hundreds of bird species have been recorded in Quito's Metropolitan District, from the park's Rufous-collared Sparrow to the cloud forest's Sword-billed Hummingbird.",
+      stat1: "species observed in Quito", stat2: "species observed in Ecuador", stat3: "provinces and states on the globe",
+      globeEyebrow: "Interactive globe", globeTitle: "Pick a place, meet its birds",
+      globeHint: "Drag to spin · scroll or pinch to zoom · click to choose",
+      placeSearch: "Search a country or province…", seeBirds: "See birds of", world: "World",
+      birdsEyebrow: "Observed birds", birdsOf: "Birds of", birdsWorld: "Birds of the world", filter: "Filter by name…", more: "Load more birds",
+      loading: "Loading birds…", speciesN: "species", approx: "(approximate area)", offline: "Can't reach iNaturalist: showing the saved featured birds.",
+      error: "Could not load. Please try again.", noResults: "No birds with that name here.",
+      obs: "obs.", obsWorld: "observations worldwide", photo: "photo", status: "Status", about: "About this species", sounds: "Songs and calls",
+      noSounds: "No openly licensed recordings.", photos: "Photos", links: "Learn more", cutoutCredit: "Cut out from photo:",
+      provinces: "provinces / states", noProvinces: "No subdivisions in the data", country: "Country", province: "Province / state",
+      footerLead: "A non-commercial project to discover birds. Every photo and sound shows its author and license.",
+      credits: "Credits", cData: "Species, photos and sounds:", cCut: "Background-free cutouts: made with rembg from CC iNaturalist photos; they keep the original license and author.",
+      cMap: "Country and province borders:", cFont: "Fonts:"
+    }
+  };
+  let lang = localStorage.getItem("bl_lang") || ((navigator.language || "es").startsWith("en") ? "en" : "es");
+  const t = (k) => T[lang][k] ?? T.es[k] ?? k;
+  function applyI18n() {
+    document.documentElement.lang = lang;
+    document.querySelectorAll("[data-i18n]").forEach((el) => { if (!el.dataset.splitDone) el.textContent = t(el.dataset.i18n); });
+    document.querySelectorAll("[data-i18n-html]").forEach((el) => { if (!el.dataset.splitDone) el.innerHTML = t(el.dataset.i18nHtml); });
+    document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => (el.placeholder = t(el.dataset.i18nPlaceholder)));
+    $("#langBtn").textContent = lang === "es" ? "EN" : "ES";
+  }
+  $("#langBtn").onclick = () => { localStorage.setItem("bl_lang", lang === "es" ? "en" : "es"); location.reload(); };
+  applyI18n();
+  BirdMotion.observe(); // split headings after their text is localized
+
+  // ---------- grid ----------
+  let selection = null, regionParams = {};
+  const grid = new BirdData.BirdGrid($("#birdGrid"), {
+    lang, t,
+    onOpen: (id) => BirdData.openDetail({ id, lang, t, regionParams }),
+    onStatus: (s) => {
+      const st = $("#birdsStatus");
+      if (s.loading) st.textContent = t("loading");
+      else if (s.error) st.textContent = s.offline ? t("offline") : t("error");
+      else st.textContent = `${(s.total || 0).toLocaleString()} ${t("speciesN")} ${s.approx ? t("approx") : ""}`;
+      $("#moreBtn").hidden = !s.more;
+    }
+  });
+  $("#moreBtn").onclick = () => grid.more();
+  $("#birdFilter").oninput = (e) => grid.filter(e.target.value);
+
+  // ---------- globe ----------
+  const tip = $("#globeTip");
+  const globe = new BirdGlobe($("#globe"), {
+    lang,
+    markers: [{ ll: [-78.4678, -0.1807], label: "Quito" }],
+    onHover: (h) => {
+      if (!h) { tip.classList.remove("is-visible"); return; }
+      tip.textContent = h.name; tip.style.left = h.x + "px"; tip.style.top = h.y + "px"; tip.classList.add("is-visible");
+    },
+    onSelect: (sel) => onSelect(sel),
+    onProvinces: (list) => fillPlaceList(list)
+  });
+
+  function placeLabel(sel) {
+    return sel.level === "province" ? sel.province.name : sel.level === "country" ? sel.country.name : t("world");
+  }
+  let loadTimer;
+  async function onSelect(sel) {
+    selection = sel;
+    // breadcrumb
+    const parts = [{ label: t("world"), go: "world" }];
+    if (sel.country) parts.push({ label: sel.country.name, go: sel.country.a3 });
+    if (sel.province) parts.push({ label: sel.province.name });
+    $("#crumbs").innerHTML = parts.map((p, i) => i === parts.length - 1
+      ? `<span aria-current="location" class="crumb-current">${esc(p.label)}</span>`
+      : `<button data-go="${esc(p.go)}">${esc(p.label)}</button><span class="sep">›</span>`).join("");
+    const name = placeLabel(sel);
+    $("#placeName").textContent = name;
+    $("#placeName").classList.remove("pop"); void $("#placeName").offsetWidth; $("#placeName").classList.add("pop");
+    $("#ctaPlace").textContent = name;
+    $("#placeMeta").textContent = sel.level === "province" ? `${t("province")} · ${sel.country.name}` : sel.level === "country" ? t("country") : "";
+    $("#birdsTitle").textContent = sel.level === "world" ? t("birdsWorld") : `${t("birdsOf")} ${name}`;
+    $("#birdFilter").value = ""; grid.query = "";
+    clearTimeout(loadTimer);
+    loadTimer = setTimeout(async () => {
+      regionParams = (await BirdData.placeFor(sel, lang)).params;
+      grid.load(sel);
+    }, 250);
+  }
+  function fillPlaceList(provs) {
+    const names = globe.countries.map((c) => globe.name(c)).concat(provs.map((p) => globe.name(p)));
+    $("#placeList").innerHTML = [...new Set(names)].sort((a, b) => a.localeCompare(b)).map((n) => `<option value="${esc(n)}">`).join("");
+    if (globe.selCountry) $("#placeMeta").textContent = selection && selection.level === "province" ? $("#placeMeta").textContent
+      : `${t("country")} · ${provs.length ? provs.length + " " + t("provinces") : t("noProvinces")}`;
+  }
+  $("#placeSearch").addEventListener("change", (e) => {
+    const q = e.target.value.trim().toLowerCase(); if (!q) return;
+    const p = globe.provinces.find((f) => globe.name(f).toLowerCase() === q);
+    if (p) globe.selectProvince(p);
+    else { const c = globe.countries.find((f) => globe.name(f).toLowerCase() === q || (f.properties.en || "").toLowerCase() === q); if (c) globe.selectCountry(c.properties.a3); }
+    e.target.value = "";
+  });
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-go]"); if (!b) return;
+    const [a3, prov] = b.dataset.go.split(":");
+    if (a3 === "world") globe.reset();
+    else if (prov) globe.selectProvinceByName(a3, (f) => f.properties.name === prov || f.properties.name_es === prov);
+    else globe.selectCountry(a3);
+  });
+  $("#zoomIn").onclick = () => globe.zoomBy(1.4);
+  $("#zoomOut").onclick = () => globe.zoomBy(1 / 1.4);
+  $("#globeReset").onclick = () => globe.reset();
+
+  globe.load().then(async () => {
+    // Start on Quito's province, Pichincha.
+    await globe.selectCountry("ECU", { silent: true });
+    const p = globe.provinces.find((f) => f.properties.name === "Pichincha");
+    if (p) globe.selectProvince(p); else globe.emit();
+  });
+
+  // ---------- drawer / lightbox ----------
+  const closeDetail = () => { $("#detail").classList.remove("is-open"); $("#detail").setAttribute("aria-hidden", "true"); document.body.style.overflow = ""; };
+  $("#closeDetail").onclick = closeDetail;
+  $("#detail").onclick = (e) => { if (e.target.id === "detail") closeDetail(); };
+  $("#detailBody").addEventListener("click", (e) => {
+    const img = e.target.closest("img[data-full]"); if (!img) return;
+    $("#lightboxImg").src = img.dataset.full; $("#lightboxCap").textContent = img.dataset.cap; $("#lightbox").hidden = false;
+  });
+  $("#lightbox").onclick = () => ($("#lightbox").hidden = true);
+  addEventListener("keydown", (e) => { if (e.key === "Escape") { $("#lightbox").hidden = true; closeDetail(); } });
+
+  // ---------- counters (live from iNaturalist, animated on scroll) ----------
+  function countUp(el, to) {
+    const t0 = performance.now(), dur = 1600;
+    const step = (now) => { const p = Math.min(1, (now - t0) / dur); el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))).toLocaleString(); if (p < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  }
+  const counted = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return; counted.unobserve(e.target);
+    const el = e.target;
+    if (el.dataset.count) return countUp(el, +el.dataset.count);
+    const params = el.id === "statQuito" ? { swlat: -0.42, swlng: -78.65, nelat: 0.05, nelng: -78.25 } : { place_id: 7512 };
+    BirdData.inat("/observations/species_counts", { ...params, taxon_id: 3, quality_grade: "research", per_page: 1 }, lang)
+      .then((d) => countUp(el, d.total_results)).catch(() => (el.textContent = "—"));
+  }), { threshold: .6 });
+  document.querySelectorAll("[data-count], #statQuito, #statEcuador").forEach((el) => counted.observe(el));
+
+  // header style on scroll
+  const nav = $(".topnav");
+  addEventListener("scroll", () => nav.classList.toggle("is-scrolled", scrollY > 40), { passive: true });
+})();
