@@ -88,7 +88,7 @@
   --text-base: 13px;   /* body, rows */
   --text-md:   14px;   /* card titles, emphasized body */
   --text-lg:   16px;   /* panel titles */
-  --text-xl:   20px;   /* place name, drawer title */
+  --text-xl:   20px;   /* place name */
   --text-2xl:  24px;   /* key figures */
 
   --weight-regular: 400;
