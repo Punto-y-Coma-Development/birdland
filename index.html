@@ -5,178 +5,133 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>BirdLand · Aves del mundo, desde Quito</title>
   <meta name="description" content="Explora las aves del mundo en un globo interactivo: países, provincias, fotos y cantos. Empezamos por Quito, Ecuador." />
-  <meta name="theme-color" content="#0a1f10" />
+  <meta name="theme-color" content="#0b1a10" />
   <link rel="icon" href="img/logo.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Fraunces:opsz,wght,SOFT,WONK@9..144,500..800,0..100,0..1&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/tokens.css" />
   <link rel="stylesheet" href="css/components.css" />
   <link rel="stylesheet" href="css/site.css" />
 </head>
-<body>
-  <div class="scroll-progress" aria-hidden="true"></div>
-
-  <!-- ============ Header ============ -->
+<body class="app">
+  <!-- ============ Top bar ============ -->
   <header class="topnav" id="top">
-    <a class="brand" href="#top" aria-label="BirdLand">
-      <img src="img/logo.svg" alt="" width="34" height="34" /> <span>BirdLand</span>
+    <a class="brand" href="index.html" aria-label="BirdLand">
+      <img src="img/logo.svg" alt="" width="22" height="22" /> <span>BirdLand</span>
     </a>
+    <span class="topnav__div" aria-hidden="true"></span>
+    <nav class="crumbs" id="crumbs" aria-label="Lugar seleccionado"></nav>
+    <label class="field field--dark topnav__search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="placeSearch" list="placeList" data-i18n-placeholder="placeSearch" placeholder="Buscar país o provincia…" autocomplete="off" />
+      <kbd>/</kbd>
+      <datalist id="placeList"></datalist>
+    </label>
     <nav class="topnav__links">
-      <a href="#globo" data-i18n="navGlobe">Globo</a>
-      <a href="#aves" data-i18n="navBirds">Aves</a>
+      <a href="index.html" aria-current="page" data-i18n="navGlobe">Explorador</a>
       <a href="observaciones.html" data-i18n="navObs">Observaciones</a>
-      <a href="design-system.html" data-i18n="navDS">Sistema de diseño</a>
     </nav>
-    <button id="langBtn" class="btn btn--ghost btn--sm" title="Idioma / Language">EN</button>
+    <button id="langBtn" class="btn btn--ghost btn--sm topnav__lang" title="Idioma / Language">EN</button>
   </header>
 
-  <!-- ============ Hero ============ -->
-  <section class="hero" data-parallax-host>
-    <div class="hero__sky" aria-hidden="true">
-      <div class="hero__sun" data-parallax="0.35"></div>
-    </div>
-    <!-- Andes layers -->
-    <svg class="hero__layer hero__mountains" data-parallax="0.25" viewBox="0 0 1440 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-      <path d="M0 420 L0 300 L120 250 L260 280 L400 200 L520 250 L700 170 L820 240 L980 190 L1100 250 L1280 180 L1440 240 L1440 420Z" fill="#5f9c6c" opacity=".45"/>
-      <path d="M0 420 L0 250 L140 190 L230 230 L360 120 L430 150 L560 40 L610 70 L650 55 L780 190 L900 140 L1010 210 L1130 110 L1250 200 L1360 160 L1440 200 L1440 420Z" fill="#3a7a52"/>
-      <path d="M560 40 L610 70 L650 55 L688 92 L662 86 L640 100 L612 84 L588 98 L572 78 L540 72Z" fill="#eef7ec" opacity=".85"/>
-      <path d="M1130 110 L1160 135 L1148 140 L1130 132 L1112 142 L1100 132Z" fill="#eef7ec" opacity=".7"/>
-    </svg>
-    <div class="hero__layer hero__treeline hero__treeline--far" data-parallax="0.15" data-decor="treeline" data-seed="11" data-fill="var(--green-800)" data-h="200" aria-hidden="true"></div>
-    <div class="hero__layer hero__treeline hero__treeline--near" data-parallax="0.06" data-decor="treeline" data-seed="4" data-fill="var(--green-900)" data-h="170" data-density="1.3" aria-hidden="true"></div>
+  <main class="workspace">
+    <!-- ============ Left: globe + place inspector ============ -->
+    <section class="panel panel--forest globe-pane" id="globo" aria-labelledby="globeLabel">
+      <header class="panel__head">
+        <span class="label" id="globeLabel" data-i18n="globeEyebrow">Globo</span>
+        <span class="panel__spacer"></span>
+        <div class="toolbar" role="toolbar" aria-label="Globo">
+          <button class="btn btn--ghost btn--icon btn--sm" id="zoomIn" aria-label="Acercar" title="Acercar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+          <button class="btn btn--ghost btn--icon btn--sm" id="zoomOut" aria-label="Alejar" title="Alejar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+          <button class="btn btn--ghost btn--icon btn--sm" id="globeReset" aria-label="Ver el mundo" title="Mundo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></button>
+        </div>
+      </header>
 
-    <div class="decor hero__leaves" data-decor="leaves" data-n="12" data-seed="3" aria-hidden="true"></div>
-    <div class="decor hero__flocks" aria-hidden="true">
-      <div data-decor="flock" data-birds="5" data-y="22%" data-dur="34" data-size="30"></div>
-      <div data-decor="flock" data-birds="3" data-y="38%" data-dur="46" data-delay="-20" data-size="20"></div>
-    </div>
-
-    <div class="decor hero__branch hero__branch--left sway" style="--origin:0% 60%" data-decor="branch" data-seed="5" data-leaves="30" aria-hidden="true"></div>
-    <div class="decor hero__branch hero__branch--right sway" style="--origin:100% 60%;animation-delay:-3s" data-decor="branch" data-seed="9" data-leaves="24" aria-hidden="true"></div>
-
-    <div class="container hero__content">
-      <span class="eyebrow" data-reveal data-i18n="heroEyebrow">Quito · Ecuador · El mundo</span>
-      <h1 class="display" data-split data-i18n-html="heroTitle">Cada rincón del planeta <em class="text-accent">canta</em> distinto.</h1>
-      <p class="lead" data-reveal style="--i:4" data-i18n="heroLead">Gira el globo, toca un país o una provincia y descubre sus aves con fotos en alta resolución y sus cantos.</p>
-      <div class="row" data-reveal style="--i:6">
-        <a class="btn btn--accent" href="#globo" data-i18n="heroCta">Explorar el globo</a>
-        <a class="btn btn--ghost" href="#aves" data-i18n="heroCta2">Aves de Quito</a>
-      </div>
-    </div>
-
-    <figure class="hero__bird" data-parallax="-0.12" aria-hidden="true">
-      <img class="float" src="img/birds/6150.webp" alt="" />
-    </figure>
-    <p class="hero__credit credit" data-i18n-html="heroCredit">Colibrí aliazul (<i>Pterophanes cyanopterus</i>) · foto © Giovanni Bermúdez Bohórquez, CC BY, recortada</p>
-  </section>
-
-  <!-- ============ Intro: Quito highlights ============ -->
-  <section class="section intro" data-parallax-host>
-    <div class="decor intro__tree intro__tree--a" data-decor="tree" data-kind="round" data-seed="2" data-parallax="-0.08" aria-hidden="true"></div>
-    <div class="decor intro__tree intro__tree--b" data-decor="tree" data-kind="pine" data-seed="6" data-fill="var(--green-500)" data-shade="var(--green-700)" data-parallax="-0.04" aria-hidden="true"></div>
-    <div class="container intro__grid">
-      <div>
-        <span class="eyebrow" data-reveal data-i18n="introEyebrow">Empezamos en casa</span>
-        <h2 data-split data-i18n="introTitle">Quito, una ciudad entre colibríes</h2>
-        <p class="lead" data-reveal data-i18n="introLead">En el Distrito Metropolitano de Quito se han registrado cientos de especies de aves, desde el gorrión chingolo del parque hasta el colibrí picoespada del bosque nublado.</p>
-        <dl class="stats">
-          <div data-reveal style="--i:1"><dt data-i18n="stat1">especies observadas en Pichincha</dt><dd><span id="statQuito">—</span></dd></div>
-          <div data-reveal style="--i:2"><dt data-i18n="stat2">especies observadas en Ecuador</dt><dd><span id="statEcuador">—</span></dd></div>
-          <div data-reveal style="--i:3"><dt data-i18n="stat3">provincias y estados en el globo</dt><dd><span data-count="4596">0</span></dd></div>
-        </dl>
-      </div>
-      <div class="intro__birds" aria-hidden="true">
-        <img src="img/birds/6458.webp" class="intro__bird intro__bird--1" data-parallax="-0.1" data-parallax-rotate="6" alt="" />
-        <img src="img/birds/18846.webp" class="intro__bird intro__bird--2" data-parallax="0.06" alt="" />
-        <img src="img/birds/9183.webp" class="intro__bird intro__bird--3" data-parallax="-0.18" data-parallax-x="0.05" alt="" />
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ Globe ============ -->
-  <section class="section section--forest globe-section" id="globo">
-    <div class="globe-section__treeline" data-decor="treeline" data-seed="21" data-fill="var(--forest-bg)" data-h="130" aria-hidden="true"></div>
-    <div class="container globe-layout">
-      <div class="globe-stage" data-reveal="zoom">
+      <div class="globe-stage">
         <canvas id="globe" tabindex="0" aria-label="Globo interactivo: arrastra para girar, rueda para acercar, clic para elegir país o provincia"></canvas>
         <div id="globeTip" class="tooltip" role="status"></div>
-        <div class="globe-controls">
-          <button class="btn btn--icon btn--ghost" id="zoomIn" aria-label="Acercar">+</button>
-          <button class="btn btn--icon btn--ghost" id="zoomOut" aria-label="Alejar">−</button>
-          <button class="btn btn--icon btn--ghost" id="globeReset" aria-label="Ver el mundo" title="Mundo">◎</button>
-        </div>
-        <p class="globe-hint muted" data-i18n="globeHint">Arrastra para girar · rueda o pellizco para acercar · clic para elegir</p>
+        <div class="decor globe-stage__flock" aria-hidden="true"><div data-decor="flock" data-birds="3" data-y="12%" data-dur="48" data-size="14" data-fill="var(--forest-muted)"></div></div>
       </div>
-      <aside class="globe-panel">
-        <span class="eyebrow" data-reveal data-i18n="globeEyebrow">Globo interactivo</span>
-        <h2 data-split data-i18n="globeTitle">Elige un lugar, descubre sus aves</h2>
-        <nav class="crumbs" id="crumbs" aria-label="Lugar seleccionado"></nav>
-        <h3 id="placeName" class="place-name">Ecuador</h3>
-        <p id="placeMeta" class="muted"></p>
-        <label class="field" data-reveal>
-          <span aria-hidden="true">🔎</span>
-          <input id="placeSearch" list="placeList" data-i18n-placeholder="placeSearch" placeholder="Buscar país o provincia…" autocomplete="off" />
-          <datalist id="placeList"></datalist>
-        </label>
-        <div class="row quick" data-reveal style="--i:2">
-          <button class="chip chip--forest" data-go="ECU">Ecuador</button>
-          <button class="chip chip--forest" data-go="ECU:Pichincha">Pichincha · Quito</button>
-          <button class="chip chip--forest" data-go="ECU:Galápagos">Galápagos</button>
-          <button class="chip chip--forest" data-go="COL">Colombia</button>
-          <button class="chip chip--forest" data-go="PER">Perú</button>
-        </div>
-        <a class="btn btn--accent" href="#aves" data-reveal style="--i:3"><span data-i18n="seeBirds">Ver aves de</span>&nbsp;<span id="ctaPlace">Pichincha</span> ↓</a>
-      </aside>
-    </div>
-  </section>
+      <p class="globe-hint" data-i18n="globeHint">Arrastra para girar · rueda para acercar · clic para elegir</p>
 
-  <!-- ============ Birds masonry ============ -->
-  <section class="section birds" id="aves">
-    <div class="decor birds__branch sway" style="--origin:100% 40%" data-decor="branch" data-seed="14" data-leaves="20" aria-hidden="true"></div>
-    <div class="container">
-      <header class="birds__head">
-        <div>
-          <span class="eyebrow" data-reveal data-i18n="birdsEyebrow">Aves observadas</span>
-          <h2 id="birdsTitle" data-reveal>Aves de Pichincha</h2>
-          <p id="birdsStatus" class="muted" role="status"></p>
+      <div class="inspector">
+        <div class="inspector__head">
+          <span class="label" data-i18n="selected">Selección</span>
+          <h1 id="placeName" class="place-name">Pichincha</h1>
+          <p id="placeMeta" class="subtle"></p>
         </div>
-        <label class="field birds__filter">
-          <span aria-hidden="true">🐦</span>
+        <dl class="kv">
+          <dt data-i18n="stat1">Especies en Pichincha</dt><dd id="statQuito">—</dd>
+          <dt data-i18n="stat2">Especies en Ecuador</dt><dd id="statEcuador">—</dd>
+          <dt data-i18n="stat3">Provincias y estados en el globo</dt><dd data-count="4596">4,596</dd>
+        </dl>
+        <div>
+          <span class="label" data-i18n="quick">Accesos rápidos</span>
+          <div class="row quick">
+            <button class="chip chip--forest" data-go="ECU:Pichincha">Pichincha · Quito</button>
+            <button class="chip chip--forest" data-go="ECU">Ecuador</button>
+            <button class="chip chip--forest" data-go="ECU:Galápagos">Galápagos</button>
+            <button class="chip chip--forest" data-go="COL">Colombia</button>
+            <button class="chip chip--forest" data-go="PER">Perú</button>
+          </div>
+        </div>
+      </div>
+      <div class="globe-pane__treeline" data-decor="treeline" data-seed="21" data-fill="var(--forest-surface)" data-h="56" aria-hidden="true"></div>
+    </section>
+
+    <!-- ============ Right: species browser ============ -->
+    <section class="panel birds-pane" id="aves" aria-labelledby="birdsTitle">
+      <header class="panel__head birds-pane__head">
+        <h2 id="birdsTitle" class="panel__title">Aves de Pichincha</h2>
+        <span id="birdsStatus" class="birds-pane__status mono" role="status"></span>
+        <span class="panel__spacer"></span>
+        <label class="field birds-pane__filter">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 5h16l-6 8v6l-4-2v-4z"/></svg>
           <input id="birdFilter" type="search" data-i18n-placeholder="filter" placeholder="Filtrar por nombre…" />
         </label>
+        <div class="seg" role="group" aria-label="Vista">
+          <button type="button" data-view="grid" aria-pressed="true" title="Cuadrícula">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/></svg><span class="sr-only">Grid</span></button>
+          <button type="button" data-view="list" aria-pressed="false" title="Lista">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg><span class="sr-only">List</span></button>
+        </div>
       </header>
-      <div id="familyChips" class="birds__families" role="toolbar" hidden></div>
-      <div id="birdGrid" class="masonry" aria-live="polite"></div>
-      <div class="birds__more"><button id="moreBtn" class="btn btn--ghost" hidden data-i18n="more">Cargar más aves</button></div>
-    </div>
-  </section>
-
-  <!-- ============ Footer ============ -->
-  <footer class="footer section--forest">
-    <div class="footer__treeline" data-decor="treeline" data-seed="31" data-fill="var(--forest-bg)" data-h="150" aria-hidden="true"></div>
-    <div class="decor footer__flock" aria-hidden="true"><div data-decor="flock" data-birds="4" data-y="30%" data-dur="40" data-size="22" data-fill="var(--green-700)"></div></div>
-    <div class="container footer__grid">
-      <div>
-        <a class="brand" href="#top"><img src="img/logo.svg" alt="" width="34" height="34" /> <span>BirdLand</span></a>
-        <p class="muted" data-i18n="footerLead">Un proyecto sin fines comerciales para descubrir aves. Cada foto y sonido muestra su autor y licencia.</p>
+      <div id="familyChips" class="birds-pane__families" role="toolbar" aria-label="Familias" hidden></div>
+      <div class="birds-pane__scroll">
+        <div id="birdGrid" class="masonry" aria-live="polite"></div>
+        <div class="birds-pane__more"><button id="moreBtn" class="btn btn--secondary" hidden data-i18n="more">Cargar más aves</button></div>
       </div>
-      <div class="footer__credits">
-        <h3 data-i18n="credits">Créditos</h3>
+    </section>
+  </main>
+
+  <!-- ============ Status bar + credits ============ -->
+  <footer class="statusbar">
+    <span class="statusbar__dot" aria-hidden="true"></span>
+    <span data-i18n="footerShort">Sin fines comerciales · cada foto y sonido muestra su autor y licencia</span>
+    <span class="panel__spacer"></span>
+    <span class="statusbar__src">iNaturalist · Natural Earth</span>
+    <details class="credits">
+      <summary data-i18n="credits">Créditos</summary>
+      <div class="credits__pop">
+        <p class="muted" data-i18n="footerLead">Un proyecto sin fines comerciales para descubrir aves. Cada foto y sonido muestra su autor y licencia.</p>
         <ul>
           <li><span data-i18n="cData">Especies, fotos y cantos:</span> <a href="https://www.inaturalist.org" target="_blank" rel="noopener">iNaturalist</a> (CC)</li>
           <li><span data-i18n="cCut">Recortes sin fondo: hechos con rembg a partir de fotos CC de iNaturalist; conservan la licencia y autoría original.</span></li>
           <li><span data-i18n="cMap">Fronteras de países y provincias:</span> <a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth</a> (dominio público)</li>
-          <li><span data-i18n="cFont">Tipografías:</span> Fraunces y DM Sans, <a href="https://fonts.google.com" target="_blank" rel="noopener">Google Fonts</a> (OFL)</li>
+          <li><span data-i18n="cFont">Tipografías:</span> IBM Plex Sans y IBM Plex Mono, <a href="https://fonts.google.com" target="_blank" rel="noopener">Google Fonts</a> (OFL)</li>
         </ul>
       </div>
-    </div>
+    </details>
   </footer>
 
   <!-- Species drawer -->
   <div id="detail" class="drawer" aria-hidden="true">
     <div class="drawer__panel" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
-      <button id="closeDetail" class="btn btn--icon drawer__close" aria-label="Cerrar">✕</button>
+      <button id="closeDetail" class="btn btn--secondary btn--icon btn--sm drawer__close" aria-label="Cerrar">✕</button>
       <div id="detailBody"></div>
     </div>
   </div>

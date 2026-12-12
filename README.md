@@ -10,9 +10,11 @@ npx serve .        # or: python -m http.server 8000
 Then open the address it prints. (Opening `index.html` from disk won't work: the browser blocks loading the map data files.)
 
 ## Pages
-- `index.html` – home: animated forest hero, Quito intro, **interactive globe** (every country and every province/state; drag, zoom, click) and a **masonry grid** of the birds of the selected place. Click a bird for photos, songs and a Wikipedia summary.
-- `design-system.html` – the BirdLand design system showcase (colors, type, spacing, motion, components, decorative objects, scroll animations). Docs in `DESIGN.md`.
+- `index.html` – the explorer, laid out like a compact tool: top bar (breadcrumbs, place search, `/` to focus it), the **interactive globe** with a place inspector (every country and every province/state; drag, zoom, click) and a species panel with family filters, name filter and a **grid / list** switch. Click a bird for photos, songs and a Wikipedia summary. Credits are in the status bar.
 - `observaciones.html` – v1 observation map (Leaflet + OpenStreetMap) with clustered sightings, restyled with the new tokens.
+
+## Design system
+Tokens and components are in `css/`; the design system (tokens, components, brand book) is published as the **BirdLand** Claude Design System artifact. Summary in `DESIGN.md`.
 
 ## Pichincha (saved dataset)
 Pichincha (Quito's province) is the first fully saved place. `data/places/ecu-pichincha.json` holds all **758 bird species** with research-grade iNaturalist observations in the province (iNaturalist place 10011, the official province boundary, not a rectangle), with:
@@ -39,7 +41,7 @@ Rebuild or add another place with `tools/build_place_dataset.js` (run in a brows
 | Bird cutouts (`img/birds`) | transparent-background birds | – | Made with rembg (`isnet-general-use`) from CC iNaturalist photos; each keeps the original license and attribution. ND photos excluded. See `tools/make_cutouts.py`. |
 | Natural Earth | country (1:50m) and province/state (1:10m, simplified) borders | none | Public domain. Rebuild with `tools/build_geo.sh`. |
 | d3 + topojson-client | globe projection | – | ISC license, vendored in `js/vendor/`. |
-| Google Fonts | Fraunces, DM Sans | – | SIL Open Font License. |
+| Google Fonts | IBM Plex Sans, IBM Plex Mono | – | SIL Open Font License. |
 | Xeno-canto API v3 | extra recordings on the observations map (optional) | free personal key | NC licenses: fine for this non-commercial site with attribution. |
 | OpenStreetMap tiles | observations map | none | Fine for light use. |
 
