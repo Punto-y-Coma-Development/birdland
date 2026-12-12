@@ -9,7 +9,8 @@
 "en": "Eared Dove",
 "regions": {
 "quito": 4727,
-"ecuador": 7637
+"ecuador": 7637,
+"pichincha": 4811
 },
 "img": "img/birds/3439.webp",
 "w": 767,
@@ -26,7 +27,8 @@
 "en": "Rufous-collared Sparrow",
 "regions": {
 "quito": 3132,
-"ecuador": 5398
+"ecuador": 5398,
+"pichincha": 3511
 },
 "img": "img/birds/9183.webp",
 "w": 824,
@@ -43,7 +45,8 @@
 "en": "Great Thrush",
 "regions": {
 "quito": 2991,
-"ecuador": 4604
+"ecuador": 4604,
+"pichincha": 3232
 },
 "img": "img/birds/12781.webp",
 "w": 567,
@@ -60,7 +63,8 @@
 "en": "Sparkling Violetear",
 "regions": {
 "quito": 2111,
-"ecuador": 3551
+"ecuador": 3551,
+"pichincha": 2533
 },
 "img": "img/birds/6072.webp",
 "w": 831,
@@ -77,7 +81,8 @@
 "en": "Saffron Finch",
 "regions": {
 "quito": 1673,
-"ecuador": 4312
+"ecuador": 4312,
+"pichincha": 1804
 },
 "img": "img/birds/9864.webp",
 "w": 515,
@@ -94,7 +99,8 @@
 "en": "Vermilion Flycatcher",
 "regions": {
 "quito": 1583,
-"ecuador": 2568
+"ecuador": 2568,
+"pichincha": 1609
 },
 "img": "img/birds/16447.webp",
 "w": 652,
@@ -111,7 +117,8 @@
 "en": "Rock Pigeon",
 "regions": {
 "quito": 1181,
-"ecuador": 3021
+"ecuador": 3021,
+"pichincha": 1285
 },
 "img": "img/birds/3017.webp",
 "w": 710,
@@ -128,7 +135,8 @@
 "en": "Tropical Mockingbird",
 "regions": {
 "quito": 924,
-"ecuador": 1139
+"ecuador": 1139,
+"pichincha": 955
 },
 "img": "img/birds/14884.webp",
 "w": 886,
@@ -145,7 +153,8 @@
 "en": "Golden Grosbeak",
 "regions": {
 "quito": 842,
-"ecuador": 1508
+"ecuador": 1508,
+"pichincha": 925
 },
 "img": "img/birds/10270.webp",
 "w": 845,
@@ -162,7 +171,8 @@
 "en": "Black Vulture",
 "regions": {
 "quito": 832,
-"ecuador": 3569
+"ecuador": 3569,
+"pichincha": 1219
 },
 "img": "img/birds/4765.webp",
 "w": 662,
@@ -179,7 +189,8 @@
 "en": "Blue-and-white Swallow",
 "regions": {
 "quito": 501,
-"ecuador": 1295
+"ecuador": 1295,
+"pichincha": 782
 },
 "img": "img/birds/68826.webp",
 "w": 726,
@@ -195,7 +206,8 @@
 "es": "Naranjero",
 "en": "Blue-and-yellow Tanager",
 "regions": {
-"quito": 397
+"quito": 397,
+"pichincha": 415
 },
 "img": "img/birds/1289360.webp",
 "w": 707,
@@ -211,7 +223,8 @@
 "es": "Tordo Sudamericano",
 "en": "Shiny Cowbird",
 "regions": {
-"quito": 368
+"quito": 368,
+"pichincha": 552
 },
 "img": "img/birds/10371.webp",
 "w": 539,
@@ -227,7 +240,8 @@
 "es": "Colibrí cobrizo",
 "en": "Shining Sunbeam",
 "regions": {
-"quito": 366
+"quito": 366,
+"pichincha": 723
 },
 "img": "img/birds/6210.webp",
 "w": 868,
@@ -243,7 +257,8 @@
 "es": "Colibrí picoespada",
 "en": "Sword-billed Hummingbird",
 "regions": {
-"quito": 365
+"quito": 365,
+"pichincha": 397
 },
 "img": "img/birds/6458.webp",
 "w": 887,
@@ -259,7 +274,8 @@
 "es": "Matorralero de pecho amarillo",
 "en": "Yellow-breasted Brushfinch",
 "regions": {
-"quito": 362
+"quito": 362,
+"pichincha": 430
 },
 "img": "img/birds/62545.webp",
 "w": 762,
@@ -275,7 +291,8 @@
 "es": "Aguililla rojinegra",
 "en": "Harris's Hawk",
 "regions": {
-"quito": 360
+"quito": 360,
+"pichincha": 369
 },
 "img": "img/birds/5355.webp",
 "w": 627,
@@ -291,7 +308,8 @@
 "es": "Metalura Tiria",
 "en": "Tyrian Metaltail",
 "regions": {
-"quito": 328
+"quito": 328,
+"pichincha": 465
 },
 "img": "img/birds/5572.webp",
 "w": 422,
@@ -307,7 +325,8 @@
 "es": "Diglosa lustrosa",
 "en": "Glossy Flowerpiercer",
 "regions": {
-"quito": 317
+"quito": 317,
+"pichincha": 335
 },
 "img": "img/birds/9835.webp",
 "w": 260,
@@ -323,7 +342,8 @@
 "es": "Colibrí de Mulsant",
 "en": "White-bellied Woodstar",
 "regions": {
-"quito": 314
+"quito": 314,
+"pichincha": 359
 },
 "img": "img/birds/6181.webp",
 "w": 618,
@@ -339,7 +359,8 @@
 "es": "Calzadito Colilargo Norteño",
 "en": "Sapphire-vented Puffleg",
 "regions": {
-"quito": 309
+"quito": 309,
+"pichincha": 338
 },
 "img": "img/birds/6270.webp",
 "w": 550,
@@ -356,7 +377,8 @@
 "en": "Blue-gray Tanager",
 "regions": {
 "quito": 304,
-"ecuador": 3283
+"ecuador": 3283,
+"pichincha": 1300
 },
 "img": "img/birds/10295.webp",
 "w": 620,
@@ -373,7 +395,8 @@
 "en": "Buff-tailed Coronet",
 "regions": {
 "quito": 299,
-"ecuador": 1949
+"ecuador": 1949,
+"pichincha": 1484
 },
 "img": "img/birds/6447.webp",
 "w": 900,
@@ -389,7 +412,8 @@
 "es": "Colibrí aliazul",
 "en": "Great Sapphirewing",
 "regions": {
-"quito": 265
+"quito": 265,
+"pichincha": 373
 },
 "img": "img/birds/6150.webp",
 "w": 900,
@@ -405,7 +429,8 @@
 "es": "Inca Acollarado",
 "en": "Collared Inca",
 "regions": {
-"quito": 216
+"quito": 216,
+"pichincha": 427
 },
 "img": "img/birds/6214.webp",
 "w": 863,
@@ -421,7 +446,8 @@
 "es": "Colibrí Aterciopelado",
 "en": "Mountain Velvetbreast",
 "regions": {
-"quito": 175
+"quito": 175,
+"pichincha": 181
 },
 "img": "img/birds/6056.webp",
 "w": 366,
@@ -437,7 +463,8 @@
 "es": "Picaflor negro",
 "en": "Black Flowerpiercer",
 "regions": {
-"quito": 166
+"quito": 166,
+"pichincha": 386
 },
 "img": "img/birds/9836.webp",
 "w": 623,
@@ -453,7 +480,8 @@
 "es": "Mosquerito silbón peruano",
 "en": "Pacific Beardless-Tyrannulet",
 "regions": {
-"quito": 160
+"quito": 160,
+"pichincha": 192
 },
 "img": "img/birds/1720154.webp",
 "w": 498,
@@ -469,7 +497,8 @@
 "es": "Yal plomizo",
 "en": "Plumbeous Sierra Finch",
 "regions": {
-"quito": 159
+"quito": 159,
+"pichincha": 384
 },
 "img": "img/birds/558575.webp",
 "w": 810,
@@ -485,7 +514,8 @@
 "es": "Azulejo Montañero",
 "en": "Blue-capped Tanager",
 "regions": {
-"quito": 148
+"quito": 148,
+"pichincha": 291
 },
 "img": "img/birds/1289362.webp",
 "w": 700,
@@ -501,7 +531,8 @@
 "es": "Matorralero de cabeza listada",
 "en": "Gray-browed Brushfinch",
 "regions": {
-"quito": 147
+"quito": 147,
+"pichincha": 160
 },
 "img": "img/birds/145288.webp",
 "w": 665,
@@ -517,7 +548,8 @@
 "es": "Tucán Andino Piquilaminado",
 "en": "Plate-billed Mountain-Toucan",
 "regions": {
-"quito": 131
+"quito": 131,
+"pichincha": 691
 },
 "img": "img/birds/18846.webp",
 "w": 881,
@@ -533,7 +565,8 @@
 "es": "Tangara Dorsiverde",
 "en": "Black-chested Mountain-Tanager",
 "regions": {
-"quito": 130
+"quito": 130,
+"pichincha": 135
 },
 "img": "img/birds/339885.webp",
 "w": 499,
@@ -549,7 +582,8 @@
 "es": "Matorralero aliblanco",
 "en": "White-winged Brushfinch",
 "regions": {
-"quito": 128
+"quito": 128,
+"pichincha": 302
 },
 "img": "img/birds/10340.webp",
 "w": 753,
@@ -566,7 +600,8 @@
 "en": "Violet-tailed Sylph",
 "regions": {
 "quito": 124,
-"ecuador": 1938
+"ecuador": 1938,
+"pichincha": 1854
 },
 "img": "img/birds/5887.webp",
 "w": 222,
@@ -582,7 +617,8 @@
 "es": "Tororoi chusquero",
 "en": "Chestnut-naped Antpitta",
 "regions": {
-"quito": 120
+"quito": 120,
+"pichincha": 128
 },
 "img": "img/birds/116902.webp",
 "w": 289,
@@ -598,7 +634,8 @@
 "es": "Tororoí leonado",
 "en": "Tawny Antpitta",
 "regions": {
-"quito": 116
+"quito": 116,
+"pichincha": 193
 },
 "img": "img/birds/116904.webp",
 "w": 347,
@@ -614,7 +651,8 @@
 "es": "Birro grande",
 "en": "Streak-throated Bush-Tyrant",
 "regions": {
-"quito": 114
+"quito": 114,
+"pichincha": 128
 },
 "img": "img/birds/16989.webp",
 "w": 397,
@@ -630,7 +668,8 @@
 "es": "Payador canela",
 "en": "Rusty Flowerpiercer",
 "regions": {
-"quito": 111
+"quito": 111,
+"pichincha": 113
 },
 "img": "img/birds/9844.webp",
 "w": 371,
@@ -646,7 +685,8 @@
 "es": "Candelita de anteojos",
 "en": "Spectacled Whitestart",
 "regions": {
-"quito": 110
+"quito": 110,
+"pichincha": 196
 },
 "img": "img/birds/9447.webp",
 "w": 468,
@@ -662,7 +702,8 @@
 "es": "Tortolita Pico Rojo",
 "en": "Common Ground Dove",
 "regions": {
-"quito": 107
+"quito": 107,
+"pichincha": 110
 },
 "img": "img/birds/3545.webp",
 "w": 874,
@@ -679,7 +720,8 @@
 "en": "Turkey Vulture",
 "regions": {
 "quito": 103,
-"ecuador": 1531
+"ecuador": 1531,
+"pichincha": 273
 },
 "img": "img/birds/4756.webp",
 "w": 720,
@@ -695,7 +737,8 @@
 "es": "Aguilucho",
 "en": "Variable Hawk",
 "regions": {
-"quito": 99
+"quito": 99,
+"pichincha": 293
 },
 "img": "img/birds/201044.webp",
 "w": 541,
@@ -711,7 +754,8 @@
 "es": "Pijuí ceja canela",
 "en": "Azara's Spinetail",
 "regions": {
-"quito": 91
+"quito": 91,
+"pichincha": 116
 },
 "img": "img/birds/10948.webp",
 "w": 563,
@@ -727,7 +771,8 @@
 "es": "Saltapared Común Sureño",
 "en": "Southern House Wren",
 "regions": {
-"quito": 90
+"quito": 90,
+"pichincha": 302
 },
 "img": "img/birds/1578442.webp",
 "w": 774,
@@ -743,7 +788,8 @@
 "es": "Gallineta morada",
 "en": "Purple Gallinule",
 "regions": {
-"quito": 88
+"quito": 88,
+"pichincha": 95
 },
 "img": "img/birds/519.webp",
 "w": 544,
@@ -760,7 +806,8 @@
 "en": "Great Egret",
 "regions": {
 "quito": 83,
-"ecuador": 2086
+"ecuador": 2086,
+"pichincha": 116
 },
 "img": "img/birds/144455.webp",
 "w": 701,
@@ -808,7 +855,8 @@
 "es": "Fragata Tijereta",
 "en": "Magnificent Frigatebird",
 "regions": {
-"ecuador": 4162
+"ecuador": 4162,
+"pichincha": 1
 },
 "img": "img/birds/4631.webp",
 "w": 846,
@@ -824,7 +872,8 @@
 "es": "Tirano Pirirí",
 "en": "Tropical Kingbird",
 "regions": {
-"ecuador": 3127
+"ecuador": 3127,
+"pichincha": 577
 },
 "img": "img/birds/16787.webp",
 "w": 634,
@@ -920,7 +969,8 @@
 "es": "Pato gargantilla",
 "en": "White-cheeked Pintail",
 "regions": {
-"ecuador": 2168
+"ecuador": 2168,
+"pichincha": 55
 },
 "img": "img/birds/6951.webp",
 "w": 746,
@@ -1000,7 +1050,8 @@
 "es": "Colibrí Sietecolores",
 "en": "Velvet-purple Coronet",
 "regions": {
-"ecuador": 1493
+"ecuador": 1493,
+"pichincha": 1470
 },
 "img": "img/birds/6446.webp",
 "w": 453,
@@ -1048,7 +1099,8 @@
 "es": "Garza morena",
 "en": "Great Blue Heron",
 "regions": {
-"ecuador": 1382
+"ecuador": 1382,
+"pichincha": 5
 },
 "img": "img/birds/4956.webp",
 "w": 712,
@@ -1064,7 +1116,8 @@
 "es": "Garcilla bueyera occidental",
 "en": "Western Cattle-Egret",
 "regions": {
-"ecuador": 1359
+"ecuador": 1359,
+"pichincha": 147
 },
 "img": "img/birds/411086.webp",
 "w": 579,
@@ -1096,7 +1149,8 @@
 "es": "Zafiro Coroniazul",
 "en": "Crowned Woodnymph",
 "regions": {
-"ecuador": 1309
+"ecuador": 1309,
+"pichincha": 1216
 },
 "img": "img/birds/339923.webp",
 "w": 795,
@@ -1128,7 +1182,8 @@
 "es": "Brillante Coroniverde",
 "en": "Green-crowned Brilliant",
 "regions": {
-"ecuador": 1278
+"ecuador": 1278,
+"pichincha": 1149
 },
 "img": "img/birds/5914.webp",
 "w": 699,
@@ -1160,7 +1215,8 @@
 "es": "Tángara palmera",
 "en": "Palm Tanager",
 "regions": {
-"ecuador": 1231
+"ecuador": 1231,
+"pichincha": 650
 },
 "img": "img/birds/10297.webp",
 "w": 556,
@@ -1192,7 +1248,8 @@
 "es": "Amazilia Andina",
 "en": "Andean Emerald",
 "regions": {
-"ecuador": 1210
+"ecuador": 1210,
+"pichincha": 1110
 },
 "img": "img/birds/1289648.webp",
 "w": 554,
@@ -1224,7 +1281,8 @@
 "es": "Colibrí Pardo",
 "en": "Brown Violetear",
 "regions": {
-"ecuador": 1161
+"ecuador": 1161,
+"pichincha": 843
 },
 "img": "img/birds/6076.webp",
 "w": 786,
@@ -1240,7 +1298,8 @@
 "es": "Tordo de matorral",
 "en": "Scrub Blackbird",
 "regions": {
-"ecuador": 1144
+"ecuador": 1144,
+"pichincha": 140
 },
 "img": "img/birds/509028.webp",
 "w": 572,
@@ -1256,7 +1315,8 @@
 "es": "Tangara Nuquidorada",
 "en": "Golden-naped Tanager",
 "regions": {
-"ecuador": 1139
+"ecuador": 1139,
+"pichincha": 1095
 },
 "img": "img/birds/979970.webp",
 "w": 813,
@@ -1272,7 +1332,8 @@
 "es": "Aguililla caminera",
 "en": "Roadside Hawk",
 "regions": {
-"ecuador": 1133
+"ecuador": 1133,
+"pichincha": 261
 },
 "img": "img/birds/201041.webp",
 "w": 697,
@@ -1281,6 +1342,1638 @@
 "license": "cc-by-sa",
 "attribution": "(c) Dario Sanches, some rights reserved (CC BY-SA)",
 "source": "https://www.inaturalist.org/photos/14667"
+},
+{
+"id": 10012,
+"sci": "Conirostrum cinereum",
+"es": "Picocono cinéreo",
+"en": "Cinereous Conebill",
+"regions": {
+"pichincha": 298
+},
+"img": "img/birds/10012.webp",
+"w": 545,
+"h": 576,
+"photoId": 44496385,
+"license": "cc-by-nc",
+"attribution": "(c) rick-uhlen, some rights reserved (CC BY-NC)",
+"source": "https://www.inaturalist.org/photos/44496385"
+},
+{
+"id": 10058,
+"sci": "Ramphocelus flammigerus",
+"es": "Sangretoro lomo de fuego",
+"en": "Flame-rumped Tanager",
+"regions": {
+"pichincha": 1914
+},
+"img": "img/birds/10058.webp",
+"w": 520,
+"h": 758,
+"photoId": 11429115,
+"license": "cc-by-sa",
+"attribution": "(c) julian londono, some rights reserved (CC BY-SA)",
+"source": "https://www.inaturalist.org/photos/11429115"
+},
+{
+"id": 10066,
+"sci": "Arremon aurantiirostris",
+"es": "Rascador pico naranja",
+"en": "Orange-billed Sparrow",
+"regions": {
+"pichincha": 239
+},
+"img": "img/birds/10066.webp",
+"w": 693,
+"h": 577,
+"photoId": 44649962,
+"license": "cc-by-nc",
+"attribution": "(c) Ryan Andrews, some rights reserved (CC BY-NC)",
+"source": "https://www.inaturalist.org/photos/44649962"
+},
+{
+"id": 10080,
+"sci": "Tachyphonus rufus",
+"es": "Frutero negro",
+"en": "White-lined Tanager",
+"regions": {
+"pichincha": 685
+},
+"img": "img/birds/10080.webp",
+"w": 700,
+"h": 483,
+"photoId": 177770202,
+"license": "cc-by-nc",
+"attribution": "(c) Ad Konings, some rights reserved (CC BY-NC)",
+"source": "https://www.inaturalist.org/photos/177770202"
+},
+{
+"id": 10184,
+"sci": "Anisognathus somptuosus",
+"es": "Tángara primavera",
+"en": "Blue-winged Mountain-Tanager",
+"regions": {
+"pichincha": 898
+},
+"img": "img/birds/10184.webp",
+"w": 655,
+"h": 425,
+"photoId": 240984578,
+"license": "cc-by",
+"attribution": "(c) Christoph Moning, some rights reserved (CC BY)",
+"source": "https://www.inaturalist.org/photos/240984578"
+},
+{
+"id": 10187,
+"sci": "Anisognathus notabilis",
+"es": "Tangara barbinegra",
+"en": "Black-chinned Mountain-Tanager",
+"regions": {
+"pichincha": 360
+},
+"img": "img/birds/10187.webp",
+"w": 775,
+"h": 445,
+"photoId": 188008946,
+"license": "cc0",
+"attribution": "(c) Ben Keen, no rights reserved (CC0)",
+"source": "https://www.inaturalist.org/photos/188008946"
+},
+{
+"id": 10188,
+"sci": "Anisognathus igniventris",
+"es": "Clarinero escarlata",
+"en": "Scarlet-bellied Mountain-Tanager",
+"regions": {
+"pichincha": 415
+},
+"img": "img/birds/10188.webp",
+"w": 466,
+"h": 694,
+"photoId": 119230449,
+"license": "cc-by-nc",
+"attribution": "(c) Nelson Apolo, some rights reserved (CC BY-NC)",
+"source": "https://www.inaturalist.org/photos/119230449"
+},
+{
+"id": 10199,
+"sci": "Coereba flaveola",
+"es": "Reinita mielera",
+"en": "Bananaquit",
+"regions": {
+"pichincha": 495
+},
+"img": "img/birds/10199.webp",
+"w": 713,
+"h": 529,
+"photoId": 58407889,
+"license": "cc-by-nc",
+"attribution": "(c) subhashc, some rights reserved (CC BY-NC)",
+"source": "https://www.inaturalist.org/photos/58407889"
+},
+{
+"id": 10208,
+"sci": "Chlorospingus semifuscus",
+"es": "Montero grisáceo",
+"en": "Dusky Chlorospingus",
+"regions": {
+"pichincha": 348
+},
+"img": "img/birds/10208.webp",
+"w": 665,
+"h": 383,
+"photoId": 101453383,
+"license": "cc-by-nc",
+"attribution": "(c) John Eppler, some rights reserved (CC BY-NC)",
+"source": "https://www.inaturalist.org/photos/101453383"
+},
+{
+"id": 10383,
+"sci": "Bangsia edwardsi",
+"es": "Tangará Cariazul",
+"en": "Moss-backed Tanager",
+"regions": {
+"pichincha": 395
+},
+"img": "img/birds/10383.webp",
+"w": 703,
+"h": 524,
+"photoId": 32990122,
+"license": "cc-by-nc",
+"attribution": "(c) Eric Carpenter, some rights reserved (CC BY-NC)",
+"source": "https://www.inaturalist.org/photos/32990122"
+},
+{
+"id": 10485,
+"sci": "Chlorophanes spiza",
+"es": "Mielero verde",
+"en": "Green Honeycreeper",
+"regions": {
+"pichincha": 335
+},
+"img": "img/birds/10485.webp",
+"w": 660,
+"h": 549,
+"photoId": 391404608,
+"license": "cc-by-nc",
+"attribution": "(c) Ad Konings, some rights reserved (CC BY-NC)",
+"source": "https://www.inaturalist.org/photos/391404608"
+},
+{
+"id": 10607,
+"sci": "Tersina viridis",
+"es": "Tersina",
+"en": "Swallow Tanager",
+"regions": {
+"pichincha": 363
+},
+"img": "img/birds/10607.webp",
+"w": 342,
+"h": 641,
+"photoId": 226698613,
+"license": "cc-by-nc",
+"attribution": "(c) Oswaldo Hernández, some rights reserved (CC BY-NC)",
+"source": "https://www.inaturalist.org/photos/226698613"
+},
+{
+"id": 10834,
+"sci": "Xiphocolaptes promeropirhynchus",
+"es": "Trepatroncos gigante",
+"en": "Strong-billed Woodcreeper",
+"regions": {
+"pichincha": 335
+},
+"img": "img/birds/10834.webp",
+"w": 668,
+"h": 449,
+"photoId": 27253865,
+"license": "cc-by-nc",
+"attribution": "(c) henryd2054, some rights reserved (CC BY-NC)",
+"source": "https://www.inaturalist.org/photos/27253865"
+},
+{
+"id": 10890,
+"sci": "Dendrocincla fuliginosa",
+"es": "Trepatroncos pardo",
+"en": "Plain-brown Woodcreeper",
+"regions": {
+"pichincha": 210
+},
+"img": "img/birds/10890.webp",
+"w": 281,
+"h": 816,
+"photoId": 2633520,
+"license": "cc-by-nc",
+"attribution": "(c) Carmelo López Abad, some rights reserved (CC BY-NC)",
+"source": "https://www.inaturalist.org/photos/2633520"
+},
+{
+"id": 11374,
+"sci": "Cinclodes excelsior",
+"es": "Chungüi piquigrueso",
+"en": "Stout-billed Cinclodes",
+"regions": {
+"pichincha": 258
+},
+"img": "img/birds/11374.webp",
+"w": 570,
+"h": 718,
+"photoId": 245054,
+"license": "cc-by-nc-sa",
+"attribution": "(c) Jerry Oldenettel, some rights reserved (CC BY-NC-SA)",
+"source": "https://www.inaturalist.org/photos/245054"
+},
+{
+"id": 11569,
+"sci": "Lepidocolaptes lacrymiger",
+"es": "Trepatroncos Montano",
+"en": "Montane Woodcreeper",
+"regions": {
+"pichincha": 371
+},
+"img": "img/birds/11569.webp",
+"w": 401,
+"h": 900,
+"photoId": 380244106,
+"license": "cc-by-nc",
+"attribution": "(c) Croftylock, some rights reserved (CC BY-NC)",
+"source": "https://www.inaturalist.org/photos/380244106"
+},
+{
+"id": 116885,
+"sci": "Eubucco bourcierii",
+"es": "Torito cabecirrojo",
+"en": "Red-headed Barbet",
+"regions": {
+"pichincha": 1036
+},
+"img": "img/birds/116885.webp",
+"w": 566,
+"h": 394,
+"photoId": 64722824,
+"license": "cc-by-nc",
+"attribution": "(c) David Monroy R, some rights reserved (CC BY-NC)",
+"source": "https://www.inaturalist.org/photos/64722824"
+},
+{
+"id": 116897,
+"sci": "Grallaria flavotincta",
+"es": "Tororoí pechiamarillo",
+"en": "Yellow-breasted Antpitta",
+"regions": {
+"pichincha": 304
+},
+"img": "img/birds/116897.webp",
+"w": 719,
+"h": 813,
+"photoId": 346159359,
+"license": "cc-by-nc",
+"attribution": "(c) Don Marsille, some rights reserved (CC BY-NC)",
+"source": "https://www.inaturalist.org/photos/346159359"
+},
+{
+"id": 116905,
+"sci": "Grallaria ruficapilla",
+"es": "Comprapán",
+"en": "Chestnut-crowned Antpitta",
+"regions": {
+"pichincha": 251
+},
+"img": "img/birds/116905.webp",
+"w": 280,
+"h": 392,
+"photoId": 120714358,
+"license": "cc-by",
+"attribution": "(c) Morten Ross, some rights reserved (CC BY)",
+"source": "https://www.inaturalist.org/photos/120714358"
+},
+{
+"id": 116911,
+"sci": "Grallaricula flavirostris",
+"es": "Ponchito ocráceo",
+"en": "Ochre-breasted Antpitta",
+"regions": {
+"pichincha": 213
+},
+"img": "img/birds/116911.webp",
+"w": 604,
+"h": 573,
+"photoId": 1430254,
+"license": "cc-by-nc",
+"attribution": "(c) Carmelo López Abad, some rights reserved (CC BY-NC)",
+"source": "https://www.inaturalist.org/photos/1430254"
+},
+{
+"id": 117180,
+"sci": "Semnornis ramphastinus",
+"es": "Yumbo",
+"en": "Toucan Barbet",
+"regions": {
+"pichincha": 749
+},
+"img": "img/birds/117180.webp",
+"w": 307,
+"h": 442,
+"photoId": 18472175,
+"license": "cc-by-nc-sa",
+"attribution": "(c) Nick Athanas, some rights reserved (CC BY-NC-SA)",
+"source": "https://www.inaturalist.org/photos/18472175"
+},
+{
+"id": 117201,
+"sci": "Grallaria gigantea",
+"es": "Tororoí gigante",
+"en": "Giant Antpitta",
+"regions": {
+"pichincha": 267
+},
+"img": "img/birds/117201.webp",
+"w": 571,
+"h": 552,
+"photoId": 251725951,
+"license": "cc-by-nc",
+"attribution": "(c) Maryse, some rights reserved (CC BY-NC)",
+"source": "https://www.inaturalist.org/photos/251725951"
+},
+{
+"id": 11724,
+"sci": "Anabacerthia variegaticeps",
+"es": "Musguero Trepador",
+"en": "Scaly-throated Foliage-gleaner",
+"regions": {
+"pichincha": 270
+},
+"img": "img/birds/11724.webp",
+"w": 358,
+"h": 314,
+"photoId": 43706559,
+"license": "cc-by-nc",
+"attribution": "(c) Stephen John Davies, some rights reserved (CC BY-NC)",
+"source": "https://www.inaturalist.org/photos/43706559"
+},
+{
+"id": 12762,
+"sci": "Turdus maculirostris",
+"es": "Tordo de Ecuador",
+"en": "Ecuadorian Thrush",
+"regions": {
+"pichincha": 532
+},
+"img": "img/birds/12762.webp",
+"w": 870,
+"h": 478,
+"photoId": 199495444,
+"license": "cc-by-nc",
+"attribution": "(c) Gordon Karre, some rights reserved (CC BY-NC)",
+"source": "https://www.inaturalist.org/photos/199495444"
+},
+{
+"id": 1276420,
+"sci": "Grallaria saturata",
+"es": "Tororoí ecuatorial",
+"en": "Equatorial Antpitta",
+"regions": {
+"pichincha": 211
+},
+"img": "img/birds/1276420.webp",
+"w": 488,
+"h": 474,
+"photoId": 157505222,
+"license": "cc-by-nc",
+"attribution": "(c) Jana Václavíková, some rights reserved (CC BY-NC)",
+"source": "https://www.inaturalist.org/photos/157505222"
+},
+{
+"id": 12878,
+"sci": "Catharus ustulatus",
+"es": "Zorzal de Anteojos",
+"en": "Swainson's Thrush",
+"regions": {
+"pichincha": 222
+},
+"img": "img/birds/12878.webp",
+"w": 582,
+"h": 426,
+"photoId": 194570525,
+"license": "cc-by-nc",
+"attribution": "(c) Jing-Yi Lu, some rights reserved (CC BY-NC)",
+"source": "https://www.inaturalist.org/photos/194570525"
+},
+{
+"id": 1289368,
+"sci": "Chlorophonia cyanocephala",
+"es": "Eufonia cabeciazul",
+"en": "Golden-rumped Euphonia",
+"regions": {
+"pichincha": 311
+},
+"img": "img/birds/1289368.webp",
+"w": 651,
+"h": 308,
+"photoId": 142185743,
+"license": "cc-by",
+"attribution": "(c) Esteban Poveda, some rights reserved (CC BY)",
+"source": "https://www.inaturalist.org/photos/142185743"
+},
+{
+"id": 1432786,
+"sci": "Daptrius carunculatus",
+"es": "Caracara carunculado",
+"en": "Carunculated Caracara",
+"regions": {
+"pichincha": 903
+},
+"img": "img/birds/1432786.webp",
+"w": 314,
+"h": 710,
+"photoId": 673909670,
+"license": "cc-by-nc",
+"attribution": "(c) Xavier Carbay, some rights reserved (CC BY-NC)",
+"source": "https://www.inaturalist.org/photos/673909670"
+},
+{
+"id": 144503,
+"sci": "Chroicocephalus serranus",
+"es": "Gaviota andina",
+"en": "Andean Gull",
+"regions": {
+"pichincha": 387
+},
+"img": "img/birds/144503.webp",
+"w": 668,
+"h": 482,
+"photoId": 389594627,
+"license": "cc-by-nc",
+"attribution": "(c) Ad Konings, some rights reserved (CC BY-NC)",
+"source": "https://www.inaturalist.org/photos/389594627"
+},
+{
+"id": 145237,
+"sci": "Setophaga fusca",
+"es": "Chipe garganta naranja",
+"en": "Blackburnian Warbler",
+"regions": {
+"pichincha": 200
+},
+"img": "img/birds/145237.webp",
+"w": 600,
+"h": 439,
+"photoId": 135287597,
+"license": "cc-by",
+"attribution": "(c) Matt Felperin, some rights reserved (CC BY)",
+"source": "https://www.inaturalist.org/photos/135287597"
+},
+{
+"id": 145316,
+"sci": "Spinus magellanicus",
+"es": "Cabecitanegra",
+"en": "Hooded Siskin",
+"regions": {
+"pichincha": 477
+},
+"img": "img/birds/145316.webp",
+"w": 486,
+"h": 324,
+"photoId": 404833089,
+"license": "cc-by-sa",
+"attribution": "(c) Guilherme Cameis Freda, some rights reserved (CC BY-SA)",
+"source": "https://www.inaturalist.org/photos/404833089"
+},
+{
+"id": 1507412,
+"sci": "Furnarius cinnamomeus",
+"es": "Chilala",
+"en": "Pacific Hornero",
+"regions": {
+"pichincha": 292
+},
+"img": "img/birds/1507412.webp",
+"w": 571,
+"h": 816,
+"photoId": 108761344,
+"license": "cc-by-nc",
+"attribution": "(c) Nelson Apolo, some rights reserved (CC BY-NC)",
+"source": "https://www.inaturalist.org/photos/108761344"
+},
+{
+"id": 15990,
+"sci": "Myiarchus tuberculifer",
+"es": "Papamoscas triste",
+"en": "Dusky-capped Flycatcher",
+"regions": {
+"pichincha": 197
+},
+"img": "img/birds/15990.webp",
+"w": 592,
+"h": 880,
+"photoId": 53514635,
+"license": "cc-by-nc",
+"attribution": "(c) Rogério Gribel, some rights reserved (CC BY-NC)",
+"source": "https://www.inaturalist.org/photos/53514635"
+},
+{
+"id": 16090,
+"sci": "Contopus fumigatus",
+"es": "Burlisto copetón",
+"en": "Smoke-colored Pewee",
+"regions": {
+"pichincha": 200
+},
+"img": "img/birds/16090.webp",
+"w": 260,
+"h": 340,
+"photoId": 162662034,
+"license": "cc-by",
+"attribution": "(c) Christoph Moning, some rights reserved (CC BY)",
+"source": "https://www.inaturalist.org/photos/162662034"
+},
+{
+"id": 16346,
+"sci": "Pyrrhomyias cinnamomeus",
+"es": "Atrapamoscas canela",
+"en": "Cinnamon Flycatcher",
+"regions": {
+"pichincha": 194
+},
+"img": "img/birds/16346.webp",
+"w": 543,
+"h": 555,
+"photoId": 380248657,
+"license": "cc-by-nc",
+"attribution": "(c) Croftylock, some rights reserved (CC BY-NC)",
+"source": "https://www.inaturalist.org/photos/380248657"
+},
+{
+"id": 16833,
+"sci": "Myiozetetes cayanensis",
+"es": "Bienteveo alicastaño",
+"en": "Rusty-margined Flycatcher",
+"regions": {
+"pichincha": 189
+},
+"img": "img/birds/16833.webp",
+"w": 420,
+"h": 616,
+"photoId": 471280746,
+"license": "cc-by-nc",
+"attribution": "(c) Alan Wells, some rights reserved (CC BY-NC)",
+"source": "https://www.inaturalist.org/photos/471280746"
+},
+{
+"id": 17013,
+"sci": "Sayornis nigricans",
+"es": "Papamoscas negro",
+"en": "Black Phoebe",
+"regions": {
+"pichincha": 499
+},
+"img": "img/birds/17013.webp",
+"w": 663,
+"h": 687,
+"photoId": 308317582,
+"license": "cc-by",
+"attribution": "(c) Channel City Camera Club, some rights reserved (CC BY)",
+"source": "https://www.inaturalist.org/photos/308317582"
+},
+{
+"id": 1720994,
+"sci": "Patagona peruviana",
+"es": "Colibrí Gigante Norteño",
+"en": "Northern Giant-Hummingbird",
+"regions": {
+"pichincha": 306
+},
+"img": "img/birds/1720994.webp",
+"w": 374,
+"h": 461,
+"photoId": 751323765,
+"license": "cc-by-nc",
+"attribution": "(c) Sean Cozart, some rights reserved (CC BY-NC)",
+"source": "https://www.inaturalist.org/photos/751323765"
+},
+{
+"id": 17225,
+"sci": "Myiotriccus ornatus",
+"es": "Atrapamoscas ornado",
+"en": "Ornate Flycatcher",
+"regions": {
+"pichincha": 568
+},
+"img": "img/birds/17225.webp",
+"w": 179,
+"h": 243,
+"photoId": 120799987,
+"license": "cc-by",
+"attribution": "(c) Morten Ross, some rights reserved (CC BY)",
+"source": "https://www.inaturalist.org/photos/120799987"
+},
+{
+"id": 17278,
+"sci": "Fluvicola nengeta",
+"es": "Viudita enmascarada",
+"en": "Masked Water-Tyrant",
+"regions": {
+"pichincha": 304
+},
+"img": "img/birds/17278.webp",
+"w": 900,
+"h": 690,
+"photoId": 76878791,
+"license": "cc-by",
+"attribution": "(c) Peter Chen 2.0, some rights reserved (CC BY)",
+"source": "https://www.inaturalist.org/photos/76878791"
+},
+{
+"id": 1758,
+"sci": "Piaya cayana",
+"es": "Cuclillo Canelo Común",
+"en": "Common Squirrel-Cuckoo",
+"regions": {
+"pichincha": 281
+},
+"img": "img/birds/1758.webp",
+"w": 362,
+"h": 715,
+"photoId": 59994525,
+"license": "cc-by-nc",
+"attribution": "(c) Roberto González, some rights reserved (CC BY-NC)",
+"source": "https://www.inaturalist.org/photos/59994525"
+},
+{
+"id": 18181,
+"sci": "Melanerpes pucherani",
+"es": "Carpintero cara negra",
+"en": "Black-cheeked Woodpecker",
+"regions": {
+"pichincha": 373
+},
+"img": "img/birds/18181.webp",
+"w": 238,
+"h": 541,
+"photoId": 1961808,
+"license": "cc-by-nc",
+"attribution": "(c) Paul Cools, some rights reserved (CC BY-NC)",
+"source": "https://www.inaturalist.org/photos/1961808"
+},
+{
+"id": 18278,
+"sci": "Campephilus gayaquilensis",
+"es": "Picamaderos de Guayaquil",
+"en": "Guayaquil Woodpecker",
+"regions": {
+"pichincha": 240
+},
+"img": "img/birds/18278.webp",
+"w": 358,
+"h": 630,
+"photoId": 28264335,
+"license": "cc-by-nc",
+"attribution": "(c) Dave Wendelken, some rights reserved (CC BY-NC)",
+"source": "https://www.inaturalist.org/photos/28264335"
+},
+{
+"id": 18809,
+"sci": "Ramphastos brevis",
+"es": "Tucán del Chocó",
+"en": "Chocó Toucan",
+"regions": {
+"pichincha": 568
+},
+"img": "img/birds/18809.webp",
+"w": 638,
+"h": 724,
+"photoId": 1401016,
+"license": "cc-by-nc",
+"attribution": "(c) Carmelo López Abad, some rights reserved (CC BY-NC)",
+"source": "https://www.inaturalist.org/photos/1401016"
+},
+{
+"id": 18829,
+"sci": "Aulacorhynchus haematopygus",
+"es": "Tucanete culirrojo",
+"en": "Crimson-rumped Toucanet",
+"regions": {
+"pichincha": 971
+},
+"img": "img/birds/18829.webp",
+"w": 714,
+"h": 431,
+"photoId": 69611533,
+"license": "cc-by-nc",
+"attribution": "(c) Sebastián Pardo, some rights reserved (CC BY-NC)",
+"source": "https://www.inaturalist.org/photos/69611533"
+},
+{
+"id": 19095,
+"sci": "Pionus sordidus",
+"es": "Loro sórdido",
+"en": "Red-billed Parrot",
+"regions": {
+"pichincha": 207
+},
+"img": "img/birds/19095.webp",
+"w": 630,
+"h": 625,
+"photoId": 54296584,
+"license": "cc-by-nc",
+"attribution": "(c) Felipe Campos, some rights reserved (CC BY-NC)",
+"source": "https://www.inaturalist.org/photos/54296584"
+},
+{
+"id": 19099,
+"sci": "Pionus chalcopterus",
+"es": "Loro negro",
+"en": "Bronze-winged Parrot",
+"regions": {
+"pichincha": 412
+},
+"img": "img/birds/19099.webp",
+"w": 615,
+"h": 900,
+"photoId": 158982399,
+"license": "cc-by",
+"attribution": "(c) Randy, some rights reserved (CC BY)",
+"source": "https://www.inaturalist.org/photos/158982399"
+},
+{
+"id": 19667,
+"sci": "Nyctibius griseus",
+"es": "Bienparado norteño",
+"en": "Common Potoo",
+"regions": {
+"pichincha": 336
+},
+"img": "img/birds/19667.webp",
+"w": 396,
+"h": 878,
+"photoId": 508102028,
+"license": "cc-by-nc",
+"attribution": "(c) Gabriel Delasala, some rights reserved (CC BY-NC)",
+"source": "https://www.inaturalist.org/photos/508102028"
+},
+{
+"id": 2062,
+"sci": "Penelope purpurascens",
+"es": "Pava cojolita",
+"en": "Crested Guan",
+"regions": {
+"pichincha": 306
+},
+"img": "img/birds/2062.webp",
+"w": 900,
+"h": 678,
+"photoId": 321144478,
+"license": "cc-by-nc",
+"attribution": "(c) Douglas J. Long, some rights reserved (CC BY-NC)",
+"source": "https://www.inaturalist.org/photos/321144478"
+},
+{
+"id": 2071,
+"sci": "Penelope montagnii",
+"es": "Pava Andina",
+"en": "Andean Guan",
+"regions": {
+"pichincha": 304
+},
+"img": "img/birds/2071.webp",
+"w": 339,
+"h": 596,
+"photoId": 248847106,
+"license": "cc0",
+"attribution": "(c) Dario Taraborelli, no rights reserved (CC0)",
+"source": "https://www.inaturalist.org/photos/248847106"
+},
+{
+"id": 20853,
+"sci": "Pharomachrus auriceps",
+"es": "Quetzal de cabeza dorada",
+"en": "Golden-headed Quetzal",
+"regions": {
+"pichincha": 534
+},
+"img": "img/birds/20853.webp",
+"w": 626,
+"h": 603,
+"photoId": 53062711,
+"license": "cc-by-nc",
+"attribution": "(c) Alto de San Miguel, some rights reserved (CC BY-NC)",
+"source": "https://www.inaturalist.org/photos/53062711"
+},
+{
+"id": 2154,
+"sci": "Electron platyrhynchum",
+"es": "Momoto picoancho",
+"en": "Broad-billed Motmot",
+"regions": {
+"pichincha": 223
+},
+"img": "img/birds/2154.webp",
+"w": 566,
+"h": 643,
+"photoId": 269042202,
+"license": "cc-by-nc",
+"attribution": "(c) Ad Konings, some rights reserved (CC BY-NC)",
+"source": "https://www.inaturalist.org/photos/269042202"
+},
+{
+"id": 2163,
+"sci": "Baryphthengus martii",
+"es": "Barranquero pechicastaño",
+"en": "Rufous Motmot",
+"regions": {
+"pichincha": 638
+},
+"img": "img/birds/2163.webp",
+"w": 850,
+"h": 594,
+"photoId": 12734741,
+"license": "cc-by-nc",
+"attribution": "(c) Steven Easley, some rights reserved (CC BY-NC)",
+"source": "https://www.inaturalist.org/photos/12734741"
+},
+{
+"id": 3280,
+"sci": "Leptotila verreauxi",
+"es": "Paloma arroyera",
+"en": "White-tipped Dove",
+"regions": {
+"pichincha": 203
+},
+"img": "img/birds/3280.webp",
+"w": 524,
+"h": 486,
+"photoId": 268175748,
+"license": "cc-by",
+"attribution": "(c) Christoph Moning, some rights reserved (CC BY)",
+"source": "https://www.inaturalist.org/photos/268175748"
+},
+{
+"id": 339907,
+"sci": "Ramphastos ambiguus",
+"es": "Tucán de pico negro",
+"en": "Yellow-throated Toucan",
+"regions": {
+"pichincha": 451
+},
+"img": "img/birds/339907.webp",
+"w": 548,
+"h": 324,
+"photoId": 2964190,
+"license": "cc-by-nc",
+"attribution": "(c) Greg Lasley, some rights reserved (CC BY-NC)",
+"source": "https://www.inaturalist.org/photos/2964190"
+},
+{
+"id": 4873,
+"sci": "Vanellus resplendens",
+"es": "Ligle andino",
+"en": "Andean Lapwing",
+"regions": {
+"pichincha": 268
+},
+"img": "img/birds/4873.webp",
+"w": 709,
+"h": 616,
+"photoId": 177277152,
+"license": "cc-by",
+"attribution": "(c) Esteban Poveda, some rights reserved (CC BY)",
+"source": "https://www.inaturalist.org/photos/177277152"
+},
+{
+"id": 5301,
+"sci": "Elanoides forficatus",
+"es": "Milano tijereta",
+"en": "Swallow-tailed Kite",
+"regions": {
+"pichincha": 255
+},
+"img": "img/birds/5301.webp",
+"w": 812,
+"h": 379,
+"photoId": 21518168,
+"license": "cc-by-nc",
+"attribution": "(c) Greg Lasley, some rights reserved (CC BY-NC)",
+"source": "https://www.inaturalist.org/photos/21518168"
+},
+{
+"id": 5329,
+"sci": "Chondrohierax uncinatus",
+"es": "Gavilán Pico de Gancho",
+"en": "Hook-billed Kite",
+"regions": {
+"pichincha": 239
+},
+"img": "img/birds/5329.webp",
+"w": 229,
+"h": 544,
+"photoId": 104819639,
+"license": "cc-by",
+"attribution": "(c) Christoph Moning, some rights reserved (CC BY)",
+"source": "https://www.inaturalist.org/photos/104819639"
+},
+{
+"id": 5422,
+"sci": "Geranoaetus melanoleucus",
+"es": "Águila pechinegra",
+"en": "Black-chested Buzzard-Eagle",
+"regions": {
+"pichincha": 225
+},
+"img": "img/birds/5422.webp",
+"w": 394,
+"h": 457,
+"photoId": 1583597,
+"license": "cc-by-nc-sa",
+"attribution": "(c) Leandro Alvarez, some rights reserved (CC BY-NC-SA)",
+"source": "https://www.inaturalist.org/photos/1583597"
+},
+{
+"id": 54980,
+"sci": "Sporophila corvina",
+"es": "Semillero variable",
+"en": "Variable Seedeater",
+"regions": {
+"pichincha": 268
+},
+"img": "img/birds/54980.webp",
+"w": 573,
+"h": 435,
+"photoId": 31203275,
+"license": "cc-by-nc",
+"attribution": "(c) Wendy Feltham, some rights reserved (CC BY-NC)",
+"source": "https://www.inaturalist.org/photos/31203275"
+},
+{
+"id": 554113,
+"sci": "Hafferia zeledoni",
+"es": "Hormiguero de Zeledón",
+"en": "Zeledon's Antbird",
+"regions": {
+"pichincha": 252
+},
+"img": "img/birds/554113.webp",
+"w": 890,
+"h": 605,
+"photoId": 30763695,
+"license": "cc-by-nc",
+"attribution": "(c) dushenkov, some rights reserved (CC BY-NC)",
+"source": "https://www.inaturalist.org/photos/30763695"
+},
+{
+"id": 559783,
+"sci": "Atlapetes crassus",
+"es": null,
+"en": "Chocó Brushfinch",
+"regions": {
+"pichincha": 248
+},
+"img": "img/birds/559783.webp",
+"w": 525,
+"h": 725,
+"photoId": 112402788,
+"license": "cc-by-nc",
+"attribution": "(c) David Monroy R, some rights reserved (CC BY-NC)",
+"source": "https://www.inaturalist.org/photos/112402788"
+},
+{
+"id": 5633,
+"sci": "Phaethornis yaruqui",
+"es": "Ermitaño de Yaruqui",
+"en": "White-whiskered Hermit",
+"regions": {
+"pichincha": 542
+},
+"img": "img/birds/5633.webp",
+"w": 900,
+"h": 484,
+"photoId": 124227268,
+"license": "cc-by",
+"attribution": "(c) Morten Ross, some rights reserved (CC BY)",
+"source": "https://www.inaturalist.org/photos/124227268"
+},
+{
+"id": 5676,
+"sci": "Amazilia tzacatl",
+"es": "Colibrí Cola Canela",
+"en": "Rufous-tailed Hummingbird",
+"regions": {
+"pichincha": 1354
+},
+"img": "img/birds/5676.webp",
+"w": 427,
+"h": 494,
+"photoId": 626343845,
+"license": "cc-by-nc",
+"attribution": "(c) Manuel Raab, some rights reserved (CC BY-NC)",
+"source": "https://www.inaturalist.org/photos/626343845"
+},
+{
+"id": 5853,
+"sci": "Oreotrochilus chimborazo",
+"es": "Colibrí del Chimborazo",
+"en": "Ecuadorian Hillstar",
+"regions": {
+"pichincha": 238
+},
+"img": "img/birds/5853.webp",
+"w": 368,
+"h": 496,
+"photoId": 44148669,
+"license": "cc-by-nc",
+"attribution": "(c) osoandino, some rights reserved (CC BY-NC)",
+"source": "https://www.inaturalist.org/photos/44148669"
+},
+{
+"id": 5858,
+"sci": "Ocreatus underwoodii",
+"es": "Colibrí de Raquetas",
+"en": "White-booted Racket-tail",
+"regions": {
+"pichincha": 1579
+},
+"img": "img/birds/5858.webp",
+"w": 786,
+"h": 477,
+"photoId": 280497563,
+"license": "cc-by-nc",
+"attribution": "(c) OutdoorHikerGirl, some rights reserved (CC BY-NC)",
+"source": "https://www.inaturalist.org/photos/280497563"
+},
+{
+"id": 5919,
+"sci": "Heliodoxa imperatrix",
+"es": "Brillante Emperador",
+"en": "Empress Brilliant",
+"regions": {
+"pichincha": 546
+},
+"img": "img/birds/5919.webp",
+"w": 803,
+"h": 651,
+"photoId": 120795010,
+"license": "cc-by",
+"attribution": "(c) Morten Ross, some rights reserved (CC BY)",
+"source": "https://www.inaturalist.org/photos/120795010"
+},
+{
+"id": 5921,
+"sci": "Heliodoxa rubinoides",
+"es": "Brillante Pechigamuza",
+"en": "Fawn-breasted Brilliant",
+"regions": {
+"pichincha": 1294
+},
+"img": "img/birds/5921.webp",
+"w": 394,
+"h": 509,
+"photoId": 104814324,
+"license": "cc-by",
+"attribution": "(c) Christoph Moning, some rights reserved (CC BY)",
+"source": "https://www.inaturalist.org/photos/104814324"
+},
+{
+"id": 6023,
+"sci": "Lesbia victoriae",
+"es": "Colibrí Colilargo Mayor",
+"en": "Black-tailed Trainbearer",
+"regions": {
+"pichincha": 674
+},
+"img": "img/birds/6023.webp",
+"w": 712,
+"h": 273,
+"photoId": 382151106,
+"license": "cc-by-nc",
+"attribution": "(c) Don Marsille, some rights reserved (CC BY-NC)",
+"source": "https://www.inaturalist.org/photos/382151106"
+},
+{
+"id": 6166,
+"sci": "Adelomyia melanogenys",
+"es": "Colibrí Jaspeado",
+"en": "Speckled Hummingbird",
+"regions": {
+"pichincha": 497
+},
+"img": "img/birds/6166.webp",
+"w": 605,
+"h": 366,
+"photoId": 455020491,
+"license": "cc-by-nc",
+"attribution": "(c) David F. Fraser, some rights reserved (CC BY-NC)",
+"source": "https://www.inaturalist.org/photos/455020491"
+},
+{
+"id": 6189,
+"sci": "Heliangelus strophianus",
+"es": "Colibrí Pectoral",
+"en": "Gorgeted Sunangel",
+"regions": {
+"pichincha": 334
+},
+"img": "img/birds/6189.webp",
+"w": 549,
+"h": 333,
+"photoId": 62451722,
+"license": "cc-by-nc",
+"attribution": "(c) Andy Pearce 🕊, some rights reserved (CC BY-NC)",
+"source": "https://www.inaturalist.org/photos/62451722"
+},
+{
+"id": 6236,
+"sci": "Coeligena wilsoni",
+"es": "Inca Pardo",
+"en": "Brown Inca",
+"regions": {
+"pichincha": 500
+},
+"img": "img/birds/6236.webp",
+"w": 767,
+"h": 593,
+"photoId": 358645170,
+"license": "cc-by",
+"attribution": "(c) Bill Levine, some rights reserved (CC BY)",
+"source": "https://www.inaturalist.org/photos/358645170"
+},
+{
+"id": 6237,
+"sci": "Coeligena lutetiae",
+"es": "Inca Alihabano",
+"en": "Buff-winged Starfrontlet",
+"regions": {
+"pichincha": 687
+},
+"img": "img/birds/6237.webp",
+"w": 523,
+"h": 645,
+"photoId": 108549464,
+"license": "cc-by",
+"attribution": "(c) Esteban Poveda, some rights reserved (CC BY)",
+"source": "https://www.inaturalist.org/photos/108549464"
+},
+{
+"id": 6396,
+"sci": "Discosura conversii",
+"es": "Rabudito Verde",
+"en": "Green Thorntail",
+"regions": {
+"pichincha": 897
+},
+"img": "img/birds/6396.webp",
+"w": 704,
+"h": 883,
+"photoId": 43713802,
+"license": "cc-by-nc",
+"attribution": "(c) Stephen John Davies, some rights reserved (CC BY-NC)",
+"source": "https://www.inaturalist.org/photos/43713802"
+},
+{
+"id": 6417,
+"sci": "Florisuga mellivora",
+"es": "Colibrí Capucha Azul",
+"en": "White-necked Jacobin",
+"regions": {
+"pichincha": 1862
+},
+"img": "img/birds/6417.webp",
+"w": 428,
+"h": 523,
+"photoId": 567520,
+"license": "cc-by",
+"attribution": "(c) The Lilac Breasted Roller, some rights reserved (CC BY)",
+"source": "https://www.inaturalist.org/photos/567520"
+},
+{
+"id": 6472,
+"sci": "Urosticte benjamini",
+"es": "Colibrí Puntablanca Occidental",
+"en": "Purple-bibbed Whitetip",
+"regions": {
+"pichincha": 1151
+},
+"img": "img/birds/6472.webp",
+"w": 792,
+"h": 842,
+"photoId": 222132,
+"license": "cc-by-nc-sa",
+"attribution": "(c) Jerry Oldenettel, some rights reserved (CC BY-NC-SA)",
+"source": "https://www.inaturalist.org/photos/222132"
+},
+{
+"id": 6988,
+"sci": "Anas georgica",
+"es": "Pato maicero",
+"en": "Yellow-billed Pintail",
+"regions": {
+"pichincha": 238
+},
+"img": "img/birds/6988.webp",
+"w": 672,
+"h": 470,
+"photoId": 171584475,
+"license": "cc-by-nc",
+"attribution": "(c) Bryan Caro San Martin, some rights reserved (CC BY-NC)",
+"source": "https://www.inaturalist.org/photos/171584475"
+},
+{
+"id": 72501,
+"sci": "Anas andium",
+"es": "Cerceta andina",
+"en": "Andean Teal",
+"regions": {
+"pichincha": 220
+},
+"img": "img/birds/72501.webp",
+"w": 607,
+"h": 515,
+"photoId": 251860943,
+"license": "cc-by-nc",
+"attribution": "(c) Maryse, some rights reserved (CC BY-NC)",
+"source": "https://www.inaturalist.org/photos/251860943"
+},
+{
+"id": 72755,
+"sci": "Colaptes rubiginosus",
+"es": "Carpintero Olivo",
+"en": "Golden-olive Woodpecker",
+"regions": {
+"pichincha": 462
+},
+"img": "img/birds/72755.webp",
+"w": 674,
+"h": 578,
+"photoId": 230630176,
+"license": "cc-by",
+"attribution": "(c) Christoph Moning, some rights reserved (CC BY)",
+"source": "https://www.inaturalist.org/photos/230630176"
+},
+{
+"id": 72957,
+"sci": "Iridophanes pulcherrimus",
+"es": "Mielerito collarejo",
+"en": "Golden-collared Honeycreeper",
+"regions": {
+"pichincha": 248
+},
+"img": "img/birds/72957.webp",
+"w": 396,
+"h": 394,
+"photoId": 26839488,
+"license": "cc-by-nc",
+"attribution": "(c) henryd2054, some rights reserved (CC BY-NC)",
+"source": "https://www.inaturalist.org/photos/26839488"
+},
+{
+"id": 73324,
+"sci": "Pyrilia pulchra",
+"es": "Cotorra carirrosada",
+"en": "Rose-faced Parrot",
+"regions": {
+"pichincha": 323
+},
+"img": "img/birds/73324.webp",
+"w": 531,
+"h": 465,
+"photoId": 258468968,
+"license": "cc0",
+"attribution": "(c) Chrissy McClarren and Andy Reago, no rights reserved (CC0)",
+"source": "https://www.inaturalist.org/photos/258468968"
+},
+{
+"id": 7646,
+"sci": "Cinclus leucocephalus",
+"es": "Mirlo acuático coroniblanco",
+"en": "White-capped Dipper",
+"regions": {
+"pichincha": 277
+},
+"img": "img/birds/7646.webp",
+"w": 337,
+"h": 493,
+"photoId": 342819780,
+"license": "cc-by",
+"attribution": "(c) Frank Dietze, some rights reserved (CC BY)",
+"source": "https://www.inaturalist.org/photos/342819780"
+},
+{
+"id": 8171,
+"sci": "Cyanolyca turcosa",
+"es": "Urraca turquesa",
+"en": "Turquoise Jay",
+"regions": {
+"pichincha": 232
+},
+"img": "img/birds/8171.webp",
+"w": 398,
+"h": 462,
+"photoId": 62514673,
+"license": "cc-by-nc",
+"attribution": "(c) Jen Cross, some rights reserved (CC BY-NC)",
+"source": "https://www.inaturalist.org/photos/62514673"
+},
+{
+"id": 8757,
+"sci": "Pipreola jucunda",
+"es": "Frutero Pechinaranja",
+"en": "Orange-breasted Fruiteater",
+"regions": {
+"pichincha": 261
+},
+"img": "img/birds/8757.webp",
+"w": 469,
+"h": 555,
+"photoId": 151810199,
+"license": "cc-by-nc",
+"attribution": "(c) Nick Moore, some rights reserved (CC BY-NC)",
+"source": "https://www.inaturalist.org/photos/151810199"
+},
+{
+"id": 8808,
+"sci": "Cephalopterus penduliger",
+"es": "Paragüero Corbatudo",
+"en": "Long-wattled Umbrellabird",
+"regions": {
+"pichincha": 188
+},
+"img": "img/birds/8808.webp",
+"w": 414,
+"h": 237,
+"photoId": 104818772,
+"license": "cc-by",
+"attribution": "(c) Christoph Moning, some rights reserved (CC BY)",
+"source": "https://www.inaturalist.org/photos/104818772"
+},
+{
+"id": 8818,
+"sci": "Ampelion rubrocristatus",
+"es": "Cotinga crestada",
+"en": "Red-crested Cotinga",
+"regions": {
+"pichincha": 222
+},
+"img": "img/birds/8818.webp",
+"w": 262,
+"h": 298,
+"photoId": 186664170,
+"license": "cc-by",
+"attribution": "(c) David F. Belmonte, some rights reserved (CC BY)",
+"source": "https://www.inaturalist.org/photos/186664170"
+},
+{
+"id": 8877,
+"sci": "Rupicola peruvianus",
+"es": "Gallito de roca andino",
+"en": "Andean Cock-of-the-rock",
+"regions": {
+"pichincha": 719
+},
+"img": "img/birds/8877.webp",
+"w": 288,
+"h": 512,
+"photoId": 49646332,
+"license": "cc-by-nc",
+"attribution": "(c) subhashc, some rights reserved (CC BY-NC)",
+"source": "https://www.inaturalist.org/photos/49646332"
+},
+{
+"id": 9306,
+"sci": "Euphonia xanthogaster",
+"es": "Fruterito azulejo",
+"en": "Orange-bellied Euphonia",
+"regions": {
+"pichincha": 979
+},
+"img": "img/birds/9306.webp",
+"w": 637,
+"h": 396,
+"photoId": 118645072,
+"license": "cc-by-nc",
+"attribution": "(c) Santi MD, some rights reserved (CC BY-NC)",
+"source": "https://www.inaturalist.org/photos/118645072"
+},
+{
+"id": 9308,
+"sci": "Euphonia laniirostris",
+"es": "Eufonia piquigruesa",
+"en": "Thick-billed Euphonia",
+"regions": {
+"pichincha": 666
+},
+"img": "img/birds/9308.webp",
+"w": 746,
+"h": 499,
+"photoId": 365047653,
+"license": "cc-by",
+"attribution": "(c) Jan Ebr &amp; Ivana Ebrová, some rights reserved (CC BY)",
+"source": "https://www.inaturalist.org/photos/365047653"
+},
+{
+"id": 9457,
+"sci": "Myioborus miniatus",
+"es": "Pavito Alas Negras",
+"en": "Slate-throated Whitestart",
+"regions": {
+"pichincha": 487
+},
+"img": "img/birds/9457.webp",
+"w": 461,
+"h": 391,
+"photoId": 414681594,
+"license": "cc-by-nc",
+"attribution": "(c) Paul Donahue, some rights reserved (CC BY-NC)",
+"source": "https://www.inaturalist.org/photos/414681594"
+},
+{
+"id": 9541,
+"sci": "Chlorochrysa phoenicotis",
+"es": "Tangara Esmeralda",
+"en": "Glistening-green Tanager",
+"regions": {
+"pichincha": 372
+},
+"img": "img/birds/9541.webp",
+"w": 368,
+"h": 321,
+"photoId": 1586862,
+"license": "cc-by-nc-sa",
+"attribution": "(c) Francesco Veronesi, some rights reserved (CC BY-NC-SA)",
+"source": "https://www.inaturalist.org/photos/1586862"
+},
+{
+"id": 9550,
+"sci": "Tangara icterocephala",
+"es": "Tangara garganta de plata",
+"en": "Silver-throated Tanager",
+"regions": {
+"pichincha": 460
+},
+"img": "img/birds/9550.webp",
+"w": 588,
+"h": 359,
+"photoId": 724601226,
+"license": "cc-by-nc",
+"attribution": "(c) Manuel Raab, some rights reserved (CC BY-NC)",
+"source": "https://www.inaturalist.org/photos/724601226"
+},
+{
+"id": 9556,
+"sci": "Tangara gyrola",
+"es": "Tángara Cabecirroja",
+"en": "Bay-headed Tanager",
+"regions": {
+"pichincha": 260
+},
+"img": "img/birds/9556.webp",
+"w": 816,
+"h": 476,
+"photoId": 454996403,
+"license": "cc-by-nc-sa",
+"attribution": "(c) David Kidwell, some rights reserved (CC BY-NC-SA)",
+"source": "https://www.inaturalist.org/photos/454996403"
+},
+{
+"id": 9560,
+"sci": "Tangara arthus",
+"es": "Tángara Dorada",
+"en": "Golden Tanager",
+"regions": {
+"pichincha": 1464
+},
+"img": "img/birds/9560.webp",
+"w": 417,
+"h": 594,
+"photoId": 39260422,
+"license": "cc-by-nc",
+"attribution": "(c) John Guerin, some rights reserved (CC BY-NC)",
+"source": "https://www.inaturalist.org/photos/39260422"
+},
+{
+"id": 9573,
+"sci": "Tangara parzudakii",
+"es": "Tangara carafuego",
+"en": "Flame-faced Tanager",
+"regions": {
+"pichincha": 942
+},
+"img": "img/birds/9573.webp",
+"w": 811,
+"h": 428,
+"photoId": 22417297,
+"license": "cc-by-nc",
+"attribution": "(c) Gordon Karre, some rights reserved (CC BY-NC)",
+"source": "https://www.inaturalist.org/photos/22417297"
+},
+{
+"id": 979878,
+"sci": "Philodice mitchellii",
+"es": "Colibrí de Mitchell",
+"en": "Purple-throated Woodstar",
+"regions": {
+"pichincha": 702
+},
+"img": "img/birds/979878.webp",
+"w": 567,
+"h": 360,
+"photoId": 237319920,
+"license": "cc-by",
+"attribution": "(c) Christoph Moning, some rights reserved (CC BY)",
+"source": "https://www.inaturalist.org/photos/237319920"
+},
+{
+"id": 979968,
+"sci": "Stilpnia vitriolina",
+"es": "Tángara rastrojera",
+"en": "Scrub Tanager",
+"regions": {
+"pichincha": 311
+},
+"img": "img/birds/979968.webp",
+"w": 828,
+"h": 607,
+"photoId": 13827528,
+"license": "cc-by",
+"attribution": "(c) Jose Victoria, some rights reserved (CC BY)",
+"source": "https://www.inaturalist.org/photos/13827528"
+},
+{
+"id": 979974,
+"sci": "Stilpnia heinei",
+"es": "Tángara capirotada",
+"en": "Black-capped Tanager",
+"regions": {
+"pichincha": 518
+},
+"img": "img/birds/979974.webp",
+"w": 577,
+"h": 360,
+"photoId": 1431072,
+"license": "cc-by-nc",
+"attribution": "(c) Carmelo López Abad, some rights reserved (CC BY-NC)",
+"source": "https://www.inaturalist.org/photos/1431072"
+},
+{
+"id": 979976,
+"sci": "Stilpnia cyanicollis",
+"es": "Tángara real",
+"en": "Blue-necked Tanager",
+"regions": {
+"pichincha": 495
+},
+"img": "img/birds/979976.webp",
+"w": 664,
+"h": 393,
+"photoId": 122443363,
+"license": "cc-by-nc",
+"attribution": "(c) Alexandra Castañeda Hincapié, some rights reserved (CC BY-NC)",
+"source": "https://www.inaturalist.org/photos/122443363"
+},
+{
+"id": 9855,
+"sci": "Saltator maximus",
+"es": "Saltador Garganta Ocre",
+"en": "Buff-throated Saltator",
+"regions": {
+"pichincha": 422
+},
+"img": "img/birds/9855.webp",
+"w": 615,
+"h": 715,
+"photoId": 6583750,
+"license": "cc-by-nc",
+"attribution": "(c) Heather Pickard, some rights reserved (CC BY-NC)",
+"source": "https://www.inaturalist.org/photos/6583750"
+},
+{
+"id": 9858,
+"sci": "Saltator atripennis",
+"es": "Saltador de Alas Negras",
+"en": "Black-winged Saltator",
+"regions": {
+"pichincha": 266
+},
+"img": "img/birds/9858.webp",
+"w": 623,
+"h": 353,
+"photoId": 38543387,
+"license": "cc-by-nc",
+"attribution": "(c) John Guerin, some rights reserved (CC BY-NC)",
+"source": "https://www.inaturalist.org/photos/38543387"
+},
+{
+"id": 9915,
+"sci": "Piranga rubra",
+"es": "Piranga roja",
+"en": "Summer Tanager",
+"regions": {
+"pichincha": 247
+},
+"img": "img/birds/9915.webp",
+"w": 735,
+"h": 652,
+"photoId": 255951686,
+"license": "cc-by-nc",
+"attribution": "(c) Ricardo Arredondo T., some rights reserved (CC BY-NC)",
+"source": "https://www.inaturalist.org/photos/255951686"
 }
 ]
 }

@@ -14,8 +14,19 @@ Then open the address it prints. (Opening `index.html` from disk won't work: the
 - `design-system.html` – the BirdLand design system showcase (colors, type, spacing, motion, components, decorative objects, scroll animations). Docs in `DESIGN.md`.
 - `observaciones.html` – v1 observation map (Leaflet + OpenStreetMap) with clustered sightings, restyled with the new tokens.
 
+## Pichincha (saved dataset)
+Pichincha (Quito's province) is the first fully saved place. `data/places/ecu-pichincha.json` holds all **758 bird species** with research-grade iNaturalist observations in the province (iNaturalist place 10011, the official province boundary, not a rectangle), with:
+- Spanish and English names, family, observation count in Pichincha, IUCN category (when not Least Concern) and endemic/introduced marks where iNaturalist lists them for Ecuador;
+- up to 6 CC-licensed photos per species, with author and license;
+- Wikipedia summaries in Spanish and English (CC BY-SA, linked);
+- up to 3 CC-licensed recordings per species (592 species), preferring recordings made in Pichincha; others are marked "recorded outside the province".
+
+The grid and the species drawer for Pichincha make **no live API calls**; only the photo and sound files load from iNaturalist's file servers. The grid shows 48 birds at a time, with family filters and the name filter. 181 species have transparent cutouts (163 of them seen in Pichincha).
+
+Rebuild or add another place with `tools/build_place_dataset.js` (run in a browser console on api.inaturalist.org; instructions in the file), save the file in `data/places/`, and add it to `LOCAL` in `js/birds.js`.
+
 ## How the globe finds birds
-1. Click a country or province (Natural Earth borders).
+1. Click a country or province (Natural Earth borders). Places with a saved dataset (Pichincha) load from it.
 2. The app looks up the matching iNaturalist place (by name, cached in the browser) and asks iNaturalist for the most observed bird species there.
 3. If no place matches, it falls back to the shape's bounding box (marked "approximate area").
 4. Birds with a transparent cutout in `data/cutouts.json` are shown cut out; others show their iNaturalist photo in an organic shape.
