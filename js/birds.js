@@ -120,7 +120,9 @@
     if (!views.has(key)) {
       if (!pkey) views.set(key, { place: { name: sel.country.name || c.country.es, country: a3 }, generated: c.generated, total: c.species.length, species: c.species, byId: c.byId, region: true });
       else {
-        const p = c.prov[pkey];
+        let p = c.prov[pkey];
+        // A country drawn as one single province (small islands): use the whole country.
+        if (Object.keys(c.prov).length === 1 && (!p || !p.sp.length)) p = { name: sel.province.local, inat: c.country.inat, sp: c.species.map((x) => [x.id, x.n]) };
         // No data for this province (or two shapes share one ISO code): live iNaturalist instead.
         if (!p || !p.sp.length || (sel.province.local && p.name !== sel.province.local)) return null;
         const species = p.sp.map(([id, n]) => c.byId.get(id) && { ...c.byId.get(id), n }).filter(Boolean);

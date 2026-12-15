@@ -10,7 +10,8 @@
  *   2. Paste this whole file, then run for example:
  *        buildRegions({ countries: ["ECU", "PER"] })     // runs in the background
  *      Progress: window.__regions.log ; result: window.__regions.out (one object per country).
- *   3. When window.__regions.done is true, run downloadRegions() and save the file,
+ *   3. When window.__regions.done is true, run downloadRegions() (or downloadSaved(name, ["MEX", ...]),
+ *      which also reads countries kept in IndexedDB after a reload) and save the file,
  *      then split it into data/regions/<A3>.json with tools/split_regions.py.
  * Province shapes and ISO codes come from the site's data/admin1/<A3>.json (Natural Earth),
  * matched to iNaturalist "standard" places (admin_level 10) by name inside the country.
@@ -37,7 +38,7 @@ async function __get(p) {
   }
   throw new Error("failed " + p);
 }
-const __norm = (s) => (s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/\b(province|provincia|department|departamento|state|estado|region|región|of|de|del|la|el)\b/g, " ").replace(/[^a-z0-9]+/g, " ").trim();
+const __norm = (s) => (s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/\b(province|provincia|department|departamento|state|estado|region|of|de|del|la|el)\b/g, " ").replace(/[^a-z0-9]+/g, " ").trim();
 const __IUCN = { LC: "LC", NT: "NT", VU: "VU", EN: "EN", CR: "CR", EW: "EW", EX: "EX", "NEAR THREATENED": "NT", VULNERABLE: "VU", ENDANGERED: "EN", "CRITICALLY ENDANGERED": "CR", "LEAST CONCERN": "LC" };
 const __cap = (x) => (x ? x[0].toUpperCase() + x.slice(1) : null);
 const __photo = (p) => (p && p.license_code && p.url ? { id: p.id, u: p.url.replace(/\/(square|small|medium|large|original|thumb)\.(\w+).*$/, "/square.$2"), w: p.original_dimensions?.width, h: p.original_dimensions?.height, lic: p.license_code, by: p.attribution_name || (p.attribution || "").replace(/^\(c\)\s*/i, "").replace(/,.*$/, "") } : null);
@@ -55,13 +56,15 @@ async function __counts(placeId) {
 
 async function __country(a3) {
   const L = (...a) => window.__regions.log.push(`[${a3}] ` + a.join(" "));
-  const topo = await fetch(`${SITE}data/countries.json`).then((r) => r.json());
+  const topo = (window.__topo = window.__topo || (await fetch(`${SITE}data/countries.json`).then((r) => r.json())));
   const cp = Object.values(topo.objects)[0].geometries.map((g) => g.properties).find((p) => p.a3 === a3);
-  const KNOWN = { ECU: 7512 };
+  // iNaturalist place ids where the map's English name differs from iNaturalist's; more can be
+  // passed as buildRegions({ countries, places: { A3: id } }).
+  const KNOWN = { ECU: 7512, USA: 1, CZE: 8264, CIV: 8004, COG: 7046, TUR: 7183, CHN: 6903, MAC: 10301, MNP: 8355, ...window.__regions.places };
   let cid = KNOWN[a3];
-  if (!cid) {
+  if (!cid) { // same name only: the first country in the list can be a neighbour (Congo / DR Congo)
     const d = await __get(`/places/autocomplete?q=${encodeURIComponent(cp.en)}&per_page=20`);
-    const hit = d.results.find((p) => p.admin_level === 0 && __norm(p.name) === __norm(cp.en)) || d.results.find((p) => p.admin_level === 0);
+    const hit = d.results.find((p) => p.admin_level === 0 && __norm(p.name.replace(/^the /i, "")) === __norm(cp.en.replace(/^the /i, "")));
     cid = hit && hit.id;
   }
   if (!cid) { L("no iNat place"); return null; }
@@ -78,9 +81,11 @@ async function __country(a3) {
     for (const q of names) {
       const d = await __get(`/places/autocomplete?q=${encodeURIComponent(q)}&per_page=20`);
       const inC = d.results.filter((x) => (x.ancestor_place_ids || []).includes(cid) && x.id !== cid);
+      // Same name only (no "first province in the list" guess): a wrong match would show the wrong birds.
+      const lv = (x) => x.admin_level === 10 || x.admin_level === 20;
       hit = inC.find((x) => x.admin_level === 10 && names.some((n) => __norm(n) === __norm(x.name)))
-        || inC.find((x) => x.admin_level === 10 && names.some((n) => __norm(x.name).includes(__norm(n)) || __norm(n).includes(__norm(x.name))))
-        || inC.find((x) => x.admin_level === 10);
+        || inC.find((x) => lv(x) && names.some((n) => __norm(n) === __norm(x.name)))
+        || inC.find((x) => x.admin_level === 10 && names.some((n) => __norm(n).length > 3 && (__norm(x.name).includes(__norm(n)) || __norm(n).includes(__norm(x.name)))));
       if (hit) break;
     }
     if (!hit) { prov[key] = { name: p.name, inat: null, sp: [] }; L("unmatched", key, p.name); continue; }
@@ -135,16 +140,37 @@ async function __country(a3) {
   };
 }
 
-function buildRegions({ countries }) {
-  const R = window.__regions; R.done = false;
+function buildRegions({ countries, places = {} }) {
+  const R = window.__regions; R.done = false; R.queue = countries; R.places = { ...R.places, ...places };
   (async () => {
     for (const a3 of countries) {
       if (R.out[a3]) continue;
-      try { const d = await __country(a3); if (d) R.out[a3] = d; } catch (e) { R.log.push(`[${a3}] ERROR ${e}`); }
+      try { const d = await __country(a3); if (d) { R.out[a3] = d; await __idbPut(a3, JSON.stringify(d)); } } catch (e) { R.log.push(`[${a3}] ERROR ${e}`); }
     }
     R.done = true;
   })();
   return "started";
+}
+
+// Each finished country is also kept in this origin's IndexedDB ("bl" / "kv"), so a reload loses nothing.
+function __idb(mode, fn) {
+  return new Promise((res, rej) => {
+    const o = indexedDB.open("bl", 1);
+    o.onupgradeneeded = () => o.result.createObjectStore("kv");
+    o.onsuccess = () => { const tx = o.result.transaction("kv", mode); const r = fn(tx.objectStore("kv")); tx.oncomplete = () => res(r && r.result); tx.onerror = () => rej(tx.error); };
+    o.onerror = () => rej(o.error);
+  });
+}
+const __idbPut = (k, v) => __idb("readwrite", (st) => st.put(v, k));
+const __idbGet = (k) => __idb("readonly", (st) => st.get(k));
+// Download a set of saved countries (from memory or IndexedDB) as one JSON file.
+async function downloadSaved(name, keys) {
+  const parts = [];
+  for (const k of keys) { const v = window.__regions.out[k] ? JSON.stringify(window.__regions.out[k]) : await __idbGet(k); if (v) parts.push(JSON.stringify(k) + ":" + v); }
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob(["{" + parts.join(",") + "}"], { type: "application/json" }));
+  a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  return parts.length;
 }
 
 function downloadRegions(name = "regions.json", keys) {
