@@ -71,7 +71,8 @@ async function __country(a3) {
   const counts = await __counts(cid);
   L("country", cid, counts.length, "species");
   // Provinces / states
-  const adm = await fetch(`${SITE}data/admin1/${a3}.json`).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  // buildRegions({ ..., noProv: true }) saves the country list only; provinces then load live.
+  const adm = window.__regions.noProv ? null : await fetch(`${SITE}data/admin1/${a3}.json`).then((r) => (r.ok ? r.json() : null)).catch(() => null);
   const provs = adm ? Object.values(adm.objects)[0].geometries.map((g) => g.properties) : [];
   const prov = {};
   for (const p of provs) {
@@ -103,7 +104,7 @@ async function __country(a3) {
   L("taxa", ids.length);
   // Recordings made in the country, most voted first.
   const snd = {};
-  for (let page = 1; page <= 20; page++) {
+  for (let page = 1; page <= (window.__regions.noProv ? 5 : 20); page++) {
     const d = await __get(`/observations?place_id=${cid}&taxon_id=3&sounds=true&quality_grade=research&order_by=votes&per_page=200&page=${page}`);
     d.results.forEach((o) => (o.sounds || []).forEach((s) => {
       if (!s.license_code || !s.file_url || !o.taxon) return;
@@ -140,8 +141,8 @@ async function __country(a3) {
   };
 }
 
-function buildRegions({ countries, places = {} }) {
-  const R = window.__regions; R.done = false; R.queue = countries; R.places = { ...R.places, ...places };
+function buildRegions({ countries, places = {}, noProv = false }) {
+  const R = window.__regions; R.done = false; R.noProv = noProv; R.queue = countries; R.places = { ...R.places, ...places };
   (async () => {
     for (const a3 of countries) {
       if (R.out[a3]) continue;
