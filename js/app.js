@@ -25,7 +25,7 @@
       srchNone: "Ninguna especie ni lugar coincide.", srchMove: "moverse", srchOpen: "abrir", srchClose: "cerrar",
       srchSeenIn: "Observaciones en", srchWorld: "mundo",
       whereTitle: "Dónde se ha visto", whereShow: "Ver en el mapa", whereInat: "mapa de observaciones en iNaturalist",
-      whereNote: "Según los datos guardados de BirdLand", whereNone: "Aún no está en los datos guardados de BirdLand (Pichincha, Ecuador). Mira el", seeBirds: "Ver aves de", world: "Mundo",
+      whereNote: "Según los datos guardados de BirdLand", whereNone: "Aún no está en los datos guardados de BirdLand. Mira el", seeBirds: "Ver aves de", world: "Mundo",
       birdsEyebrow: "Aves observadas", birdsOf: "Aves de", birdsWorld: "Aves del mundo", filter: "Filtrar por nombre…",
       speciesLabel: "Especie", prevSpecies: "Especie anterior", nextSpecies: "Especie siguiente", copyLink: "Copiar enlace", copied: "Enlace copiado",
       pgFirst: "Primera página", pgPrev: "Página anterior", pgNext: "Página siguiente", pgLast: "Última página", pgPage: "Página", pgSize: "Por página",
@@ -33,12 +33,12 @@
       error: "No se pudo cargar. Intenta de nuevo.", noResults: "No hay aves con ese nombre aquí.",
       obs: "obs.", obsWorld: "observaciones en el mundo", photo: "foto", status: "Estado", about: "Sobre esta especie", sounds: "Cantos y llamados",
       noSounds: "No hay grabaciones con licencia abierta.", photos: "Fotos", links: "Más información", cutoutCredit: "Recorte de foto:",
-      provinces: "provincias / estados", noProvinces: "Sin divisiones en los datos", country: "País", province: "Provincia / estado",
+      pickAll: "Todo el país", pickSaved: "Con datos guardados", pickOther: "Otros países · en línea", pickNone: "—", provinces: "provincias / estados", noProvinces: "Sin divisiones en los datos", country: "País", province: "Provincia / estado",
       footerLead: "Un proyecto sin fines comerciales para descubrir aves. Cada foto y sonido muestra su autor y licencia.",
       credits: "Créditos", cData: "Especies, fotos y cantos:", cCut: "Recortes sin fondo: hechos con rembg a partir de fotos CC de iNaturalist; conservan la licencia y autoría original.",
       cMap: "Fronteras de países y provincias:", cFont: "Tipografías:",
       savedData: "datos guardados de iNaturalist", of: "de", allFamilies: "Todas", famLabel: "Familia", famAll: "Todas las familias", groupLabel: "Grupos de aves",
-      practice: "Practicar", practiceTip: "Jugar a reconocer estas aves", navGame: "Juego", srchGroups: "Grupos y familias", srchGroupN: "especies en Pichincha", endemic: "Endémica", introduced: "Introducida", hasSong: "Tiene canto",
+      practice: "Practicar", practiceTip: "Jugar a reconocer estas aves", navGame: "Juego", srchGroups: "Grupos y familias", srchGroupN: "especies en los datos guardados", endemic: "Endémica", introduced: "Introducida", hasSong: "Tiene canto",
       obsHere: "obs. en", soundElsewhere: "grabado fuera de la provincia", wikiCredit: "Texto:",
       iucnLC: "Preocupación menor", iucnNT: "Casi amenazada", iucnVU: "Vulnerable", iucnEN: "En peligro", iucnCR: "En peligro crítico"
     },
@@ -61,7 +61,7 @@
       srchNone: "No species or place matches.", srchMove: "move", srchOpen: "open", srchClose: "close",
       srchSeenIn: "Observations in", srchWorld: "world",
       whereTitle: "Where it was seen", whereShow: "Show on map", whereInat: "iNaturalist observation map",
-      whereNote: "From BirdLand's saved data", whereNone: "Not in BirdLand's saved data yet (Pichincha, Ecuador). See the", seeBirds: "See birds of", world: "World",
+      whereNote: "From BirdLand's saved data", whereNone: "Not in BirdLand's saved data yet. See the", seeBirds: "See birds of", world: "World",
       birdsEyebrow: "Observed birds", birdsOf: "Birds of", birdsWorld: "Birds of the world", filter: "Filter by name…",
       speciesLabel: "Species", prevSpecies: "Previous species", nextSpecies: "Next species", copyLink: "Copy link", copied: "Link copied",
       pgFirst: "First page", pgPrev: "Previous page", pgNext: "Next page", pgLast: "Last page", pgPage: "Page", pgSize: "Per page",
@@ -69,12 +69,12 @@
       error: "Could not load. Please try again.", noResults: "No birds with that name here.",
       obs: "obs.", obsWorld: "observations worldwide", photo: "photo", status: "Status", about: "About this species", sounds: "Songs and calls",
       noSounds: "No openly licensed recordings.", photos: "Photos", links: "Learn more", cutoutCredit: "Cut out from photo:",
-      provinces: "provinces / states", noProvinces: "No subdivisions in the data", country: "Country", province: "Province / state",
+      pickAll: "Whole country", pickSaved: "With saved data", pickOther: "Other countries · online", pickNone: "—", provinces: "provinces / states", noProvinces: "No subdivisions in the data", country: "Country", province: "Province / state",
       footerLead: "A non-commercial project to discover birds. Every photo and sound shows its author and license.",
       credits: "Credits", cData: "Species, photos and sounds:", cCut: "Background-free cutouts: made with rembg from CC iNaturalist photos; they keep the original license and author.",
       cMap: "Country and province borders:", cFont: "Fonts:",
       savedData: "saved iNaturalist data", of: "of", allFamilies: "All", famLabel: "Family", famAll: "All families", groupLabel: "Bird groups",
-      practice: "Practice", practiceTip: "Play to learn these birds", navGame: "Game", srchGroups: "Groups and families", srchGroupN: "species in Pichincha", endemic: "Endemic", introduced: "Introduced", hasSong: "Has a song",
+      practice: "Practice", practiceTip: "Play to learn these birds", navGame: "Game", srchGroups: "Groups and families", srchGroupN: "species in the saved data", endemic: "Endemic", introduced: "Introduced", hasSong: "Has a song",
       obsHere: "obs. in", soundElsewhere: "recorded outside the province", wikiCredit: "Text:",
       iucnLC: "Least concern", iucnNT: "Near threatened", iucnVU: "Vulnerable", iucnEN: "Endangered", iucnCR: "Critically endangered"
     }
@@ -211,6 +211,8 @@
   let loadTimer;
   async function onSelect(sel) {
     selection = sel;
+    if (sel.level === "world") fillProvPick([]);
+    syncPick();
     // breadcrumb
     const parts = [{ label: t("world"), go: "world" }];
     if (sel.country) parts.push({ label: sel.country.name, go: sel.country.a3 });
@@ -232,7 +234,43 @@
       firstLoad();
     }, 250);
   }
+  // ---------- country / province pickers (saved countries first) ----------
+  let regIdx = {};
+  const pickC = $("#pickCountry"), pickP = $("#pickProv");
+  BirdData.regionIndex().then((idx) => { regIdx = idx; fillCountryPick(); });
+  function fillCountryPick() {
+    if (!globe.countries.length) return;
+    const all = globe.countries.filter((f) => f.properties.a3 && f.properties.a3 !== "ATA")
+      .map((f) => ({ a3: f.properties.a3, name: globe.name(f) || f.properties.en || f.properties.a3 })).sort((a, b) => a.name.localeCompare(b.name, lang));
+    const saved = all.filter((c) => regIdx[c.a3]), other = all.filter((c) => !regIdx[c.a3]);
+    const o = (c) => `<option value="${c.a3}">${esc(c.name)}${regIdx[c.a3] ? ` · ${regIdx[c.a3].total.toLocaleString()} spp.` : ""}</option>`;
+    pickC.innerHTML = `<option value="">${t("world")}</option>`
+      + (saved.length ? `<optgroup label="${esc(t("pickSaved"))}">${saved.map(o).join("")}</optgroup>` : "")
+      + `<optgroup label="${esc(saved.length ? t("pickOther") : t("country"))}">${other.map(o).join("")}</optgroup>`;
+    syncPick();
+  }
+  const pkey = (f) => `${f.properties.iso || ""}|${f.properties.name}`; // ISO codes repeat now and then
+  function fillProvPick(provs) {
+    const a3 = globe.selCountry && globe.selCountry.properties.a3, counts = (regIdx[a3] || {}).prov || {};
+    const list = provs.map((f) => ({ f, key: pkey(f), iso: f.properties.iso, name: globe.name(f) || f.properties.name || "" })).filter((p) => p.name.trim()).sort((a, b) => a.name.localeCompare(b.name, lang));
+    pickP.innerHTML = !a3 ? `<option value="">${t("pickNone")}</option>`
+      : `<option value="">${t("pickAll")}</option>` + list.map((p) => `<option value="${esc(p.key)}">${esc(p.name)}${counts[p.iso] ? ` · ${counts[p.iso]} spp.` : ""}</option>`).join("");
+    pickP.disabled = !a3 || !list.length;
+    syncPick();
+  }
+  function syncPick() {
+    const c = globe.selCountry, p = globe.selProvince;
+    pickC.value = c ? c.properties.a3 : "";
+    pickP.value = p ? pkey(p) : "";
+  }
+  pickC.onchange = () => (pickC.value ? globe.selectCountry(pickC.value) : globe.reset());
+  pickP.onchange = () => {
+    if (!pickP.value) return globe.selectCountry(globe.selCountry.properties.a3);
+    const f = globe.provinces.find((x) => pkey(x) === pickP.value);
+    if (f) globe.selectProvince(f);
+  };
   function fillPlaceList(provs) {
+    fillProvPick(provs);
     if (globe.selCountry) $("#placeMeta").textContent = selection && selection.level === "province" ? $("#placeMeta").textContent
       : `${t("country")} · ${provs.length ? provs.length + " " + t("provinces") : t("noProvinces")}`;
   }
@@ -261,6 +299,7 @@
   $("#globeReset").onclick = () => globe.reset();
 
   globe.load().then(async () => {
+    fillCountryPick();
     // Start on Quito's province, Pichincha.
     await globe.selectCountry("ECU", { silent: true });
     const p = globe.provinces.find((f) => f.properties.name === "Pichincha");

@@ -1,6 +1,6 @@
 /* BirdLand top-bar search: one box for species and places.
- * Species come from the saved datasets (Pichincha, 758 spp.) plus the cutout
- * manifest (adds Ecuador / Quito birds); when few saved species match, it also
+ * Species come from the saved datasets (Pichincha, the saved countries in
+ * data/regions/search.json) plus the cutout manifest (adds Ecuador / Quito birds); when few saved species match, it also
  * asks iNaturalist's taxa autocomplete (marked "online"). Accent-insensitive,
  * matches Spanish, English and scientific names. Keyboard: / focus, ↑ ↓ move,
  * Enter open, Esc close.
@@ -20,6 +20,12 @@
     ecuador: { es: "Ecuador", en: "Ecuador", go: "ECU" }
   };
 
+  // Saved countries (data/regions/search.json): key "<A3>", label from that file.
+  let countryNames = {};
+  const regionOf = (key) => REGION[key] || (countryNames[key] && { es: countryNames[key].es || key, en: countryNames[key].en || key, go: key }) || { es: key, en: key, go: key };
+  const ORDER = ["pichincha", "quito", "ecuador"];
+  const rank = (k) => (ORDER.includes(k) ? ORDER.indexOf(k) : ORDER.length);
+
   // ---------- index ----------
   let index = null, building = null;
   function buildIndex() { return (building = building || build()); }
@@ -33,15 +39,25 @@
       thumb: x.ph && square(x.ph.u), est: x.est,
       where: [{ key: "pichincha", n: x.n }]
     }));
+    const reg = await fetch("data/regions/search.json").then((r) => (r.ok ? r.json() : null)).catch(() => null);
+    if (reg) {
+      countryNames = reg.countries || {};
+      const fams = reg.fams || {};
+      reg.species.forEach(([id, sci, es, en, fam, thumb, where, alt]) => add(id, {
+        es: cap(es), en, sci, fam, famEs: (fams[fam] || [])[0], famEn: (fams[fam] || [])[1], n: where[0][1], thumb, alt,
+        where: where.map(([key, n]) => ({ key, n }))
+      }));
+    }
     BirdData.manifest().forEach((s) => add(s.id, {
       es: cap(s.es), en: s.en, sci: s.sci, n: Math.max(...Object.values(s.regions)), cut: s.img,
       where: Object.entries(s.regions).filter(([k]) => k !== "pichincha" || !pich).map(([key, n]) => ({ key, n }))
     }));
     index = [...by.values()].map((s) => {
       s.cut = s.cut || (BirdData.cutouts().get(s.id) || {}).img;
-      s.where.sort((a, b) => ["pichincha", "quito", "ecuador"].indexOf(a.key) - ["pichincha", "quito", "ecuador"].indexOf(b.key));
+      if (s.where.some((w) => w.key === "ECU")) s.where = s.where.filter((w) => w.key !== "ecuador");
+      s.where.sort((a, b) => rank(a.key) - rank(b.key) || b.n - a.n);
       s.keys = [s.es, s.en, s.sci].map(norm);
-      s.hay = s.keys.join(" | ");
+      s.hay = s.keys.concat((s.alt || []).map(norm)).join(" | ");
       return s;
     });
     // Groups (js/groups.js) and families of the saved species, for "pinchaflores", "falcons", "Trochilidae"…
@@ -64,7 +80,7 @@
   // Where a species is in the saved data: [{ key, label, go, n }]
   function whereFor(id, lang) {
     const s = index && index.find((x) => x.id === id);
-    return s ? s.where.map((w) => ({ ...w, label: REGION[w.key][lang], go: REGION[w.key].go })) : [];
+    return s ? s.where.slice(0, 8).map((w) => ({ ...w, label: regionOf(w.key)[lang], go: regionOf(w.key).go })) : [];
   }
 
   // Score one entry: all query words must appear; better when a name starts with the query.
@@ -182,7 +198,7 @@
         rows.push(`<div class="search-pop__group"><span>${t("srchSpecies")}</span><span class="mono">${t("srchSaved")}</span></div>`);
         species.forEach((s) => {
           const fam = (this.lang === "es" ? s.famEs : s.famEn) || s.fam;
-          const w = s.where[0], wl = w && REGION[w.key][this.lang];
+          const w = s.where[0], wl = w && regionOf(w.key)[this.lang];
           opt({ type: "species", id: s.id }, `${thumb(s)}
             <span class="search-opt__text">
               <span class="search-opt__name">${mark(this.name(s), q)}${this.other(s) ? ` <span class="search-opt__alt">· ${mark(this.other(s), q)}</span>` : ""}</span>

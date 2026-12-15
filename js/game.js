@@ -5,9 +5,10 @@
  * kept in the browser's localStorage, so a session mixes birds due for review, birds you
  * missed and new birds, most common first.
  *
- * Data: Ecuador uses the saved datasets (data/places/ecu-pichincha.json + data/cutouts.json),
- * so it works offline-first and supports groups, families and songs. Any other country
- * loads its most observed birds from iNaturalist (photos only; no groups or songs yet).
+ * Data: countries with saved data (data/regions/<A3>.json, plus Pichincha's richer file and
+ * the cutouts for Ecuador) work offline-first, by whole country or one province/state, with
+ * groups, families and songs. Any other country loads its most observed birds from
+ * iNaturalist (photos only; no groups or songs yet).
  */
 (() => {
   "use strict";
@@ -29,7 +30,7 @@
       setup: "Partida", country: "País", area: "Zona", group: "Grupo o familia", mode: "Modo", poolSize: "Especies", rounds: "Rondas", level: "Dificultad",
       start: "Empezar", progress: "Tu progreso", reset: "Borrar progreso", resetAsk: "¿Borrar todo tu progreso del juego en este navegador?",
       hudRound: "Ronda", hudScore: "Puntos", hudStreak: "Racha", hudAcc: "Aciertos", quit: "Terminar",
-      saved: "datos guardados", online: "en línea · solo fotos", otherCountries: "Otros países (iNaturalist, en línea)",
+      saved: "datos guardados", online: "en línea · solo fotos", otherCountries: "Otros países (iNaturalist, en línea)", savedCountries: "Datos guardados · grupos y cantos", areaAll: "Todo",
       areaEcu: "Todo Ecuador", areaPich: "Pichincha · Quito", areaTop: "Aves más observadas",
       allGroups: "Todas las aves", groups: "Grupos", families: "Familias",
       top: "más comunes", all: "Todas",
@@ -60,7 +61,7 @@
       setup: "Setup", country: "Country", area: "Area", group: "Group or family", mode: "Mode", poolSize: "Species", rounds: "Rounds", level: "Difficulty",
       start: "Start", progress: "Your progress", reset: "Clear progress", resetAsk: "Clear all your game progress in this browser?",
       hudRound: "Round", hudScore: "Score", hudStreak: "Streak", hudAcc: "Correct", quit: "End",
-      saved: "saved data", online: "online · photos only", otherCountries: "Other countries (iNaturalist, online)",
+      saved: "saved data", online: "online · photos only", otherCountries: "Other countries (iNaturalist, online)", savedCountries: "Saved data · groups and songs", areaAll: "All of",
       areaEcu: "All of Ecuador", areaPich: "Pichincha · Quito", areaTop: "Most observed birds",
       allGroups: "All birds", groups: "Groups", families: "Families",
       top: "most common", all: "All",
@@ -152,6 +153,41 @@
       };
     }));
   }
+  // Countries with saved data: whole country + each province/state.
+  let savedIdx = {};
+  const loadIdx = json("data/regions/index.json").then((d) => (savedIdx = d.countries || {})).catch(() => {});
+  const isSaved = (a3) => a3 === "ECU" || !!savedIdx[a3];
+  const savedCache = new Map();
+  function loadSaved(a3) {
+    if (!savedIdx[a3]) return loadEcuador().then((e) => ({ all: e.ecuador, prov: { "EC-P": e.pichincha }, names: { "EC-P": t("areaPich") } }));
+    if (!savedCache.has(a3)) savedCache.set(a3, Promise.all([
+      json(`data/regions/${a3}.json`),
+      json("data/cutouts.json").catch(() => ({ species: [] })),
+      a3 === "ECU" ? json("data/places/ecu-pichincha.json").catch(() => null) : null
+    ]).then(([d, cut, pich]) => {
+      const cuts = new Map(cut.species.map((c) => [c.id, c]));
+      const rich = new Map(pich ? pich.species.map((x) => [x.id, x]) : []);
+      const byId = new Map();
+      d.species.forEach((x) => {
+        const c = cuts.get(x.id), r = rich.get(x.id), f = d.fams[x.fam] || [];
+        const imgs = [];
+        if (c) imgs.push({ u: c.img, cut: true, by: c.attribution, lic: c.license, src: c.source });
+        ((r && r.photos && r.photos.length ? r.photos : null) || (x.ph ? [x.ph] : [])).forEach((p) => imgs.push({ u: photoSize(p.u, "large"), thumb: photoSize(p.u, "medium"), by: `© ${p.by}`, lic: p.lic, src: `https://www.inaturalist.org/photos/${p.id}` }));
+        const snd = x.snd.concat(r ? r.snd.filter((a) => !x.snd.some((b) => b.u === a.u)) : []).slice(0, 3);
+        byId.set(x.id, { id: x.id, sci: x.sci, es: cap(x.es), en: x.en, fam: x.fam, famEs: f[0], famEn: f[1], n: x.n, imgs, snd, alt: c && c.es });
+      });
+      const ok = (s) => s && s.imgs.length;
+      const all = [...byId.values()].filter(ok).sort((a, b) => b.n - a.n);
+      const prov = {}, names = {};
+      Object.entries(d.prov).forEach(([k, p]) => {
+        const list = p.sp.map(([id, n]) => byId.get(id) && { ...byId.get(id), n }).filter(ok);
+        if (list.length >= 4) { prov[k] = list; names[k] = p.name; }
+      });
+      return { all, prov, names };
+    }).catch((e) => { savedCache.delete(a3); throw e; }));
+    return savedCache.get(a3);
+  }
+  let saved = null; // the chosen saved country, once loaded
   // Any other country: its most observed birds on iNaturalist (CC-licensed default photo only).
   const INAT = "https://api.inaturalist.org/v1";
   const inat = (path, params) => json(`${INAT}${path}?${new URLSearchParams({ locale: lang, ...params })}`);
@@ -196,7 +232,7 @@
   const params = new URLSearchParams(location.search);
   const cfg = {
     c: params.get("c") || localStorage.getItem("bl_game_c") || "ECU",
-    area: params.get("area") || "ecuador",
+    area: ({ ecuador: "all", pichincha: "EC-P" })[params.get("area")] || params.get("area") || "all",
     grp: params.get("grp") || "",
     mode: MODES.some((m) => m.id === params.get("mode")) ? params.get("mode") : "photo",
     pool: params.has("n") && POOLS.includes(+params.get("n")) ? +params.get("n") : 50,
@@ -214,7 +250,12 @@
     loadingErr = false;
     $("#poolInfo").textContent = t("loading");
     try {
-      if (cfg.c === "ECU") { const e = await loadEcuador(); base = cfg.area === "pichincha" ? e.pichincha : e.ecuador; }
+      saved = null;
+      if (isSaved(cfg.c)) {
+        saved = await loadSaved(cfg.c);
+        if (cfg.area !== "all" && !saved.prov[cfg.area]) cfg.area = "all";
+        base = cfg.area === "all" ? saved.all : saved.prov[cfg.area];
+      }
       else base = await loadOnline(countries.find((x) => x.a3 === cfg.c) || { a3: cfg.c, en: cfg.c });
     } catch (e) { console.warn(e); base = []; loadingErr = true; }
   }
@@ -227,13 +268,17 @@
     return list;
   }
   function renderSetup() {
-    const online = cfg.c !== "ECU";
-    const ecu = countries.find((x) => x.a3 === "ECU") || { a3: "ECU", es: "Ecuador", en: "Ecuador" };
-    $("#gCountry").innerHTML = `<option value="ECU">${esc(ecu[lang])} · ${t("saved")}</option>
-      <optgroup label="${esc(t("otherCountries"))}">${countries.filter((c) => c.a3 !== "ECU").map((c) => `<option value="${c.a3}">${esc(c[lang] || c.en)}</option>`).join("")}</optgroup>`;
+    const online = !isSaved(cfg.c);
+    const cname = (c) => c[lang] || c.en;
+    const savedList = countries.filter((c) => isSaved(c.a3)), otherList = countries.filter((c) => !isSaved(c.a3));
+    $("#gCountry").innerHTML = `<optgroup label="${esc(t("savedCountries"))}">${savedList.map((c) => `<option value="${c.a3}">${esc(cname(c))}</option>`).join("")}</optgroup>
+      <optgroup label="${esc(t("otherCountries"))}">${otherList.map((c) => `<option value="${c.a3}">${esc(cname(c))}</option>`).join("")}</optgroup>`;
     $("#gCountry").value = cfg.c;
+    const cn = cname(countries.find((c) => c.a3 === cfg.c) || { en: cfg.c });
     $("#gArea").innerHTML = online ? `<option value="top">${t("areaTop")}</option>`
-      : `<option value="ecuador">${t("areaEcu")}</option><option value="pichincha">${t("areaPich")}</option>`;
+      : `<option value="all">${esc(t("areaAll"))} ${esc(cn)} (${saved ? saved.all.length : 0})</option>` + (saved ? Object.keys(saved.prov)
+        .sort((a, b) => String(saved.names[a] || a).localeCompare(String(saved.names[b] || b), lang))
+        .map((k) => `<option value="${esc(k)}">${esc(saved.names[k])} (${saved.prov[k].length})</option>`).join("") : "");
     $("#gArea").value = online ? "top" : cfg.area;
     $("#gArea").disabled = online;
     // Group select: friendly groups first, then every family (saved data only).
@@ -261,11 +306,11 @@
   function updateInfo() {
     const p = pool();
     const songs = p.filter((s) => s.snd.length).length;
-    $("#poolInfo").textContent = loadingErr ? "" : `${p.length} ${t("inPlay")}${cfg.c === "ECU" && cfg.mode !== "song" ? ` · ${songs} ${t("withSong")}` : ""}`;
+    $("#poolInfo").textContent = loadingErr ? "" : `${p.length} ${t("inPlay")}${isSaved(cfg.c) && cfg.mode !== "song" ? ` · ${songs} ${t("withSong")}` : ""}`;
     $("#startBtn").disabled = p.length < 4;
     if (!game) intro();
     renderProgress();
-    const q = new URLSearchParams({ c: cfg.c, ...(cfg.c === "ECU" ? { area: cfg.area } : {}), ...(cfg.grp ? { grp: cfg.grp } : {}), mode: cfg.mode, n: cfg.pool, r: cfg.rounds, lv: cfg.level });
+    const q = new URLSearchParams({ c: cfg.c, ...(isSaved(cfg.c) && cfg.area !== "all" ? { area: cfg.area } : {}), ...(cfg.grp ? { grp: cfg.grp } : {}), mode: cfg.mode, n: cfg.pool, r: cfg.rounds, lv: cfg.level });
     history.replaceState(null, "", `${location.pathname}?${q}`);
   }
   $("#gCountry").onchange = async (e) => { cfg.c = e.target.value; cfg.grp = ""; localStorage.setItem("bl_game_c", cfg.c); stopGame(); await loadBase(); renderSetup(); };
@@ -300,7 +345,7 @@
     let list = base;
     if (cfg.grp && !base[0]?.online) list = list.filter(BirdGroups.matcher(cfg.grp));
     const o = tally(list), st = store.stats();
-    const scope = cfg.grp ? BirdGroups.filterLabel(cfg.grp, lang, base) : cfg.c === "ECU" && cfg.area === "pichincha" ? t("areaPich") : (countries.find((c) => c.a3 === cfg.c) || {})[lang] || cfg.c;
+    const scope = cfg.grp ? BirdGroups.filterLabel(cfg.grp, lang, base) : saved && cfg.area !== "all" ? saved.names[cfg.area] : (countries.find((c) => c.a3 === cfg.c) || {})[lang] || cfg.c;
     const groups = base[0]?.online || cfg.grp ? [] : BirdGroups.count(base.filter((s) => s.fam)).slice(0, 12);
     $("#progress").innerHTML = `
       <p class="prog-scope"><b>${esc(scope)}</b> <span class="mono subtle">${o.mastered}/${o.total}</span></p>
@@ -614,8 +659,8 @@
 
   // ---------- start ----------
   (async () => {
-    await loadCountries;
-    if (cfg.c !== "ECU" && !countries.some((c) => c.a3 === cfg.c)) cfg.c = "ECU";
+    await Promise.all([loadCountries, loadIdx]);
+    if (!countries.some((c) => c.a3 === cfg.c)) cfg.c = "ECU";
     await loadBase();
     renderSetup();
   })();

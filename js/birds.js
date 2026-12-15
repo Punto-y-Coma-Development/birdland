@@ -51,6 +51,13 @@
     if (sel.level === "world") return { params: {} };
     const key = sel.level === "country" ? `country:${sel.country.a3}` : `prov:${sel.country.a3}:${sel.province.iso || sel.province.local}`;
     let id = KNOWN[key] || placeCache[key];
+    if (id === undefined) { // saved country data already knows iNaturalist's ids
+      const idx = await regionIndex;
+      if (idx[sel.country.a3]) {
+        if (sel.level === "country") id = idx[sel.country.a3].inat;
+        else { const c = await countryData(sel.country.a3), p = c && c.prov[sel.province.iso || sel.province.local]; if (p && p.inat && p.name === sel.province.local) id = p.inat; }
+      }
+    }
     if (id === undefined) {
       try {
         if (sel.level === "country") {
@@ -79,19 +86,48 @@
   }
 
   // ---------- saved (checked-in) datasets ----------
-  // Built from iNaturalist with tools/build_place_dataset.js; the grid and species view
-  // work from these files with no live API calls. Key: "<A3>:<ISO 3166-2>".
+  // Rich province files (photos gallery, Wikipedia text, more sounds), built with
+  // tools/build_place_dataset.js. Key: "<A3>:<ISO 3166-2>".
   const LOCAL = { "ECU:EC-P": "data/places/ecu-pichincha.json" };
+  // Countries with per-province species counts (data/regions/<A3>.json), built with
+  // tools/build_region_datasets.js. One file per country, loaded only when it is selected.
+  const REGIONS = "data/regions/";
+  const regionIndex = fetch(REGIONS + "index.json").then((r) => (r.ok ? r.json() : null)).then((d) => (d && d.countries) || {}).catch(() => ({}));
   const localCache = new Map();
-  function localFor(sel) {
-    if (!sel || sel.level !== "province") return Promise.resolve(null);
-    const url = LOCAL[`${sel.country.a3}:${sel.province.iso}`];
-    if (!url) return Promise.resolve(null);
-    if (!localCache.has(url)) localCache.set(url, fetch(url).then((r) => (r.ok ? r.json() : null)).then((d) => {
-      if (d) d.byId = new Map(d.species.map((x) => [x.id, x]));
-      return d;
-    }).catch(() => null));
+  const loadJSON = (url, prep) => {
+    if (!localCache.has(url)) localCache.set(url, fetch(url).then((r) => (r.ok ? r.json() : null)).then((d) => (d && prep ? prep(d) : d)).catch(() => null));
     return localCache.get(url);
+  };
+  const withIndex = (d) => { d.byId = new Map(d.species.map((x) => [x.id, x])); return d; };
+  // A country file: expand family names, index species by id.
+  const prepCountry = (d) => {
+    d.species.forEach((x) => { const f = d.fams[x.fam] || []; x.famEs = f[0] || null; x.famEn = f[1] || null; x.snd.forEach((s) => (s.here = 1)); });
+    return withIndex(d);
+  };
+  const countryData = (a3) => regionIndex.then((idx) => (idx[a3] ? loadJSON(`${REGIONS}${a3}.json`, prepCountry) : null));
+  const views = new Map(); // "<A3>" or "<A3>:<province>" -> dataset shaped like a place file
+  async function localFor(sel) {
+    if (!sel || sel.level === "world") return null;
+    const a3 = sel.country.a3;
+    if (sel.level === "province") {
+      const url = LOCAL[`${a3}:${sel.province.iso}`];
+      if (url) return loadJSON(url, withIndex);
+    }
+    const c = await countryData(a3);
+    if (!c) return null;
+    const pkey = sel.level === "province" ? (sel.province.iso || sel.province.local) : null;
+    const key = pkey ? `${a3}:${pkey}` : a3;
+    if (!views.has(key)) {
+      if (!pkey) views.set(key, { place: { name: sel.country.name || c.country.es, country: a3 }, generated: c.generated, total: c.species.length, species: c.species, byId: c.byId, region: true });
+      else {
+        const p = c.prov[pkey];
+        // No data for this province (or two shapes share one ISO code): live iNaturalist instead.
+        if (!p || !p.sp.length || (sel.province.local && p.name !== sel.province.local)) return null;
+        const species = p.sp.map(([id, n]) => c.byId.get(id) && { ...c.byId.get(id), n }).filter(Boolean);
+        views.set(key, withIndex({ place: { name: sel.province.name || p.name, country: a3, inat: p.inat }, generated: c.generated, total: species.length, species, region: true }));
+      }
+    }
+    return views.get(key);
   }
   let currentLocal = null; // dataset of the selected place, if any
   const cap = (s) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : s);
@@ -298,6 +334,7 @@
   // A saved dataset that has this species (the selected place's first).
   async function localWith(id) {
     if (currentLocal && currentLocal.byId.has(id)) return currentLocal;
+    for (const d of views.values()) if (d.byId.has(id)) return d;
     for (const key of Object.keys(LOCAL)) {
       const [a3, iso] = key.split(":");
       const d = await localFor({ level: "province", country: { a3 }, province: { iso } });
@@ -318,7 +355,7 @@
     const ds = await localWith(id);
     if (ds) {
       const where = await whereHtml(id, ds.byId.get(id).sci, lang, t);
-      return stale() ? null : renderLocal(ds.byId.get(id), cut, { body, lang, t, ds, where });
+      return stale() ? null : renderLocal(ds.byId.get(id), cut, { body, lang, t, ds, where, regionParams });
     }
     return inat(`/taxa/${id}`, {}, lang).then(async ({ results: [tx] }) => {
       const where = await whereHtml(tx.id, tx.name, lang, t);
@@ -345,8 +382,10 @@
     }).catch(() => { if (!stale()) body.innerHTML = `<p class="species__error">${t("error")}</p>`; });
   }
   // From the saved dataset: no API calls (photos and sounds load from iNaturalist's file servers).
-  function renderLocal(x, cut, { body, lang, t, ds, where }) {
+  function renderLocal(x, cut, { body, lang, t, ds, where, regionParams }) {
     const name = (lang === "es" ? cap(x.es) || x.en : x.en || cap(x.es)) || x.sci;
+    const partial = !x.wiki; // country files keep one photo and no text: the rest loads live below
+    x = { ...x, wiki: x.wiki || {}, photos: x.photos || [], snd: x.snd || [] };
     const about = lang === "es" ? (x.wiki.es || x.wiki.en) : (x.wiki.en || x.wiki.es);
     const aboutLang = lang === "es" && !x.wiki.es && x.wiki.en ? " (en inglés)" : lang === "en" && !x.wiki.en && x.wiki.es ? " (in Spanish)" : "";
     const wikiUrl = lang === "es" ? (x.wiki.esUrl || x.wiki.enUrl) : (x.wiki.enUrl || x.wiki.esUrl);
@@ -367,11 +406,30 @@
       heroCredit: cut ? cutCredit(cut, t)
         : photos[0] ? `<p class="credit">${esc(photoCredit(photos[0]))} · <a href="https://www.inaturalist.org/photos/${photos[0].id}" target="_blank" rel="noopener">iNaturalist</a></p>` : "",
       about: about ? `<h3>${t("about")}${aboutLang}</h3><p>${esc(about)}</p>${wikiUrl ? `<p class="credit">${t("wikiCredit")} <a href="${esc(wikiUrl)}" target="_blank" rel="noopener">Wikipedia</a> · CC BY-SA</p>` : ""}` : "",
-      sounds: sounds || `<p class="muted">${t("noSounds")}</p>`,
-      gallery: photos.map((p) => `<figure><img src="${esc(big(p, "medium"))}" data-full="${esc(big(p, "original"))}" data-cap="${esc(photoCredit(p))}" loading="lazy" alt="${esc(name)}" onerror="this.closest('figure').remove()"><figcaption>${esc(p.by)} · <a href="${licUrl(p.lic)}" target="_blank" rel="noopener">${licLabel(p.lic)}</a></figcaption></figure>`).join(""),
+      sounds: sounds || (partial ? `<div class="skeleton" style="height:60px"></div>` : `<p class="muted">${t("noSounds")}</p>`),
+      gallery: partial ? "" : photos.map((p) => `<figure><img src="${esc(big(p, "medium"))}" data-full="${esc(big(p, "original"))}" data-cap="${esc(photoCredit(p))}" loading="lazy" alt="${esc(name)}" onerror="this.closest('figure').remove()"><figcaption>${esc(p.by)} · <a href="${licUrl(p.lic)}" target="_blank" rel="noopener">${licLabel(p.lic)}</a></figcaption></figure>`).join(""),
       links: linkBtns(x.id, x.sci, wikiUrl)
     });
+    if (partial) enrich(x, { lang, t, cut, name, regionParams });
     return name;
+  }
+  // Country data: add iNaturalist's photo gallery and Wikipedia text, and look for
+  // recordings online when none were made in the country.
+  async function enrich(x, { lang, t, cut, name, regionParams }) {
+    const info = $("#detailBody .species__info"), media = $("#detailBody .species__media");
+    if (!x.snd.length) loadSounds({ id: x.id }, lang, t, regionParams);
+    try {
+      const { results: [tx] } = await inat(`/taxa/${x.id}`, {}, lang);
+      if (!tx || !info.isConnected) return;
+      if (tx.wikipedia_summary) {
+        const h = document.createElement("div");
+        h.innerHTML = `<h3>${t("about")}</h3><p>${esc(stripTags(tx.wikipedia_summary))}</p>${tx.wikipedia_url ? `<p class="credit">${t("wikiCredit")} <a href="${esc(tx.wikipedia_url)}" target="_blank" rel="noopener">Wikipedia</a> · CC BY-SA</p>` : ""}`;
+        info.insertBefore(h, info.querySelector("#soundList").previousElementSibling);
+        if (tx.wikipedia_url) info.querySelector("p.row:last-of-type")?.insertAdjacentHTML("beforeend", ` <a class="btn btn--sm btn--ghost" href="${esc(tx.wikipedia_url)}" target="_blank" rel="noopener">Wikipedia</a>`);
+      }
+      const photos = (tx.taxon_photos || []).map((p) => p.photo).filter((p) => p.license_code).slice(0, 9);
+      if (photos.length && media.isConnected) media.insertAdjacentHTML("beforeend", `<h3>${t("photos")}</h3><div class="gallery">${photos.map((p) => `<figure><img src="${esc(p.medium_url || photoSize(p.url, "medium"))}" data-full="${esc(p.original_url || p.large_url || photoSize(p.url, "original"))}" data-cap="${esc(p.attribution)} · ${licLabel(p.license_code)}" loading="lazy" alt="${esc(name)}" onerror="this.closest('figure').remove()"><figcaption>${esc(p.attribution)} · <a href="${licUrl(p.license_code)}" target="_blank" rel="noopener">${licLabel(p.license_code)}</a></figcaption></figure>`).join("")}</div>`);
+    } catch { /* offline: the saved photo and names are enough */ }
   }
 
   async function loadSounds(tx, lang, t, regionParams) {
@@ -389,5 +447,5 @@
     } catch { if (el.isConnected) el.innerHTML = `<p class="muted">${t("error")}</p>`; }
   }
 
-  window.BirdData = { BirdGrid, openDetail, placeFor, localFor, inat, ready, cutouts: () => cutouts, manifest: () => manifest };
+  window.BirdData = { BirdGrid, openDetail, placeFor, localFor, countryData, regionIndex: () => regionIndex, inat, ready, cutouts: () => cutouts, manifest: () => manifest };
 })();
